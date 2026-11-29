@@ -474,6 +474,15 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .dock .fab{width:41px;height:41px}
 }
 
+
+/* Original project previews: each screenshot is captured from its matching live demo. */
+.card-art.has-shot{isolation:isolate;background:#101827}
+.card-art .card-shot{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center top;opacity:.96;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.card:hover .card-art .card-shot{transform:scale(1.035);opacity:1}
+.card-art.has-shot::before{z-index:1;background-image:linear-gradient(180deg,rgba(5,8,18,.28),transparent 48%,rgba(5,8,18,.2)),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;opacity:1;pointer-events:none}
+.card-art.has-shot::after{z-index:1;border-color:rgba(255,255,255,.15);pointer-events:none}
+.card-art.has-shot .art-symbol{display:none}
+@media(max-width:640px){.card-art .card-shot{object-position:center top}}
 </style>
 </head>
 <body>
@@ -742,6 +751,26 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗',
       'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','snake-server':'◉'
     };
+    // Use a matching live project capture as the card artwork; keep the glyph as a graceful fallback.
+    var projectShots = {
+      'ultimate-game-arcade':'https://pandey-subh-1808.github.io/ultimate-game-arcade/',
+      'expenses':'https://pandey-subh-1808.github.io/expenses/expenses.html',
+      'cgpacalculator':'https://pandey-subh-1808.github.io/cgpacalculator/grades.html',
+      'neon-run':'https://pandey-subh-1808.github.io/neon_run/neon_run.html',
+      'taskflow-web':'https://pandey-subh-1808.github.io/thehubofwebs/taskflow.html',
+      'omnimathsolver':'https://pandey-subh-1808.github.io/omnimathsolver/'
+    };
+    var shotUrl = projectShots[p.id];
+    if (shotUrl) {
+      art.classList.add('has-shot');
+      var shot = el('img', 'card-shot');
+      shot.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(shotUrl) + '?w=1200';
+      shot.alt = p.name + ' project preview';
+      shot.loading = 'lazy';
+      shot.decoding = 'async';
+      shot.onerror = function () { shot.remove(); art.classList.remove('has-shot'); };
+      art.appendChild(shot);
+    }
     art.appendChild(el('div', 'art-symbol', glyphs[p.id] || (p.language === 'Python' ? 'Py' : '◇')));
     c.appendChild(art);
 
