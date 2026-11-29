@@ -396,24 +396,14 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     letter-spacing:.01em;
     white-space:nowrap;
   }
-  /* Separate desktop-inspired formula: visually outside the status pill. */
-  .hero .pill::after{
-    content:"∫  ∇ f(x) dx";
-    position:absolute;
-    left:auto;
-    right:calc(12px - (100vw - 100% - 16px));
-    top:50%;
-    transform:translateY(-50%);
-    display:block;
-    padding:0;
-    border:0;
-    color:color-mix(in srgb,var(--ink) 82%,var(--a2));
-    font:italic 27px/1 Georgia,serif;
-    letter-spacing:-.055em;
-    white-space:nowrap;
-    opacity:.92;
-    pointer-events:none;
-  }
+  /* Keep the equation as its own element, never layered over the GitHub or theme controls. */
+  .hero-formula{display:inline-flex;align-items:center;justify-content:flex-end;margin-left:auto;color:color-mix(in srgb,var(--ink) 86%,var(--a2));font:italic 25px/1 Georgia,serif;letter-spacing:-.055em;white-space:nowrap;text-shadow:0 5px 22px color-mix(in srgb,var(--a2) 30%,transparent)}
+  .hero-meta{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+  .hero-meta .pill{flex:0 1 auto;max-width:calc(100% - 138px);min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .hero-meta .theme-switch{order:3;min-height:31px;padding:4px 10px;font-size:11px}
+  .hero-formula{order:2}
+  .hero-meta .pill{order:1}
+
   .hero h1{
     width:100%;
     max-width:19ch;
@@ -478,8 +468,9 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .wrap{width:calc(100% - 26px)}
   .hero{padding-top:34px}
   .hero h1{font-size:36px;max-width:19ch}
-  .hero .pill{font-size:10px;padding-left:10px;padding-right:10px}
-  .hero .pill::after{font-size:22px;left:auto;right:calc(10px - (100vw - 100% - 16px))}
+  .hero-meta .pill{font-size:9px;padding-left:9px;padding-right:9px;max-width:calc(100% - 122px)}
+  .hero-formula{font-size:22px}
+  .hero-meta .theme-switch{min-height:29px;padding:3px 9px;font-size:10px}
   .stats{gap:6px}
   .stat{padding:10px 5px}
   .stat b{font-size:27px}
@@ -524,7 +515,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   <div class="wrap">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-meta"><span class="pill"><i class="pulse"></i>Building in public on GitHub</span><button class="theme-switch" type="button" data-act="theme" aria-label="Switch to light theme" title="Switch theme"><span aria-hidden="true">◐</span><span>Appearance</span></button></div>
+      <div class="hero-meta"><span class="pill"><i class="pulse"></i>Building in public on GitHub</span><button class="theme-switch" type="button" data-act="theme" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span><span>Appearance</span></button><span class="hero-formula" aria-hidden="true">∫ ∇ f(x) dx</span></div>
       <h1>Things I’ve built and shipped: <span class="grad"><span class="type" id="type"></span></span></h1>
       <p class="sub">A collection of ideas turned into useful tools, experiments, and experiences. Pick a project and explore.</p>
       <div class="search">
