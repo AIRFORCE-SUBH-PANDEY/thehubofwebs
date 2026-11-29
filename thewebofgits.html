@@ -591,21 +591,29 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   </div>
 </div>
 
+<!-- Private data tools: open with Ctrl + Shift + J -->
+<div class="modal" id="dataTools" role="dialog" aria-modal="true" aria-labelledby="dataToolsTitle">
+  <div class="sheet" style="max-width:440px">
+    <header>
+      <div><h3 id="dataToolsTitle">Private data tools</h3><small>Project backup and restore</small></div>
+      <button class="btn plain" data-act="closeDataTools" type="button">Close</button>
+    </header>
+    <div class="body" style="display:grid;gap:12px">
+      <button class="btn solid" data-act="export" type="button">Download project backup</button>
+      <label class="btn" for="importFile" style="text-align:center;cursor:pointer">Restore project backup</label>
+      <input type="file" id="importFile" accept=".json" hidden>
+      <small style="color:var(--muted)">Private shortcut: Ctrl + Shift + J</small>
+    </div>
+  </div>
+</div>
+
 <!-- Dock -->
 <nav class="dock" aria-label="Sections">
   <a href="#top" data-s="top" aria-label="Home" title="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
   <a href="#featured" data-s="featured" aria-label="Featured" title="Featured"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
   <a href="#projects" data-s="projects" aria-label="All projects" title="All projects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
   <a href="#about" data-s="about" aria-label="About" title="About"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-  <details class="menu" id="menu">
-    <summary aria-label="Manage projects" title="Manage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></summary>
-    <div class="pop">
-      <button type="button" data-act="theme">Toggle light / dark</button>
-      <button type="button" data-act="export">Export JSON</button>
-      <label>Import JSON<input type="file" id="importFile" accept=".json" hidden></label>
-      <button type="button" data-act="reset">Reset to defaults</button>
-    </div>
-  </details>
+
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
@@ -866,7 +874,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     var t = e.target.closest('[data-act]');
     if (t) {
       var act = t.dataset.act, p = t.dataset.id ? find(t.dataset.id) : null;
-      $('menu').removeAttribute('open');
+      var menu = $('menu'); if (menu) menu.removeAttribute('open');
       if (act === 'view' && p) {
         viewCode = p.code; $('vTitle').textContent = p.name;
         $('vSub').textContent = p.language + ' · ' + p.description; $('vCode').textContent = p.code; open('viewer');
@@ -882,6 +890,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
           .then(function () { toast('Code copied'); }, function () { toast('Copy failed. Select the code manually.'); });
       } else if (act === 'closeViewer') close('viewer');
       else if (act === 'closePreview') close('preview');
+      else if (act === 'closeDataTools') close('dataTools');
       else if (act === 'theme') {
         var d = document.documentElement, n = d.dataset.theme === 'light' ? 'dark' : 'light';
         d.dataset.theme = n; try { localStorage.setItem(THEME, n); } catch (x) {}
@@ -896,7 +905,15 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     if (e.target.classList.contains('modal')) close(e.target.id);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { close('viewer'); close('preview'); }
+    if (e.key === 'Escape') { close('viewer'); close('preview'); close('dataTools'); }
+    else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'j') {
+      e.preventDefault(); open('dataTools');
+    }
+    else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') {
+      e.preventDefault();
+      var d = document.documentElement, n = d.dataset.theme === 'light' ? 'dark' : 'light';
+      d.dataset.theme = n; try { localStorage.setItem(THEME, n); } catch (x) {}
+    }
     else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
   });
   $('q').addEventListener('input', render);
@@ -911,7 +928,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
         items = arr.map(normalize); save(); render(); toast('Imported ' + items.length + ' projects');
       } catch (err) { toast('Import failed. Choose a projects JSON file.'); }
     };
-    r.readAsText(f); e.target.value = ''; $('menu').removeAttribute('open');
+    r.readAsText(f); e.target.value = ''; close('dataTools');
   });
 
   try { var th = localStorage.getItem(THEME); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
