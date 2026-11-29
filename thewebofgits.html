@@ -483,6 +483,14 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 .card-art.has-shot::after{z-index:1;border-color:rgba(255,255,255,.15);pointer-events:none}
 .card-art.has-shot .art-symbol{display:none}
 @media(max-width:640px){.card-art .card-shot{object-position:center top}}
+
+/* Phone-only larger floating navigation; desktop layout remains unchanged. */
+@media(max-width:640px){
+  .dock{gap:7px!important;padding:8px 11px!important;border-radius:23px!important;max-width:calc(100vw - 20px)}
+  .dock a,.dock button,.dock summary{width:50px!important;height:50px!important;border-radius:15px!important}
+  .dock svg{width:25px;height:25px}
+}
+@media(max-width:380px){.dock a,.dock button,.dock summary{width:46px!important;height:46px!important}}
 </style>
 </head>
 <body>
@@ -561,42 +569,15 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   </div>
 </div>
 
-<!-- Add project -->
-<div class="modal" id="editor" role="dialog" aria-modal="true" aria-labelledby="eTitle">
-  <div class="sheet">
-    <header><h3 id="eTitle">Add project</h3><button class="btn plain" data-act="closeEditor" type="button">Close</button></header>
-    <form class="body" id="form">
-      <div class="two">
-        <div class="f"><label class="l" for="eName">Name</label><input id="eName" type="text" required placeholder="my-project"></div>
-        <div class="f"><label class="l" for="eLang">Language</label><select id="eLang"><option>HTML</option><option>JavaScript</option><option>Python</option><option>Other</option></select></div>
-      </div>
-      <div class="f"><label class="l" for="eDesc">Description</label><input id="eDesc" type="text" required placeholder="What does it do?"></div>
-      <div class="two">
-        <div class="f"><label class="l" for="eRepo">Repository URL</label><input id="eRepo" type="url" placeholder="https://github.com/..."></div>
-        <div class="f"><label class="l" for="eDemo">Live demo URL</label><input id="eDemo" type="url" placeholder="https://...github.io/..."></div>
-      </div>
-      <div class="f">
-        <div class="lrow"><label class="l" for="eCode">Code</label><label class="link" for="eFile">Load from file</label></div>
-        <input type="file" id="eFile" hidden>
-        <textarea id="eCode" required placeholder="Paste code here"></textarea>
-      </div>
-      <div class="f"><label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="ePin"> Show in Featured</label></div>
-      <div class="row" style="justify-content:flex-end"><button type="button" class="btn plain" data-act="closeEditor">Cancel</button><button type="submit" class="btn solid">Save project</button></div>
-    </form>
-  </div>
-</div>
-
 <!-- Dock -->
 <nav class="dock" aria-label="Sections">
   <a href="#top" data-s="top" aria-label="Home" title="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
   <a href="#featured" data-s="featured" aria-label="Featured" title="Featured"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
-  <button type="button" class="fab" data-act="add" aria-label="Add project" title="Add project"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <a href="#projects" data-s="projects" aria-label="All projects" title="All projects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
   <a href="#about" data-s="about" aria-label="About" title="About"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
   <details class="menu" id="menu">
     <summary aria-label="Manage projects" title="Manage"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></summary>
     <div class="pop">
-      <button type="button" data-act="add">Add project</button>
       <button type="button" data-act="theme">Toggle light / dark</button>
       <button type="button" data-act="export">Export JSON</button>
       <label>Import JSON<input type="file" id="importFile" accept=".json" hidden></label>
@@ -864,7 +845,6 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     if (t) {
       var act = t.dataset.act, p = t.dataset.id ? find(t.dataset.id) : null;
       $('menu').removeAttribute('open');
-      if (act === 'add') { $('form').reset(); open('editor'); $('eName').focus(); }
       else if (act === 'view' && p) {
         viewCode = p.code; $('vTitle').textContent = p.name;
         $('vSub').textContent = p.language + ' · ' + p.description; $('vCode').textContent = p.code; open('viewer');
@@ -880,7 +860,6 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
           .then(function () { toast('Code copied'); }, function () { toast('Copy failed. Select the code manually.'); });
       } else if (act === 'closeViewer') close('viewer');
       else if (act === 'closePreview') close('preview');
-      else if (act === 'closeEditor') close('editor');
       else if (act === 'theme') {
         var d = document.documentElement, n = d.dataset.theme === 'light' ? 'dark' : 'light';
         d.dataset.theme = n; try { localStorage.setItem(THEME, n); } catch (x) {}
@@ -895,25 +874,11 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     if (e.target.classList.contains('modal')) close(e.target.id);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { close('viewer'); close('editor'); close('preview'); }
+    if (e.key === 'Escape') { close('viewer'); close('preview'); }
     else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
   });
   $('q').addEventListener('input', render);
 
-  $('form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    items.unshift(normalize({
-      name: $('eName').value.trim(), language: $('eLang').value, description: $('eDesc').value.trim(),
-      repoUrl: $('eRepo').value, demoUrl: $('eDemo').value, pinned: $('ePin').checked, code: $('eCode').value
-    }));
-    save(); render(); close('editor'); toast('Project added');
-  });
-  $('eFile').addEventListener('change', function (e) {
-    var f = e.target.files[0]; if (!f) return;
-    var r = new FileReader();
-    r.onload = function () { $('eCode').value = String(r.result || ''); if (!$('eName').value) $('eName').value = f.name.replace(/\.[^.]+$/, ''); };
-    r.readAsText(f); e.target.value = '';
-  });
   $('importFile').addEventListener('change', function (e) {
     var f = e.target.files[0]; if (!f) return;
     var r = new FileReader();
