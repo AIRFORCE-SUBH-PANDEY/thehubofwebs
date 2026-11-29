@@ -103,8 +103,21 @@ kbd{font:600 12px "Instrument Sans";border:1px solid var(--line);border-bottom-w
 .btn.plain{border-color:transparent;background:none;color:var(--muted)}
 .link{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}.link:hover{color:var(--a1)}
 .empty{display:none;padding:32px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
-.about{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;padding:32px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--a2) 16%,var(--surface)),color-mix(in srgb,var(--a1) 12%,var(--surface)))}
-.about p{max-width:46ch;font-size:18px}
+.about{--about-accent:var(--a1);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(28px,4.5vw,54px);min-height:260px;border:1px solid color-mix(in srgb,var(--a2) 34%,var(--line));border-radius:28px;background:linear-gradient(118deg,color-mix(in srgb,var(--a2) 23%,var(--solid)),color-mix(in srgb,var(--a1) 13%,var(--solid)) 78%);box-shadow:0 22px 58px rgba(0,0,0,.2);isolation:isolate}
+.about:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(110deg,#000,transparent 78%);opacity:.65}
+.about:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:9%;top:-190px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.about-copy{position:relative;z-index:2;max-width:760px}
+.about-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--a1) 42%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--solid) 65%,transparent);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.13em}
+.about-pulse{width:8px;height:8px;border-radius:50%;background:var(--a1);box-shadow:0 0 14px var(--a1)}
+.about h3{max-width:19ch;font-size:clamp(28px,4vw,46px);line-height:1.12;letter-spacing:-.055em}
+.about h3 span{background:linear-gradient(100deg,var(--a1),#8b78ff,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.about p{max-width:54ch;margin-top:16px;color:var(--muted);font-size:clamp(15px,1.35vw,18px);line-height:1.75}
+.about-cta{position:relative;z-index:3;flex:none;display:flex;align-items:center;gap:13px;padding:14px 19px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:linear-gradient(110deg,var(--a1),var(--a2));color:#fff;text-decoration:none;box-shadow:0 12px 30px color-mix(in srgb,var(--a2) 26%,transparent);transition:transform .2s,filter .2s,box-shadow .2s}
+.about-cta:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 18px 38px color-mix(in srgb,var(--a2) 34%,transparent)}
+.about-cta-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.3);border-radius:11px;background:rgba(255,255,255,.14);font-size:23px}
+.about-cta strong,.about-cta small{display:block}
+.about-cta strong{font-size:15px}.about-cta small{margin-top:2px;color:rgba(255,255,255,.78);font-size:11px}
+.about-watermark{position:absolute;z-index:0;right:7%;top:50%;transform:translateY(-50%) rotate(-10deg);font:800 clamp(100px,15vw,190px)/1 Sora,sans-serif;letter-spacing:-.12em;color:rgba(255,255,255,.055);pointer-events:none;user-select:none}
 footer{padding:36px 0 20px;color:var(--muted);font-size:14px}
 
 /* dock */
@@ -185,10 +198,7 @@ body{background:radial-gradient(ellipse at 8% 4%,color-mix(in srgb,var(--a2) 18%
 .card .btn{padding:12px 16px;border-radius:12px}
 .card .btn.solid{background:linear-gradient(110deg,var(--lc),color-mix(in srgb,var(--lc) 42%,var(--a2)));color:#fff}
 .empty{padding:54px 24px;border-radius:22px;background:var(--surface);font-size:16px}
-.about{position:relative;overflow:hidden;padding:clamp(28px,5vw,58px);border-radius:30px;min-height:210px;background:linear-gradient(115deg,color-mix(in srgb,var(--a2) 25%,var(--solid)),color-mix(in srgb,var(--a1) 14%,var(--solid)));box-shadow:var(--shadow)}
-.about:after{content:"↗";position:absolute;right:7%;top:50%;transform:translateY(-55%) rotate(-12deg);font:800 clamp(90px,15vw,190px)/1 Sora,sans-serif;color:color-mix(in srgb,var(--ink) 10%,transparent);pointer-events:none}
-.about p{position:relative;z-index:1;max-width:42ch;font:600 clamp(19px,2.2vw,27px)/1.5 Sora,sans-serif}
-.about .btn{position:relative;z-index:1;padding:15px 20px;border-radius:13px}
+/* About panel styling is defined with the project-card visual system above. */
 footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;letter-spacing:.03em}
 .dock{padding:7px 9px;gap:5px;border-radius:22px;background:color-mix(in srgb,var(--solid) 88%,transparent);box-shadow:0 18px 55px rgba(0,0,0,.42)}
 .dock a,.dock button,.dock summary{width:48px;height:48px;border-radius:15px}
@@ -226,9 +236,13 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
  .card .row{padding-top:15px;gap:8px}
  .card .btn{font-size:12px;padding:10px 12px}
  .link{font-size:12px}
- .about{padding:25px 21px;border-radius:22px;gap:18px}
- .about p{font-size:19px}.about:after{right:4%;font-size:100px}
- .about .btn{padding:12px 15px;font-size:13px}
+ .about{align-items:flex-start;flex-direction:column;gap:22px;padding:23px 20px;border-radius:22px;min-height:0}
+ .about-kicker{font-size:9px;margin-bottom:15px;padding:7px 10px}
+ .about h3{font-size:clamp(27px,8vw,36px);max-width:15ch}
+ .about p{font-size:14px;line-height:1.7;margin-top:12px;max-width:34ch}
+ .about-cta{width:100%;justify-content:flex-start;padding:12px 14px}
+ .about-cta-icon{width:35px;height:35px}
+ .about-watermark{right:4%;top:34%;font-size:100px}
  footer{margin-top:38px;padding:30px 0 24px;font-size:12px}
  .dock{bottom:calc(12px + env(safe-area-inset-bottom,0));gap:2px;padding:5px 6px;border-radius:20px}
  .dock a,.dock button,.dock summary{width:42px;height:42px;border-radius:13px}
@@ -538,8 +552,16 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     <!-- ABOUT -->
     <section class="sec" id="about">
       <div class="about">
-        <p>I build small, useful web projects. Everything lives on GitHub, and the live demos run on GitHub Pages.</p>
-        <a class="btn solid" href="https://github.com/pandey-subh-1808" target="_blank" rel="noopener noreferrer">Visit GitHub profile</a>
+        <div class="about-copy">
+          <div class="about-kicker"><span class="about-pulse"></span> OPEN SOURCE · BUILT IN PUBLIC</div>
+          <h3>Good ideas deserve to be <span>shared.</span></h3>
+          <p>Explore the source, follow the experiments, and see what I’m building next. The projects are mine; the code is open.</p>
+        </div>
+        <a class="about-cta" href="https://github.com/pandey-subh-1808" target="_blank" rel="noopener noreferrer">
+          <span class="about-cta-icon" aria-hidden="true">↗</span>
+          <span><strong>Visit GitHub</strong><small>Explore my profile</small></span>
+        </a>
+        <div class="about-watermark" aria-hidden="true">GH</div>
       </div>
     </section>
   </div>
