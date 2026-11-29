@@ -845,7 +845,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     if (t) {
       var act = t.dataset.act, p = t.dataset.id ? find(t.dataset.id) : null;
       $('menu').removeAttribute('open');
-      else if (act === 'view' && p) {
+      if (act === 'view' && p) {
         viewCode = p.code; $('vTitle').textContent = p.name;
         $('vSub').textContent = p.language + ' · ' + p.description; $('vCode').textContent = p.code; open('viewer');
         if (p.live && p.demoUrl) {
