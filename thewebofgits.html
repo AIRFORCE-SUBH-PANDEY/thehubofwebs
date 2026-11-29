@@ -505,6 +505,14 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .dock svg{width:25px;height:25px}
 }
 @media(max-width:380px){.dock a,.dock button,.dock summary{width:46px!important;height:46px!important}}
+
+/* Appearance control beside the GitHub status badge */
+.hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:max-content;max-width:100%}
+.theme-switch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:7px 13px;border:1px solid color-mix(in srgb,var(--a1) 38%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--solid) 72%,transparent);color:var(--ink);font:600 13px "Instrument Sans",sans-serif;cursor:pointer;backdrop-filter:blur(10px);transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+.theme-switch>span:first-child{font-size:17px;line-height:1;color:var(--a1)}
+.theme-switch:hover{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 12%,var(--solid));box-shadow:0 5px 18px color-mix(in srgb,var(--a1) 16%,transparent);transform:translateY(-1px)}
+.theme-switch:active{transform:scale(.97)}
+@media(max-width:640px){.hero-meta{gap:8px}.theme-switch{min-height:36px;padding:6px 11px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -516,7 +524,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   <div class="wrap">
     <!-- HERO -->
     <section class="hero">
-      <span class="pill"><i class="pulse"></i>Building in public on GitHub</span>
+      <div class="hero-meta"><span class="pill"><i class="pulse"></i>Building in public on GitHub</span><button class="theme-switch" type="button" data-act="theme" aria-label="Switch to light theme" title="Switch theme"><span aria-hidden="true">◐</span><span>Appearance</span></button></div>
       <h1>Things I’ve built and shipped: <span class="grad"><span class="type" id="type"></span></span></h1>
       <p class="sub">A collection of ideas turned into useful tools, experiments, and experiences. Pick a project and explore.</p>
       <div class="search">
