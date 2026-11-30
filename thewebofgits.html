@@ -628,17 +628,24 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .card .btn{font-size:13px;padding:11px 14px}
 }
 
-/* Laptop-only hero equation: larger and balanced closer to the visual centre. */
+/* Laptop-only hero equation: independently centred in the right-side negative space. */
 @media (min-width: 901px) {
-  .hero:after {
-    right: 8%;
-    top: 48%;
-    width: 48%;
-    font-size: clamp(68px, 7.4vw, 124px);
-    line-height: 1.16;
-    letter-spacing: -.085em;
-    opacity: .94;
+  .hero-formula {
+    position: absolute;
+    z-index: 0;
+    top: 39%;
+    right: 5%;
+    width: 43%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(76px, 7.8vw, 132px);
+    line-height: 1.12;
+    letter-spacing: -.075em;
+    text-align: center;
     transform: translateY(-50%) rotate(-7deg);
+    pointer-events: none;
   }
 }
 </style>
