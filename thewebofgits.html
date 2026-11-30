@@ -936,17 +936,23 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       var b = el('button', 'chip', l === 'ALL' ? 'All' : l);
       b.type = 'button'; b.dataset.lang = l; b.setAttribute('aria-pressed', String(l === lang)); chips.appendChild(b);
     });
-    var q = $('q').value.trim().toLowerCase();
-    var list = items.filter(function (p) {
-      return (lang === 'ALL' || p.language === lang) &&
-        (!q || (p.name + ' ' + p.description + ' ' + p.language).toLowerCase().indexOf(q) > -1);
-    });
-    var feat = items.filter(function (p) { return p.pinned; });
+    var q = $('q').value.trim().toLocaleLowerCase();
+    function matches(p) {
+      var haystack = [p.name, p.description, p.language, p.id, p.repoUrl, p.demoUrl]
+        .join(' ').toLocaleLowerCase();
+      return (lang === 'ALL' || p.language === lang) && (!q || haystack.includes(q));
+    }
+    var list = items.filter(matches);
+    // Keep the Featured showcase out of the way while searching/filtering so
+    // it cannot look like stale, unfiltered results.
+    var feat = q || lang !== 'ALL' ? [] : items.filter(function (p) { return p.pinned; });
 
     countTo($('sTotal'), items.length);
     countTo($('sLive'), items.filter(function (p) { return p.demoUrl; }).length);
     countTo($('sLang'), tech.length);
-    $('count').textContent = list.length + (list.length === 1 ? ' project' : ' projects');
+    $('count').textContent = q
+      ? list.length + (list.length === 1 ? ' match' : ' matches') + ' for “' + $('q').value.trim() + '”'
+      : list.length + (list.length === 1 ? ' project' : ' projects');
 
     $('track').innerHTML = tech.concat(tech).map(function (t) { return '<span>' + t + '</span>'; }).join('');
 
@@ -957,6 +963,9 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     var grid = $('grid'); grid.textContent = '';
     list.forEach(function (p) { grid.appendChild(card(p, false)); });
     $('empty').style.display = list.length ? 'none' : 'block';
+    $('empty').textContent = q
+      ? 'No projects found for “' + $('q').value.trim() + '”. Try another keyword or clear the search.'
+      : 'No projects match this filter. Choose All to reset the filter.';
     observe();
   }
 
