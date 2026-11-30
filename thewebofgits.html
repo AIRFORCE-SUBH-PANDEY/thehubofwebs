@@ -535,6 +535,53 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
  .hero-meta>.theme-switch{font-size:9px!important;padding:5px 7px!important}
 }
 
+
+/* Profile card interactions only */
+.about{
+  --profile-x:50%;
+  --profile-y:50%;
+  --profile-tilt-x:0deg;
+  --profile-tilt-y:0deg;
+  transform:perspective(1100px) rotateX(var(--profile-tilt-x)) rotateY(var(--profile-tilt-y));
+  transform-style:preserve-3d;
+  transition:transform .22s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;
+  will-change:transform;
+}
+.about:before{
+  background-image:
+    radial-gradient(340px circle at var(--profile-x) var(--profile-y),rgba(255,255,255,.13),transparent 68%),
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  transition:opacity .3s ease;
+}
+.about.profile-active{
+  border-color:color-mix(in srgb,var(--a1) 72%,var(--a2));
+  box-shadow:0 24px 65px rgba(0,0,0,.25),0 0 0 1px color-mix(in srgb,var(--a1) 25%,transparent),0 0 34px color-mix(in srgb,var(--a2) 24%,transparent);
+}
+.about-cta{overflow:hidden;isolation:isolate;transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+.about-cta:after{
+  content:"";position:absolute;z-index:0;top:-60%;left:-45%;width:32%;height:220%;
+  transform:translateX(-180%) rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);pointer-events:none;
+}
+.about-cta:hover:after,.about-cta:focus-visible:after{transform:translateX(560%) rotate(22deg)}
+.about-cta-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s ease}
+.about-cta:hover .about-cta-icon,.about-cta:focus-visible .about-cta-icon{transform:rotate(-8deg) scale(1.12);background:rgba(255,255,255,.24)}
+.about-cta-icon svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.about-cta:hover .about-cta-icon svg,.about-cta:focus-visible .about-cta-icon svg{transform:rotate(9deg) scale(1.08)}
+@media(hover:hover) and (pointer:fine){
+  .about:hover{border-color:color-mix(in srgb,var(--a1) 68%,var(--a2))}
+}
+@media(max-width:700px){
+  .about{transform:none;transition:border-color .25s ease,box-shadow .25s ease}
+  .about.profile-active{box-shadow:0 18px 46px rgba(0,0,0,.24),0 0 25px color-mix(in srgb,var(--a2) 22%,transparent)}
+  .about-cta:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  .about,.about-cta,.about-cta:after,.about-cta-icon,.about-cta-icon svg{transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -963,6 +1010,38 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
   try { var th = localStorage.getItem(THEME); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
   $('yr').textContent = new Date().getFullYear();
+
+  // Pointer lighting and restrained 3D tilt are scoped to the GitHub profile card.
+  var profileCard = document.querySelector('#about .about');
+  if (profileCard) {
+    profileCard.addEventListener('pointermove', function (e) {
+      var r = profileCard.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      var y = (e.clientY - r.top) / r.height;
+      profileCard.style.setProperty('--profile-x', (x * 100).toFixed(1) + '%');
+      profileCard.style.setProperty('--profile-y', (y * 100).toFixed(1) + '%');
+      profileCard.classList.add('profile-active');
+      if (e.pointerType === 'mouse' && window.matchMedia('(min-width:701px)').matches) {
+        profileCard.style.setProperty('--profile-tilt-y', ((x - .5) * 3.2).toFixed(2) + 'deg');
+        profileCard.style.setProperty('--profile-tilt-x', ((.5 - y) * 2.6).toFixed(2) + 'deg');
+      }
+    }, {passive:true});
+    profileCard.addEventListener('pointerleave', function () {
+      profileCard.classList.remove('profile-active');
+      profileCard.style.setProperty('--profile-tilt-x', '0deg');
+      profileCard.style.setProperty('--profile-tilt-y', '0deg');
+      profileCard.style.setProperty('--profile-x', '50%');
+      profileCard.style.setProperty('--profile-y', '50%');
+    }, {passive:true});
+    profileCard.addEventListener('pointerdown', function () {
+      profileCard.classList.add('profile-active');
+    }, {passive:true});
+    profileCard.addEventListener('pointerup', function () {
+      if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        window.setTimeout(function(){ profileCard.classList.remove('profile-active'); }, 450);
+      }
+    }, {passive:true});
+  }
   load(); render();
 })();
 </script>
