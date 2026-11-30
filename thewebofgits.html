@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes pulse{70%{box-shadow:0 0 0 9px transparent}}
 .hero h1{font-size:clamp(36px,7vw,clamp(72px,6vw,92px));font-weight:800;margin:22px 0 0;max-width:19ch}
 .grad{background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.type{display:inline;white-space:nowrap;vertical-align:baseline}.type-cursor{display:inline-block;width:4px;height:.92em;margin-left:5px;vertical-align:-.08em;background:var(--a1);animation:cursorBlink .8s steps(1) infinite}
+.type-slot{display:inline-block;width:9ch;white-space:nowrap;vertical-align:baseline}.type{display:inline;white-space:nowrap;vertical-align:baseline}.type-cursor{display:inline-block;width:4px;height:.92em;margin-left:5px;vertical-align:-.08em;background:var(--a1);animation:cursorBlink .8s steps(1) infinite}
 @keyframes cursorBlink{50%{opacity:0}}
 .hero p.sub{max-width:54ch;color:var(--muted);margin-top:20px;font-size:18px}
 .search{margin-top:28px;max-width:min(100%,760px);display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px;backdrop-filter:blur(10px);transition:border-color .15s,box-shadow .15s}
@@ -639,7 +639,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     <!-- HERO -->
     <section class="hero">
       <div class="hero-meta"><span class="pill"><i class="pulse"></i>Building in public on GitHub</span><button class="theme-switch" type="button" data-act="theme" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span><span>Appearance</span></button><span class="hero-formula" aria-hidden="true">∫ ∇ f(x) dx</span></div>
-      <h1>Things I’ve built and shipped: <span class="grad"><span class="type" id="type"></span><span class="type-cursor" aria-hidden="true"></span></span></h1>
+      <h1>Things I’ve built and shipped: <span class="grad"><span class="type-slot"><span class="type" id="type"></span><span class="type-cursor" aria-hidden="true"></span></span></span></h1>
       <p class="sub">A collection of ideas turned into useful tools, experiments, and experiences. Pick a project and explore.</p>
       <div class="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
