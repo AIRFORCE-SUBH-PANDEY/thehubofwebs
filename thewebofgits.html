@@ -510,15 +510,15 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
 /* Phone-only correction: equation visible, badge dot remains circular. Desktop untouched. */
 @media(max-width:640px){
-  .hero-meta{display:flex!important;width:100%!important;max-width:100%!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+  .hero-meta{display:flex!important;width:100%!important;max-width:100%!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
   .hero-meta .pill{order:1!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important;overflow:visible!important;white-space:nowrap!important;text-overflow:clip!important}
   .hero-meta .pill .pulse{display:inline-block!important;width:8px!important;height:8px!important;min-width:8px!important;flex:0 0 8px!important;border-radius:50%!important;background:var(--a1)!important}
-  .hero-formula{display:inline-flex!important;order:2!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;margin-left:auto!important;visibility:visible!important;opacity:1!important;font-size:clamp(27px,7vw,36px)!important;line-height:1!important;white-space:nowrap!important;letter-spacing:-.06em!important}
-  .hero-meta .theme-switch{order:3!important;flex:0 0 auto!important;flex-basis:auto!important;margin-top:3px!important}
+  .hero-formula{display:inline-flex!important;order:2!important;align-items:center!important;justify-content:center!important;flex:1 1 auto!important;min-width:0!important;margin-left:0!important;visibility:visible!important;opacity:1!important;font-size:clamp(29px,8vw,36px)!important;line-height:1!important;white-space:nowrap!important;letter-spacing:-.06em!important}
+  .hero-meta .theme-switch{order:3!important;flex:0 0 auto!important;flex-basis:auto!important;margin-top:0!important}
 }
 @media(max-width:380px){
   .hero-meta .pill{font-size:9px!important;padding:5px 8px!important}
-  .hero-formula{font-size:24px!important}
+  .hero-formula{font-size:29px!important}
 }
 </style>
 </head>
