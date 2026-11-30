@@ -628,7 +628,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .card .btn{font-size:13px;padding:11px 14px}
 }
 
-/* Laptop-only equation: remove the legacy pseudo-element and show one centred formula. */
+/* Laptop-only equation: one decorative formula, centred in the open right side. */
 @media (min-width: 901px) {
   .hero:after {
     content: none !important;
@@ -637,18 +637,24 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .hero-formula {
     position: absolute;
     z-index: 0;
-    top: 50%;
-    right: 6%;
-    width: 42%;
+    top: 47%;
+    right: 4%;
+    width: 45%;
     margin: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(76px, 7.8vw, 132px);
-    line-height: 1.12;
-    letter-spacing: -.075em;
+    font: 700 clamp(78px, 7.5vw, 126px)/1 Georgia, "Times New Roman", serif;
+    font-style: normal;
+    letter-spacing: -.085em;
     text-align: center;
-    transform: translateY(-50%) rotate(-7deg);
+    color: color-mix(in srgb, var(--ink) 82%, #b8a7ff);
+    text-shadow:
+      0 2px 0 rgba(255,255,255,.10),
+      0 12px 28px color-mix(in srgb, var(--a2) 34%, transparent),
+      0 24px 58px color-mix(in srgb, var(--a1) 24%, transparent);
+    opacity: .9;
+    transform: translateY(-50%) rotate(-8deg);
     pointer-events: none;
   }
 }
