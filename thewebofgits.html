@@ -664,15 +664,17 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .about {
     display:grid;
     grid-template-columns:minmax(270px,.82fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto;
     align-items:center;
+    align-content:stretch;
     justify-content:stretch;
     gap:22px;
     padding:clamp(28px,3.4vw,48px);
-    min-height:300px;
+    min-height:480px;
   }
   .about-copy {
     grid-column:1;
-    grid-row:1 / span 2;
+    grid-row:1;
     min-width:0;
     width:100%;
     max-width: none;
@@ -692,7 +694,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   }
   .about-cta {
     grid-column:2;
-    grid-row:1 / span 2;
+    grid-row:1;
     align-self:center;
     justify-self:stretch;
     width:100%;
