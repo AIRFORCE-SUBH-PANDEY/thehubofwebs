@@ -627,6 +627,20 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .card .row{margin-top:auto;padding-top:19px;gap:10px}
   .card .btn{font-size:13px;padding:11px 14px}
 }
+
+/* Laptop-only hero equation: larger and balanced closer to the visual centre. */
+@media (min-width: 901px) {
+  .hero:after {
+    right: 8%;
+    top: 48%;
+    width: 48%;
+    font-size: clamp(68px, 7.4vw, 124px);
+    line-height: 1.16;
+    letter-spacing: -.085em;
+    opacity: .94;
+    transform: translateY(-50%) rotate(-7deg);
+  }
+}
 </style>
 </head>
 <body>
