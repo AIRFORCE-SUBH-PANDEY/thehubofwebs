@@ -85,7 +85,7 @@ kbd{font:600 12px "Instrument Sans";border:1px solid var(--line);border-bottom-w
 .card h3{font-size:clamp(20px,2vw,25px);letter-spacing:-.045em;overflow-wrap:anywhere}
 .lang{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .lang i{width:8px;height:8px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 15%,transparent)}
-.star{position:absolute;top:-34px;left:24px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:color-mix(in srgb,var(--lc) 82%,#111827);padding:7px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.star{position:absolute;z-index:3;top:auto;bottom:12px;left:24px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:color-mix(in srgb,var(--lc) 82%,#111827);padding:7px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
 .desc{margin:12px 0 22px;color:var(--muted);font-size:15px;line-height:1.7;flex:1;max-width:58ch}
 .card .row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;padding-top:17px;border-top:1px solid var(--line)}
 .card .btn{padding:11px 15px;border-radius:11px;font-size:13px}
@@ -903,8 +903,8 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     art.appendChild(el('div', 'art-symbol', glyphs[p.id] || (p.language === 'Python' ? 'Py' : '◇')));
     c.appendChild(art);
 
+    if (feat) art.appendChild(el('div', 'star', '★ Featured project'));
     var body = el('div', 'card-body');
-    if (feat) body.appendChild(el('div', 'star', '★ Featured project'));
     var h = el('div', 'head');
     h.appendChild(el('h3', null, p.name));
     var l = el('span', 'lang');
