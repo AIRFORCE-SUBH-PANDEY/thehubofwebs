@@ -582,6 +582,44 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .about,.about-cta,.about-cta:after,.about-cta-icon,.about-cta-icon svg{transition:none!important;animation:none!important}
 }
 
+
+/* Performance pass: defer off-screen card captures and reduce continuous GPU work. */
+@media(max-width:760px){
+  .blob{display:none!important;filter:none!important;animation:none!important}
+  .spot{display:none!important}
+  .pill,.search,.stat,.dock,.theme-switch{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .pill,.theme-switch{background:var(--solid)}
+  .search,.stat{background:color-mix(in srgb,var(--solid) 94%,transparent)}
+  .dock{background:var(--solid)}
+  .track{animation-play-state:paused!important}
+  .card,.card::before,.card-art .card-shot,.about,.about-cta,.about-cta-icon{transition:none!important}
+  .card:hover{transform:none!important;box-shadow:0 16px 38px rgba(0,0,0,.18)}
+  .card-art .card-shot{transform:none!important}
+}
+@media(min-width:761px){
+  .blob{filter:blur(72px);animation-duration:34s}
+}
+.card-art .card-shot{content-visibility:auto}
+@media(prefers-reduced-motion:reduce){
+  .blob,.track,.pulse,.type{animation:none!important}
+}
+/* Clear, tactile profile-card feedback on touch screens as well as mouse. */
+.about.profile-touched{
+  border-color:color-mix(in srgb,var(--a1) 85%,var(--a2))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.3),0 0 0 1px color-mix(in srgb,var(--a1) 38%,transparent),0 0 42px color-mix(in srgb,var(--a2) 34%,transparent)!important;
+}
+.about.profile-touched:before{
+  opacity:1!important;
+  background-image:
+    radial-gradient(360px circle at var(--profile-x,50%) var(--profile-y,50%),color-mix(in srgb,var(--a1) 22%,transparent),transparent 68%),
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)!important;
+}
+@media(max-width:760px){
+  .about.profile-touched{background:linear-gradient(118deg,color-mix(in srgb,var(--a2) 31%,var(--solid)),color-mix(in srgb,var(--a1) 23%,var(--solid)) 78%)!important}
+  .about.profile-touched .about-cta{filter:brightness(1.12)}
+}
+
 </style>
 </head>
 <body>
@@ -852,7 +890,8 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     if (shotUrl) {
       art.classList.add('has-shot');
       var shot = el('img', 'card-shot');
-      shot.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(shotUrl) + '?w=1200';
+      shot.dataset.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(shotUrl) + '?w=760';
+      shot.fetchPriority = 'low';
       shot.alt = p.name + ' project preview';
       shot.loading = 'lazy';
       shot.decoding = 'async';
@@ -922,10 +961,22 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   /* scroll reveal */
   function observe() {
     var nodes = document.querySelectorAll('.reveal:not(.in)');
-    if (!('IntersectionObserver' in window) || reduce) { nodes.forEach(function (n) { n.classList.add('in'); }); return; }
+    if (!('IntersectionObserver' in window) || reduce) {
+      nodes.forEach(function (n) {
+        n.classList.add('in');
+        n.querySelectorAll('.card-shot[data-src]').forEach(function (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+      });
+      return;
+    }
     io = io || new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: .08 });
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          e.target.querySelectorAll('.card-shot[data-src]').forEach(function (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .04, rootMargin: '120px 0px' });
     nodes.forEach(function (n, i) { n.style.transitionDelay = Math.min(i, 6) * 50 + 'ms'; io.observe(n); });
   }
 
@@ -1040,6 +1091,17 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
         window.setTimeout(function(){ profileCard.classList.remove('profile-active'); }, 450);
       }
+    }, {passive:true});
+  }
+  if (profileCard) {
+    var profileTouchTimer = 0;
+    profileCard.addEventListener('click', function (e) {
+      var r = profileCard.getBoundingClientRect();
+      profileCard.style.setProperty('--profile-x', (((e.clientX || (r.left + r.width/2)) - r.left) / r.width * 100).toFixed(1) + '%');
+      profileCard.style.setProperty('--profile-y', (((e.clientY || (r.top + r.height/2)) - r.top) / r.height * 100).toFixed(1) + '%');
+      profileCard.classList.add('profile-touched');
+      clearTimeout(profileTouchTimer);
+      profileTouchTimer = setTimeout(function () { profileCard.classList.remove('profile-touched'); }, 1300);
     }, {passive:true});
   }
   load(); render();
