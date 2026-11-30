@@ -659,43 +659,55 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   }
 }
 
-/* Laptop/tablet-width About layout: prevent flex items from crushing the copy and profile links. */
-@media (min-width:701px) and (max-width:1100px) {
+/* Laptop/desktop About layout: reserve a real column for copy so flex shrink cannot stack every word. */
+@media (min-width:901px) {
   .about {
     display:grid;
-    grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-columns:minmax(270px,.82fr) minmax(0,1fr) minmax(0,1fr);
     align-items:center;
     justify-content:stretch;
-    gap:18px 24px;
-    padding:clamp(24px, 3.2vw, 38px);
-    min-height:0;
+    gap:22px;
+    padding:clamp(28px,3.4vw,48px);
+    min-height:300px;
   }
   .about-copy {
     grid-column:1;
     grid-row:1 / span 2;
     min-width:0;
-    max-width:none;
+    width:100%;
+    max-width: none;
     align-self:center;
   }
-  .about h3 {font-size:clamp(30px, 4.2vw, 44px)}
-  .about p {font-size:clamp(14px, 1.6vw, 17px)}
+  .about h3 {
+    max-width:19ch;
+    font-size:clamp(32px,3.2vw,48px);
+    line-height:1.1;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .about p {
+    max-width:36ch;
+    font-size:clamp(14px,1.15vw,17px);
+    line-height:1.7;
+  }
   .about-cta {
     grid-column:2;
     grid-row:1;
     width:100%;
     min-width:0;
     box-sizing:border-box;
+    justify-content:flex-start;
   }
   .profile-expand {
-    grid-column:2;
-    grid-row:2;
+    grid-column:3;
+    grid-row:1;
     width:100%;
     min-width:0;
     box-sizing:border-box;
   }
   .profile-links {
-    grid-column:1 / -1;
-    grid-row:3;
+    grid-column:2 / 4;
+    grid-row:2;
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     width:100%;
@@ -706,7 +718,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .profile-links a {min-width:0;padding:12px 10px;gap:8px}
   .profile-links strong {font-size:12px}
   .profile-links small {font-size:11px}
-  .about-watermark {right:4%;top:62%;font-size:clamp(90px,13vw,150px)}
+  .about-watermark {right:4%;top:62%;font-size:clamp(90px,11vw,150px)}
 }
 </style>
 </head>
