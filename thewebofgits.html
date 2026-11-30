@@ -616,6 +616,16 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .about.profile-touched .about-cta{filter:brightness(1.12)}
 }
 
+
+/* Mobile project cards: give each card more visual room without changing desktop. */
+@media(max-width:640px){
+  .card{min-height:470px;border-radius:23px}
+  .card-art{height:154px;padding:15px 18px}
+  .card-body{min-height:314px;padding:24px 20px 24px}
+  .card .desc,.card p.desc{font-size:15px;line-height:1.72;margin:13px 0 23px}
+  .card .row{margin-top:auto;padding-top:19px;gap:10px}
+  .card .btn{font-size:13px;padding:11px 14px}
+}
 </style>
 </head>
 <body>
