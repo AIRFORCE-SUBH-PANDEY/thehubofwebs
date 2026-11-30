@@ -628,14 +628,18 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .card .btn{font-size:13px;padding:11px 14px}
 }
 
-/* Laptop-only hero equation: independently centred in the right-side negative space. */
+/* Laptop-only equation: remove the legacy pseudo-element and show one centred formula. */
 @media (min-width: 901px) {
+  .hero:after {
+    content: none !important;
+    display: none !important;
+  }
   .hero-formula {
     position: absolute;
     z-index: 0;
-    top: 39%;
-    right: 5%;
-    width: 43%;
+    top: 50%;
+    right: 6%;
+    width: 42%;
     margin: 0;
     display: flex;
     align-items: center;
