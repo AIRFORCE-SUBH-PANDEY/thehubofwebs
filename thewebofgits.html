@@ -1120,15 +1120,29 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
   /* Pointer-follow tilt removed for stable touch and mobile rendering. */
 
-  /* dock highlight */
+  /* dock highlight: observe the hero itself for Home, not the full-page
+     <main id="top"> wrapper (which never leaves the viewport). */
   if ('IntersectionObserver' in window) {
     var links = document.querySelectorAll('.dock a[data-s]');
+    var heroSection = document.querySelector('.hero');
+    var activeDockSection = '';
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.dataset.s === e.target.id); });
+        if (!e.isIntersecting) return;
+        var sectionId = e.target === heroSection ? 'top' : e.target.id;
+        if (!sectionId || sectionId === activeDockSection) return;
+        activeDockSection = sectionId;
+        links.forEach(function (a) {
+          var active = a.dataset.s === sectionId;
+          a.classList.toggle('on', active);
+          if (active) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
       });
-    }, { rootMargin: '-40% 0px -50% 0px' });
-    ['top', 'featured', 'projects', 'about'].forEach(function (id) { var n = $(id); if (n) so.observe(n); });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    [heroSection, $('featured'), $('projects'), $('about')].forEach(function (n) {
+      if (n) so.observe(n);
+    });
   }
 
   function open(id) { $(id).classList.add('open'); }
