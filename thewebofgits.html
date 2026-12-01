@@ -888,6 +888,11 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   // Permanent live projects: re-inserted on every load on every device, and always loaded from the live URL,
   // so any update you push to GitHub Pages shows up everywhere without touching this file.
   var LIVE = [
+    { id:'nostalgic-chess', name:'Nostalgic Chess', language:'HTML', pinned:true, live:true,
+      description:'A full-screen 3D chess experience with classic Windows-inspired menus, animated wooden pieces, legal-move highlights, computer and local play, and adjustable difficulty.',
+      repoUrl:'https://github.com/pandey-subh-1808/ultimate-game-arcade/blob/main/chess-titans.html',
+      demoUrl:'https://pandey-subh-1808.github.io/ultimate-game-arcade/chess-titans.html',
+      code:'Loading the live chess game...' },
     { id:'omnimathsolver', name:'OmniMath Solver', language:'HTML', pinned:true, live:true,
       description:'Polished symbolic mathematics workbench for derivatives, integrals, differential equations, limits, equations and matrices.',
       repoUrl:'https://github.com/pandey-subh-1808/omnimathsolver',
@@ -984,6 +989,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     'expenses':'Log itemised spending by category, set daily limits and review monthly calendar totals with offline saving and JSON backups.',
     'snake-server':'Room-based WebSocket server logic that relays live game messages between connected players.',
     'ultimate-game-arcade':'Includes Snake with Normal, Wrap and Trap modes, plus classic Tic-Tac-Toe and Mine-Tac-Toe with local achievements.',
+    'nostalgic-chess':'Play against the computer or locally, with a 3D board, custom difficulty, classic move and capture colours, and a dedicated full-screen game view.',
     'taskflow-py':'A lightweight Python task helper: add tasks and keep their completion state organised in a simple list.',
     'omnimathsolver':'Symbolic calculus and algebra with derivatives, integrals, limits, equations, series and matrix operations, plus interactive graphing.',
     'taskflow-web':'Plan work with due dates, dependency tracking, urgency scoring, filters and workload statistics.'
@@ -1002,11 +1008,12 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
     var glyphs = {
       'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗',
-      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','snake-server':'◉'
+      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉'
     };
     // Use a matching live project capture as the card artwork; keep the glyph as a graceful fallback.
     var projectShots = {
       'ultimate-game-arcade':'https://pandey-subh-1808.github.io/ultimate-game-arcade/',
+      'nostalgic-chess':'https://pandey-subh-1808.github.io/ultimate-game-arcade/chess-titans.html',
       'expenses':'https://pandey-subh-1808.github.io/expenses/expenses.html',
       'cgpacalculator':'https://pandey-subh-1808.github.io/cgpacalculator/grades.html',
       'neon-run':'https://pandey-subh-1808.github.io/neon_run/neon_run.html',
