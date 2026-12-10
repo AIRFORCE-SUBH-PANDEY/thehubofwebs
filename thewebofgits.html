@@ -1450,7 +1450,6 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   function reveal(el){delete el.dataset.wholeSnapHidden;el.style.opacity='1';el.style.filter='none';el.style.transform='none';setTimeout(function(){el.style.transition='';el.style.filter='';el.style.transform='';},500);}
   function snap(){
     clear();var pool=targets();for(var k=pool.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),tmp=pool[k];pool[k]=pool[j];pool[j]=tmp;}snapped=pool.slice(0,Math.ceil(pool.length/2));if(!snapped.length)return;active=true;control.setAttribute('aria-pressed','true');
-    sound(false);
     title.textContent='THE SNAP IS HAPPENING';hint.textContent='HALF THE PAGE · ONE BY ONE';
     var my=token,index=0;
     function next(){
@@ -1458,7 +1457,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       if(index>=snapped.length){title.textContent='TIME STONE';hint.textContent='HALF THE PAGE HAS FALLEN · TAP TO REVERSE';return;}
       var el=snapped[index];hint.textContent='FOLLOWING THE SNAP · '+(index+1)+' / '+snapped.length;
       el.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
-      later(function(){if(!active||my!==token)return;burst(el);index++;later(next,1900);},1900);
+      later(function(){if(!active||my!==token)return;sound(false);burst(el);index++;later(next,1900);},1900);
     }next();
   }
   function restore(){
