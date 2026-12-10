@@ -1361,9 +1361,23 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   var snapAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_snap_sound.mp3');
   var reverseAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_reverse_sound.mp3');
   snapAudio.preload='auto';reverseAudio.preload='auto';
+  snapAudio.volume=1;reverseAudio.volume=1;
+  [snapAudio,reverseAudio].forEach(function(audio){
+    audio.addEventListener('error',function(){hint.textContent='SOUND FILE FAILED TO LOAD · '+(audio.error?'MEDIA ERROR '+audio.error.code:'NETWORK ERROR');});
+  });
   function sound(reverse){
     var audio=reverse?reverseAudio:snapAudio;
-    try{audio.pause();audio.currentTime=0;var playback=audio.play();if(playback&&playback.catch)playback.catch(function(){});}catch(e){}
+    try{
+      audio.pause();audio.currentTime=0;
+      var playback=audio.play();
+      if(playback&&playback.then)playback.then(function(){
+        hint.textContent=reverse?'TIME STONE AUDIO PLAYING':'SNAP AUDIO PLAYING';
+      }).catch(function(err){
+        hint.textContent='AUDIO PLAY BLOCKED · '+(err&&err.name?err.name:'UNKNOWN ERROR');
+      });
+    }catch(err){
+      hint.textContent='AUDIO ERROR · '+(err&&err.name?err.name:'UNKNOWN ERROR');
+    }
   }
   function burst(el){
     var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
