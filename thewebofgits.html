@@ -1449,6 +1449,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   }
   function reveal(el){delete el.dataset.wholeSnapHidden;el.style.opacity='1';el.style.filter='none';el.style.transform='none';setTimeout(function(){el.style.transition='';el.style.filter='';el.style.transform='';},500);}
   function snap(){
+    sound(false);
     clear();var pool=targets();for(var k=pool.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),tmp=pool[k];pool[k]=pool[j];pool[j]=tmp;}snapped=pool.slice(0,Math.ceil(pool.length/2));if(!snapped.length)return;active=true;control.setAttribute('aria-pressed','true');
     title.textContent='THE SNAP IS HAPPENING';hint.textContent='HALF THE PAGE · ONE BY ONE';
     var my=token,index=0;
