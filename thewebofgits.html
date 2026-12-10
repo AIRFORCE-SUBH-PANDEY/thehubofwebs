@@ -1350,56 +1350,89 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   var control=document.getElementById('wholeSnapControl');
   if(!control)return;
   var title=document.getElementById('wholeSnapTitle'),hint=document.getElementById('wholeSnapHint');
-  var snapped=[],particles=[],active=false,audioCtx=null;
+  var snapped=[],particles=[],active=false,audioCtx=null,sequenceTimers=[],sequenceToken=0;
   var selectors=['main > .wrap > .hero','.ticker','#featured .sec-h','#featGrid > *','#projects .sec-h','#projects .chips','#grid > *','#projects .empty','#cosmic-snap-lab','#about .about','footer .wrap'];
   function targets(){
     var found=[];
     selectors.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(!found.includes(el)&&el.getClientRects().length)found.push(el);});});
     return found.filter(function(el){return !el.closest('#wholeSnapControl')&&!el.hasAttribute('data-whole-snap-hidden');});
   }
+  function clearSequence(){sequenceTimers.forEach(clearTimeout);sequenceTimers=[];sequenceToken++;}
   function sound(reverse){
     try{
       var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
       audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
-      var now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-      osc.type=reverse?'sine':'sawtooth';osc.frequency.setValueAtTime(reverse?110:95,now);
-      osc.frequency.exponentialRampToValueAtTime(reverse?660:28,now+.75);
-      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.035);gain.gain.exponentialRampToValueAtTime(.0001,now+.82);
-      osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.85);
+      var now=audioCtx.currentTime;
+      // Layered low-frequency sweep and filtered noise create a short cinematic dust/energy burst.
+      var osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+      osc.type='sawtooth';osc.frequency.setValueAtTime(reverse?150:125,now);
+      osc.frequency.exponentialRampToValueAtTime(reverse?720:38,now+.48);
+      filter.type='lowpass';filter.frequency.setValueAtTime(reverse?1800:1250,now);filter.frequency.exponentialRampToValueAtTime(reverse?4200:260,now+.5);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+.56);
+      osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.58);
+      var length=Math.floor(audioCtx.sampleRate*.38),buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
+      for(var n=0;n<length;n++)data[n]=(Math.random()*2-1)*(1-n/length);
+      var noise=audioCtx.createBufferSource(),ng=audioCtx.createGain(),nf=audioCtx.createBiquadFilter();
+      noise.buffer=buffer;nf.type='bandpass';nf.frequency.value=reverse?1450:720;nf.Q.value=.7;
+      ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(reverse?.035:.055,now+.018);ng.gain.exponentialRampToValueAtTime(.0001,now+.36);
+      noise.connect(nf);nf.connect(ng);ng.connect(audioCtx.destination);noise.start(now);noise.stop(now+.38);
     }catch(e){}
   }
   function burst(el){
     var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
-    var count=Math.min(72,Math.max(24,Math.round(r.width*r.height/11500)));
+    var count=Math.min(84,Math.max(28,Math.round(r.width*r.height/9500)));
     var palette=['#f7c85b','#f4e6c1','#a7c8ff','#d9a7ff','#ffffff'];
     for(var i=0;i<count;i++){
       var p=document.createElement('i');p.className='snap-dust-particle';
       var x=r.left+Math.random()*r.width,y=r.top+Math.random()*r.height;
-      var size=2+Math.random()*4,angle=Math.random()*Math.PI*2,dist=55+Math.random()*Math.max(100,r.width*.48);
+      var size=2+Math.random()*4,angle=Math.random()*Math.PI*2,dist=65+Math.random()*Math.max(110,r.width*.5);
       p.style.left=x+'px';p.style.top=y+'px';p.style.width=size+'px';p.style.height=size+'px';
       p.style.background=palette[Math.floor(Math.random()*palette.length)];p.style.color=p.style.background;
       document.body.appendChild(p);particles.push(p);
-      var anim=p.animate([{transform:'translate(0,0) scale(1)',opacity:.95},{transform:'translate('+(Math.cos(angle)*dist)+'px,'+(Math.sin(angle)*dist+70+Math.random()*110)+'px) rotate('+(Math.random()*500-250)+'deg) scale(.1)',opacity:0}],{duration:950+Math.random()*850, easing:'cubic-bezier(.18,.65,.3,1)',fill:'forwards'});
-      anim.onfinish=function(){this.effect&&this.effect.target.remove();};
+      var anim=p.animate([{transform:'translate(0,0) scale(1)',opacity:.98,filter:'brightness(1.5)'},{transform:'translate('+(Math.cos(angle)*dist)+'px,'+(Math.sin(angle)*dist+65+Math.random()*130)+'px) rotate('+(Math.random()*650-325)+'deg) scale(.05)',opacity:0,filter:'blur(2px)'}],{duration:1250+Math.random()*650,easing:'cubic-bezier(.16,.65,.25,1)',fill:'forwards'});
+      anim.onfinish=function(){if(this.effect&&this.effect.target.parentNode)this.effect.target.remove();};
     }
-    el.dataset.wholeSnapHidden='true';el.style.transition='opacity .55s ease,filter .55s ease,transform .55s ease';el.style.opacity='0';el.style.filter='blur(7px)';el.style.transform='scale(.985)';
+    el.dataset.wholeSnapHidden='true';el.style.transition='opacity .42s ease,filter .42s ease,transform .42s ease';el.style.opacity='0';el.style.filter='blur(9px) saturate(1.8)';el.style.transform='scale(.975)';
   }
   function snap(){
-    var pool=targets();for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
+    clearSequence();
+    var pool=targets();
+    for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
     var amount=Math.max(1,Math.ceil(pool.length*.5));snapped=pool.slice(0,amount);
-    snapped.forEach(burst);active=true;control.setAttribute('aria-pressed','true');
-    title.textContent='TIME STONE';hint.textContent='TAP TO RESTORE EVERYTHING';sound(false);
+    active=true;control.setAttribute('aria-pressed','true');
+    title.textContent='THE SNAP IS HAPPENING';hint.textContent='ONE BY ONE · TAP TO REVERSE';
+    var token=sequenceToken;
+    snapped.forEach(function(el,index){
+      var timer=setTimeout(function(){
+        if(!active||token!==sequenceToken)return;
+        burst(el);sound(false);
+        hint.textContent='DISINTEGRATING '+(index+1)+' / '+snapped.length;
+        if(index===snapped.length-1){title.textContent='TIME STONE';hint.textContent='TAP TO RESTORE · IN REVERSE';}
+      },index*620);
+      sequenceTimers.push(timer);
+    });
   }
   function restore(){
-    snapped.forEach(function(el){
-      delete el.dataset.wholeSnapHidden;el.style.opacity='1';el.style.filter='none';el.style.transform='none';
-      window.setTimeout(function(){el.style.transition='';el.style.filter='';el.style.transform='';},650);
+    clearSequence();
+    var list=snapped.slice().reverse(),token=sequenceToken;
+    active=false;title.textContent='REVERSING TIME';hint.textContent='RESTORING THE UNIVERSE…';
+    list.forEach(function(el,index){
+      var timer=setTimeout(function(){
+        if(token!==sequenceToken)return;
+        delete el.dataset.wholeSnapHidden;el.style.opacity='1';el.style.filter='none';el.style.transform='none';
+        sound(true);
+        window.setTimeout(function(){el.style.transition='';el.style.filter='';el.style.transform='';},520);
+        if(index===list.length-1){
+          particles.forEach(function(p){if(p.parentNode)p.remove();});particles=[];snapped=[];
+          control.setAttribute('aria-pressed','false');title.textContent='INFINITY SNAP';hint.textContent='DISINTEGRATE THE PAGE';
+        }
+      },index*360);
+      sequenceTimers.push(timer);
     });
-    particles.forEach(function(p){if(p.parentNode)p.remove();});particles=[];snapped=[];active=false;
-    control.setAttribute('aria-pressed','false');title.textContent='INFINITY SNAP';hint.textContent='DISINTEGRATE THE PAGE';sound(true);
+    if(!list.length){control.setAttribute('aria-pressed','false');title.textContent='INFINITY SNAP';hint.textContent='DISINTEGRATE THE PAGE';}
   }
-  control.addEventListener('click',function(){if(active)restore();else snap();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&active)restore();});
+  control.addEventListener('click',function(){if(active)restore();else if(snapped.length)restore();else snap();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(active||snapped.length))restore();});
 })();
 </script>
 </body>
