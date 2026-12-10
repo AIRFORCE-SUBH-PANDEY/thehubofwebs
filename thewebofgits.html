@@ -1396,27 +1396,21 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   }
   function clear(){timers.forEach(clearTimeout);timers=[];token++;}
   function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  // Use the original Google Thanos Easter-egg audio endpoints. Start playback
+  // directly inside the gauntlet click gesture so browser autoplay rules allow it.
   var snapAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_snap_sound.mp3');
   var reverseAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_reverse_sound.mp3');
   snapAudio.preload='auto';reverseAudio.preload='auto';
   snapAudio.volume=1;reverseAudio.volume=1;
-  [snapAudio,reverseAudio].forEach(function(audio){
-    audio.addEventListener('error',function(){hint.textContent='SOUND FILE FAILED TO LOAD · '+(audio.error?'MEDIA ERROR '+audio.error.code:'NETWORK ERROR');});
-  });
   function sound(reverse){
     var audio=reverse?reverseAudio:snapAudio;
     try{
-      audio.pause();
-      if(audio.readyState>0){try{audio.currentTime=0;}catch(ignore){}}
+      audio.pause();audio.currentTime=0;
       var playback=audio.play();
-      if(playback&&playback.then)playback.then(function(){
-        hint.textContent=reverse?'TIME STONE AUDIO PLAYING':'SNAP AUDIO PLAYING';
-      }).catch(function(err){
-        hint.textContent='AUDIO PLAY BLOCKED · '+(err&&err.name?err.name:'UNKNOWN ERROR');
+      if(playback&&playback.catch)playback.catch(function(err){
+        console.warn('Gauntlet sound playback failed:',err&&err.name?err.name:err);
       });
-    }catch(err){
-      hint.textContent='AUDIO ERROR · '+(err&&err.name?err.name:'UNKNOWN ERROR');
-    }
+    }catch(err){console.warn('Gauntlet sound playback failed:',err);}
   }
   function burst(el){
     var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
@@ -1458,7 +1452,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       if(index>=snapped.length){title.textContent='TIME STONE';hint.textContent='HALF THE PAGE HAS FALLEN · TAP TO REVERSE';return;}
       var el=snapped[index];hint.textContent='FOLLOWING THE SNAP · '+(index+1)+' / '+snapped.length;
       el.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
-      later(function(){if(!active||my!==token)return;sound(false);burst(el);index++;later(next,1900);},1900);
+      later(function(){if(!active||my!==token)return;burst(el);index++;later(next,1900);},1900);
     }next();
   }
   function restore(){
