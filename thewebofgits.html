@@ -1433,19 +1433,19 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       p.style.width=size+'px';p.style.height=size+'px';
       p.style.background=colors[Math.floor(Math.random()*colors.length)];
       p.style.color=p.style.background;fragment.appendChild(p);particles.push(p);
-      var delay=Math.random()*420;
+      var delay=Math.random()*650;
       var animation=p.animate([
         {transform:'translate3d(0,0,0) scale(1)',opacity:0},
         {transform:'translate3d('+(drift*.12)+'px,'+(rise*.12)+'px,0) scale(1.15)',opacity:.9,offset:.16},
         {transform:'translate3d('+(drift*.58)+'px,'+(rise*.62+Math.random()*28)+'px,0) scale(.8)',opacity:.62,offset:.62},
         {transform:'translate3d('+(drift+(Math.random()*70-20))+'px,'+(rise+Math.random()*75)+'px,0) scale(.08)',opacity:0}
-      ],{duration:1250+Math.random()*900,delay:delay,easing:'cubic-bezier(.16,.62,.3,1)',fill:'forwards'});
+      ],{duration:2600+Math.random()*1400,delay:delay*1.5,easing:'cubic-bezier(.16,.62,.3,1)',fill:'forwards'});
       animation.finished.then(function(node){return function(){if(node.parentNode)node.remove();};}(p)).catch(function(){});
     }
     document.body.appendChild(fragment);
     el.dataset.wholeSnapHidden='true';
-    el.style.transition='opacity .72s ease,filter .85s ease,transform .85s ease';
-    el.style.opacity='0';el.style.filter='blur(5px)';el.style.transform='translate3d(18px,-3px,0) scale(.99)';
+    el.style.transition='opacity 1.8s ease,filter 2.1s ease,transform 2.1s ease';
+    el.style.opacity='0';el.style.filter='blur(8px)';el.style.transform='translate3d(18px,-3px,0) scale(.99)';
   }
   function reveal(el){delete el.dataset.wholeSnapHidden;el.style.opacity='1';el.style.filter='none';el.style.transform='none';setTimeout(function(){el.style.transition='';el.style.filter='';el.style.transform='';},500);}
   function snap(){
@@ -1458,7 +1458,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       if(index>=snapped.length){title.textContent='TIME STONE';hint.textContent='HALF THE PAGE HAS FALLEN · TAP TO REVERSE';return;}
       var el=snapped[index];hint.textContent='FOLLOWING THE SNAP · '+(index+1)+' / '+snapped.length;
       el.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
-      later(function(){if(!active||my!==token)return;burst(el);index++;later(next,1100);},1200);
+      later(function(){if(!active||my!==token)return;burst(el);index++;later(next,1900);},1900);
     }next();
   }
   function restore(){
