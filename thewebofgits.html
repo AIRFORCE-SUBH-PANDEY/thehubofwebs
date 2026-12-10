@@ -1431,15 +1431,14 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     }next();
   }
   function restore(){
-    clear();var list=snapped.slice().reverse(),my=token,index=0;active=false;
+    clear();var list=snapped.slice().reverse();active=false;
     sound(true);
-    title.textContent='REVERSING TIME';hint.textContent='FOLLOWING THE TIME STONE BACK…';
-    function next(){
-      if(my!==token)return;
-      if(index>=list.length){particles.forEach(function(p){if(p.parentNode)p.remove();});particles=[];snapped=[];control.setAttribute('aria-pressed','false');title.textContent='INFINITY SNAP';hint.textContent='DISINTEGRATE THE PAGE';return;}
-      var el=list[index];el.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
-      later(function(){if(my!==token)return;reveal(el);index++;later(next,280);},650);
-    }next();
+    title.textContent='TIME STONE';hint.textContent='RESTORING EVERYTHING…';
+    list.forEach(function(el){reveal(el);});
+    particles.forEach(function(p){if(p.parentNode)p.remove();});
+    particles=[];snapped=[];
+    control.setAttribute('aria-pressed','false');
+    title.textContent='INFINITY SNAP';hint.textContent='DISINTEGRATE THE PAGE';
   }
   control.addEventListener('click',function(){if(active||snapped.length)restore();else snap();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(active||snapped.length))restore();});
