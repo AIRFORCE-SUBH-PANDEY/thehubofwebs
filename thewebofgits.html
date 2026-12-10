@@ -754,17 +754,23 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   .about-watermark {right:4%;top:62%;font-size:clamp(90px,11vw,150px)}
 }
 
-/* Whole-site Infinity Snap */
-#wholeSnapControl{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:99990;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 11px;border:1px solid rgba(255,205,74,.55);border-radius:999px;background:linear-gradient(135deg,#281b08f2,#11101bf5);color:#ffe7a0;box-shadow:0 10px 38px #0009,0 0 28px #ffbd392b;cursor:pointer;font:700 13px/1.1 "Instrument Sans",system-ui;letter-spacing:.04em;backdrop-filter:blur(16px);transition:transform .2s,box-shadow .2s}
-#wholeSnapControl:hover{transform:translateY(-3px);box-shadow:0 14px 42px #000b,0 0 36px #ffbd3955}
-#wholeSnapControl:focus-visible{outline:3px solid #ffe08a;outline-offset:4px}
-#wholeSnapControl .snap-gauntlet{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff1b7,#d99822 45%,#6b3d0c);font-size:23px;box-shadow:inset 0 1px 4px #fff9,0 0 16px #ffc34a66}
-#wholeSnapControl .snap-control-copy{display:grid;gap:3px;text-align:left}
-#wholeSnapControl small{font-size:9px;letter-spacing:.18em;color:#e6bd69}
+/* Floating Infinity Gauntlet — desktop corner trigger */
+#wholeSnapControl{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));z-index:99990;width:88px;height:104px;display:grid;place-items:center;padding:0;border:0;border-radius:22px;background:transparent;color:#ffe7a0;cursor:pointer;filter:drop-shadow(0 8px 12px #0009) drop-shadow(0 0 12px #ffbd3966);transition:transform .22s ease,filter .22s ease;-webkit-tap-highlight-color:transparent}
+#wholeSnapControl:hover{transform:translateY(-5px) scale(1.08);filter:drop-shadow(0 12px 16px #000b) drop-shadow(0 0 22px #ffbd39cc)}
+#wholeSnapControl:active{transform:scale(.92)}
+#wholeSnapControl:focus-visible{outline:2px solid #ffe08a;outline-offset:5px}
+#wholeSnapControl .snap-gauntlet{display:grid;place-items:center;width:100%;height:100%;animation:gauntlet-float 3.2s ease-in-out infinite}
+#wholeSnapControl .snap-gauntlet svg{width:100%;height:100%;overflow:visible}
+#wholeSnapControl .snap-control-copy{position:absolute;right:0;bottom:-18px;white-space:nowrap;padding:4px 8px;border:1px solid #d99c3b66;border-radius:999px;background:#17110ee8;color:#ffe7a0;font:700 9px/1.1 "Instrument Sans",system-ui;letter-spacing:.12em;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+#wholeSnapControl:hover .snap-control-copy,#wholeSnapControl:focus-visible .snap-control-copy{opacity:1;transform:translateY(0)}
+#wholeSnapControl small{display:none}
+@keyframes gauntlet-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+#wholeSnapControl[aria-pressed="true"] .snap-gauntlet{animation:gauntlet-charge .55s ease-in-out infinite alternate}
+@keyframes gauntlet-charge{from{filter:brightness(1)}to{filter:brightness(1.65) drop-shadow(0 0 16px #ffe16b)}}
 .snap-dust-particle{position:fixed;z-index:99980;pointer-events:none;border-radius:2px;will-change:transform,opacity;box-shadow:0 0 7px currentColor}
 [data-whole-snap-hidden="true"]{pointer-events:none!important;user-select:none!important}
-@media(max-width:600px){#wholeSnapControl{right:12px;bottom:max(14px,env(safe-area-inset-bottom));padding:8px 12px 8px 8px}#wholeSnapControl .snap-gauntlet{width:34px;height:34px;font-size:20px}}
-@media(prefers-reduced-motion:reduce){#wholeSnapControl{transition:none}}
+@media(max-width:600px){#wholeSnapControl{right:12px;bottom:max(18px,env(safe-area-inset-bottom));width:64px;height:78px}}
+@media(prefers-reduced-motion:reduce){#wholeSnapControl,.snap-gauntlet{transition:none;animation:none!important}}
 
 </style>
 </head>
@@ -773,9 +779,27 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="spot" id="spot" aria-hidden="true"></div>
 
-<button id="wholeSnapControl" type="button" aria-pressed="false" aria-label="Activate Infinity Snap for the whole website">
-  <span class="snap-gauntlet" aria-hidden="true">🧤</span>
-  <span class="snap-control-copy"><span id="wholeSnapTitle">INFINITY SNAP</span><small id="wholeSnapHint">DISINTEGRATE THE PAGE</small></span>
+<button id="wholeSnapControl" type="button" aria-pressed="false" aria-label="Snap half the website with the Infinity Gauntlet" title="Infinity Gauntlet — click to snap, click again to reverse">
+  <span class="snap-gauntlet" aria-hidden="true">
+    <svg viewBox="0 0 100 112" focusable="false">
+      <defs>
+        <linearGradient id="gauntletGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".28" stop-color="#e8b43d"/><stop offset=".62" stop-color="#a96313"/><stop offset="1" stop-color="#f7d66d"/></linearGradient>
+        <linearGradient id="gauntletShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe99a"/><stop offset="1" stop-color="#8a4c0b"/></linearGradient>
+        <filter id="stoneGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path d="M27 104 19 88 14 68 9 51Q7 43 13 40q6-3 9 5l5 12-3-32q-1-9 6-10 7 0 8 9l3 22-1-34q0-9 7-9 8 0 8 9l1 33 3-28q1-8 8-7 7 1 6 9l-2 31 5-17q2-8 9-6 7 2 4 11l-8 34-7 20-5 18z" fill="url(#gauntletGold)" stroke="#6e3c0b" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="m17 63 10 27 9 14m-4-70 7 30m9-31 2 30m13-24-1 27m13-11-7 28" fill="none" stroke="#fff0a5" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M22 83q18-12 55-2l-7 24-43 3z" fill="url(#gauntletShade)" stroke="#70400e" stroke-width="2"/>
+      <path d="m34 58 7-8 9 4 1 12-9 7-8-5z" fill="#5cc9f0" stroke="#fff0a5" stroke-width="1.8" filter="url(#stoneGlow)"/>
+      <path d="m52 52 8-7 9 4 1 11-9 7-8-5z" fill="#9c62e8" stroke="#fff0a5" stroke-width="1.8" filter="url(#stoneGlow)"/>
+      <path d="m25 82 7-6 8 4 1 10-8 6-8-4z" fill="#e84b45" stroke="#fff0a5" stroke-width="1.6"/>
+      <path d="m43 78 8-6 9 4 1 10-8 7-9-4z" fill="#55c96b" stroke="#fff0a5" stroke-width="1.6"/>
+      <path d="m62 77 7-6 8 4 1 10-8 6-8-4z" fill="#e7a52d" stroke="#fff0a5" stroke-width="1.6"/>
+      <path d="m38 17 8-8 8 7-1 11-8 5-7-6z" fill="#f4d64e" stroke="#fff0a5" stroke-width="1.8" filter="url(#stoneGlow)"/>
+      <path d="m23 101 49-1" stroke="#ffe89a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </svg>
+  </span>
+  <span class="snap-control-copy"><span id="wholeSnapTitle">INFINITY GAUNTLET</span><small id="wholeSnapHint">DISINTEGRATE THE PAGE</small></span>
 </button>
 
 <main id="top">
