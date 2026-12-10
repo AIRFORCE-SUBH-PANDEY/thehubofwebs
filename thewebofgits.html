@@ -1368,7 +1368,8 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   function sound(reverse){
     var audio=reverse?reverseAudio:snapAudio;
     try{
-      audio.pause();audio.currentTime=0;
+      audio.pause();
+      if(audio.readyState>0){try{audio.currentTime=0;}catch(ignore){}}
       var playback=audio.play();
       if(playback&&playback.then)playback.then(function(){
         hint.textContent=reverse?'TIME STONE AUDIO PLAYING':'SNAP AUDIO PLAYING';
