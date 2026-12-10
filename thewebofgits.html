@@ -755,7 +755,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 }
 
 /* Floating Infinity Gauntlet — desktop corner trigger */
-#wholeSnapControl{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));z-index:99990;width:88px;height:104px;display:grid;place-items:center;padding:0;border:0;border-radius:22px;background:transparent;color:#ffe7a0;cursor:pointer;filter:drop-shadow(0 8px 12px #0009) drop-shadow(0 0 12px #ffbd3966);transition:transform .22s ease,filter .22s ease;-webkit-tap-highlight-color:transparent}
+#wholeSnapControl{position:fixed;right:max(28px,env(safe-area-inset-right));top:max(28px,env(safe-area-inset-top));bottom:auto;z-index:99990;width:88px;height:104px;display:grid;place-items:center;padding:0;border:0;border-radius:22px;background:transparent;color:#ffe7a0;cursor:pointer;filter:drop-shadow(0 8px 12px #0009) drop-shadow(0 0 12px #ffbd3966);transition:transform .22s ease,filter .22s ease;-webkit-tap-highlight-color:transparent}
 #wholeSnapControl:hover{transform:translateY(-5px) scale(1.08);filter:drop-shadow(0 12px 16px #000b) drop-shadow(0 0 22px #ffbd39cc)}
 #wholeSnapControl:active{transform:scale(.92)}
 #wholeSnapControl:focus-visible{outline:2px solid #ffe08a;outline-offset:5px}
@@ -769,7 +769,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 @keyframes gauntlet-charge{from{filter:brightness(1)}to{filter:brightness(1.65) drop-shadow(0 0 16px #ffe16b)}}
 .snap-dust-particle{position:fixed;z-index:99980;pointer-events:none;border-radius:2px;will-change:transform,opacity;box-shadow:0 0 7px currentColor}
 [data-whole-snap-hidden="true"]{pointer-events:none!important;user-select:none!important}
-@media(max-width:600px){#wholeSnapControl{right:12px;bottom:max(18px,env(safe-area-inset-bottom));width:64px;height:78px}}
+@media(max-width:600px){#wholeSnapControl{right:12px;top:max(18px,env(safe-area-inset-top));bottom:auto;width:64px;height:78px}}
 @media(prefers-reduced-motion:reduce){#wholeSnapControl,.snap-gauntlet{transition:none;animation:none!important}}
 
 </style>
