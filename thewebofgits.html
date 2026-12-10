@@ -1358,19 +1358,12 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   }
   function clear(){timers.forEach(clearTimeout);timers=[];token++;}
   function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  var snapAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_snap_sound.mp3');
+  var reverseAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_reverse_sound.mp3');
+  snapAudio.preload='auto';reverseAudio.preload='auto';
   function sound(reverse){
-    try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();
-      var n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
-      o.type='sawtooth';o.frequency.setValueAtTime(reverse?155:118,n);o.frequency.exponentialRampToValueAtTime(reverse?680:32,n+.58);
-      f.type='lowpass';f.frequency.setValueAtTime(1450,n);f.frequency.exponentialRampToValueAtTime(260,n+.58);
-      g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.085,n+.025);g.gain.exponentialRampToValueAtTime(.0001,n+.66);
-      o.connect(f);f.connect(g);g.connect(audioCtx.destination);o.start(n);o.stop(n+.68);
-      var len=Math.floor(audioCtx.sampleRate*.4),b=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=b.getChannelData(0);
-      for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
-      var s=audioCtx.createBufferSource(),ng=audioCtx.createGain(),nf=audioCtx.createBiquadFilter();s.buffer=b;nf.type='bandpass';nf.frequency.value=reverse?1350:680;
-      ng.gain.setValueAtTime(.0001,n);ng.gain.exponentialRampToValueAtTime(.05,n+.02);ng.gain.exponentialRampToValueAtTime(.0001,n+.4);
-      s.connect(nf);nf.connect(ng);ng.connect(audioCtx.destination);s.start(n);s.stop(n+.42);
-    }catch(e){}
+    var audio=reverse?reverseAudio:snapAudio;
+    try{audio.pause();audio.currentTime=0;var playback=audio.play();if(playback&&playback.catch)playback.catch(function(){});}catch(e){}
   }
   function burst(el){
     var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
