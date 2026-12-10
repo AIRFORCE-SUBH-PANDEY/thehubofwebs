@@ -1396,32 +1396,35 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   }
   function clear(){timers.forEach(clearTimeout);timers=[];token++;}
   function later(fn,ms){timers.push(setTimeout(fn,ms));}
-  // Use the original Google Thanos Easter-egg recordings (snap + Time Stone).
-  // Keep the known public mirror as a fallback if Google's legacy endpoint fails.
-  var snapAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_snap_sound.mp3');
+  // Exact sound assets from elgooG's own Thanos effect.
+  var snapAudio=new Audio('https://elgoog.im/assets/p/thanos/mp3/thanos_snap_sound.mp3');
+  var dustAudio=new Audio('https://elgoog.im/assets/p/thanos/mp3/thanos_dust_1.mp3');
+  // Keep the existing restore recording for the Time Stone reversal.
   var reverseAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_reverse_sound.mp3');
-  var snapFallback='https://e-webdev.ru/example/experiments/thanos-snap/sound/thanos_snap_sound.mp3';
   var reverseFallback='https://e-webdev.ru/example/experiments/thanos-snap/sound/thanos_reverse_sound.mp3';
-  snapAudio.preload='auto';reverseAudio.preload='auto';
-  snapAudio.volume=1;reverseAudio.volume=1;
-  [[snapAudio,snapFallback],[reverseAudio,reverseFallback]].forEach(function(pair){
-    var audio=pair[0],fallback=pair[1],switched=false;
-    audio.addEventListener('error',function(){
-      if(!switched){switched=true;audio.src=fallback;audio.load();}
-      else console.error('Both Thanos audio sources failed:',audio.currentSrc||audio.src);
-    });
+  [snapAudio,dustAudio,reverseAudio].forEach(function(audio){audio.preload='auto';audio.volume=1;});
+  var reverseSwitched=false;
+  reverseAudio.addEventListener('error',function(){
+    if(!reverseSwitched){reverseSwitched=true;reverseAudio.src=reverseFallback;reverseAudio.load();}
+    else console.error('Thanos restore audio failed:',reverseAudio.currentSrc||reverseAudio.src);
   });
-  function sound(reverse){
-    var audio=reverse?reverseAudio:snapAudio;
+  function playAudio(audio,label){
     try{
       audio.pause();audio.currentTime=0;
       var playback=audio.play();
       if(playback&&playback.catch)playback.catch(function(err){
-        console.error('Thanos sound playback rejected:',err&&err.name?err.name:err);
+        console.error('Thanos '+label+' playback rejected:',err&&err.name?err.name:err);
       });
-    }catch(err){console.error('Thanos sound playback failed:',err);}
+    }catch(err){console.error('Thanos '+label+' playback failed:',err);}
+  }
+  function sound(reverse){
+    playAudio(reverse?reverseAudio:snapAudio,reverse?'restore':'snap');
+  }
+  function dustSound(){
+    playAudio(dustAudio,'dust');
   }
   function burst(el){
+    dustSound();
     var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
     var area=r.width*r.height,count=Math.min(420,Math.max(110,Math.round(area/1500)));
     var colors=['#d8d5ce','#eee9dc','#b9b7b0','#f3d58a','#c7c5be','#9babbc','#fff'];
