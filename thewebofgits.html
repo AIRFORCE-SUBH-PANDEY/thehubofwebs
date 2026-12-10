@@ -761,6 +761,20 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 #wholeSnapControl:focus-visible{outline:2px solid #ffe08a;outline-offset:5px}
 #wholeSnapControl .snap-gauntlet{display:grid;place-items:center;width:100%;height:100%;animation:gauntlet-float 3.2s ease-in-out infinite}
 #wholeSnapControl .snap-gauntlet svg{width:100%;height:100%;overflow:visible}
+#wholeSnapControl::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#ffe88b55 0%,#ffbf3330 38%,transparent 72%);opacity:.55;transform:scale(.82);animation:gauntlet-aura 2.4s ease-in-out infinite;pointer-events:none}
+#wholeSnapControl::after{content:"✦";position:absolute;top:3px;right:8px;color:#fff2a8;font-size:17px;text-shadow:0 0 8px #ffd34d,0 0 18px #ff9e20;animation:gauntlet-spark 2s ease-in-out infinite;pointer-events:none}
+#wholeSnapControl .snap-gauntlet svg path[filter*="stoneGlow"]{transform-box:fill-box;transform-origin:center;animation:stone-pulse 1.8s ease-in-out infinite}
+#wholeSnapControl .snap-gauntlet svg path[fill="#e84b45"]{filter:drop-shadow(0 0 4px #ff524d);animation:stone-pulse 2.1s ease-in-out infinite .2s}
+#wholeSnapControl .snap-gauntlet svg path[fill="#55c96b"]{filter:drop-shadow(0 0 4px #61ff88);animation:stone-pulse 2.1s ease-in-out infinite .5s}
+#wholeSnapControl .snap-gauntlet svg path[fill="#e7a52d"]{filter:drop-shadow(0 0 4px #ffd15b);animation:stone-pulse 2.1s ease-in-out infinite .8s}
+#wholeSnapControl[aria-pressed="true"]::before{opacity:1;animation:gauntlet-charge-aura .42s ease-in-out infinite alternate}
+#wholeSnapControl[aria-pressed="true"]::after{content:"✧";font-size:27px;animation:gauntlet-charge-spark .3s ease-in-out infinite alternate}
+#wholeSnapControl[aria-pressed="true"] .snap-gauntlet svg{filter:brightness(1.35) drop-shadow(0 0 12px #ffe16b)}
+@keyframes gauntlet-aura{0%,100%{opacity:.28;transform:scale(.78)}50%{opacity:.8;transform:scale(1.12)}}
+@keyframes gauntlet-spark{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@keyframes stone-pulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes gauntlet-charge-aura{from{transform:scale(.9);filter:blur(0)}to{transform:scale(1.35);filter:blur(3px)}}
+@keyframes gauntlet-charge-spark{from{opacity:.5;transform:scale(.7) rotate(0)}to{opacity:1;transform:scale(1.5) rotate(50deg)}}
 #wholeSnapControl .snap-control-copy{position:absolute;right:0;bottom:-18px;white-space:nowrap;padding:4px 8px;border:1px solid #d99c3b66;border-radius:999px;background:#17110ee8;color:#ffe7a0;font:700 9px/1.1 "Instrument Sans",system-ui;letter-spacing:.12em;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
 #wholeSnapControl:hover .snap-control-copy,#wholeSnapControl:focus-visible .snap-control-copy{opacity:1;transform:translateY(0)}
 #wholeSnapControl small{display:none}
