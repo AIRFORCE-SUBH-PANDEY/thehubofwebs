@@ -1018,6 +1018,22 @@ body{background:var(--bg)}
  #airforceBackdrop .af-contrail-thin{stroke-width:2.5}
 }
 
+
+/* Card identity labels live below the artwork, never over project screenshots. */
+.card-body>.art-top{
+  position:relative!important;inset:auto!important;z-index:1!important;
+  display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;
+  gap:8px;margin:0 0 16px;padding:0;
+}
+.card-body>.art-top .art-index,
+.card-body>.art-top .art-status{
+  display:inline-flex;align-items:center;min-height:28px;
+  padding:7px 11px;border:1px solid rgba(151,216,255,.34)!important;
+  border-radius:999px;background:rgba(12,39,62,.72)!important;
+  color:#d9efff!important;font-size:9px;line-height:1;
+  letter-spacing:.12em;box-shadow:none;backdrop-filter:blur(8px);
+}
+.card-body>.art-top .art-status{border-color:rgba(255,166,105,.42)!important;color:#ffc18f!important}
 </style>
 </head>
 <body>
@@ -1389,7 +1405,8 @@ body{background:var(--bg)}
     var number = items.indexOf(p) + 1;
     top.appendChild(el('span', 'art-index', 'PROJECT / ' + ('0' + number).slice(-2)));
     top.appendChild(el('span', 'art-status', feat ? '★ FEATURED' : (p.demoUrl ? '● LIVE DEMO' : 'OPEN SOURCE')));
-    art.appendChild(top);
+    // Keep project number and status out of the screenshot artwork.
+    // They are rendered as a dedicated metadata row in the card body.
 
     var glyphs = {
       'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗',
@@ -1426,8 +1443,8 @@ body{background:var(--bg)}
     art.appendChild(el('div', 'art-symbol', glyphs[p.id] || (p.language === 'Python' ? 'Py' : '◇')));
     c.appendChild(art);
 
-    if (feat) art.appendChild(el('div', 'star', '★ Featured project'));
     var body = el('div', 'card-body');
+    body.appendChild(top);
     var h = el('div', 'head');
     h.appendChild(el('h3', null, p.name));
     var l = el('span', 'lang');
