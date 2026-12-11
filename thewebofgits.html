@@ -839,10 +839,29 @@ body{background:var(--bg)}
 #airforceIntro .jet-lead{width:clamp(96px,15vw,176px);animation:jet-approach-lead 3.7s .15s cubic-bezier(.18,.72,.22,1) forwards}
 #airforceIntro .jet-left{width:clamp(58px,9vw,108px);opacity:.82;animation:jet-approach-left 3.8s .28s cubic-bezier(.18,.72,.22,1) forwards}
 #airforceIntro .jet-right{width:clamp(58px,9vw,108px);opacity:.82;animation:jet-approach-right 3.75s .4s cubic-bezier(.18,.72,.22,1) forwards}
-@keyframes jet-approach-lead{0%{transform:translate(-50%,-50%) translateY(-3vh) scale(.025);opacity:0;filter:blur(2px) drop-shadow(0 0 4px #65caff55)}12%{opacity:1}48%{transform:translate(-50%,-50%) translateY(3vh) scale(.8);filter:blur(0) drop-shadow(0 0 18px #65caffaa)}78%{opacity:1}100%{transform:translate(-50%,-50%) translateY(30vh) scale(4.8);opacity:0;filter:blur(3px) drop-shadow(0 0 34px #65caffcc)}}
-@keyframes jet-approach-left{0%{transform:translate(-50%,-50%) translateY(-4vh) scale(.018);opacity:0}18%{opacity:.82}52%{transform:translate(-50%,-50%) translate(-12vw,5vh) scale(.62);opacity:.9}100%{transform:translate(-50%,-50%) translate(-43vw,27vh) scale(3.5);opacity:0;filter:blur(3px)}}
-@keyframes jet-approach-right{0%{transform:translate(-50%,-50%) translateY(-4vh) scale(.018);opacity:0}18%{opacity:.82}52%{transform:translate(-50%,-50%) translate(12vw,5vh) scale(.62);opacity:.9}100%{transform:translate(-50%,-50%) translate(43vw,27vh) scale(3.5);opacity:0;filter:blur(3px)}}
-#airforceIntro .mountain-scene{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:0;transform:translateY(42vh) scale(.075);transform-origin:50% 54%;will-change:transform,opacity;animation:mountain-arrive 4.5s 3.45s cubic-bezier(.16,.72,.2,1) forwards}
+@keyframes jet-approach-lead{
+  0%{transform:translate(-50%,-50%) translateY(-5vh) rotate(180deg) scale(.025);opacity:0;filter:blur(2px) drop-shadow(0 0 4px #65caff55)}
+  12%{opacity:1}
+  42%{transform:translate(-50%,-50%) translateY(5vh) rotate(180deg) scale(.95);opacity:1;filter:blur(0) drop-shadow(0 0 20px #65caffbb)}
+  58%{transform:translate(-50%,-50%) translateY(13vh) rotate(180deg) scale(2.1);opacity:1}
+  66%{transform:translate(-50%,-50%) translateY(8vh) rotate(225deg) scale(2.65);opacity:1;filter:drop-shadow(0 0 30px #8bdcff)}
+  100%{transform:translate(-50%,-50%) translateY(-125vh) rotate(360deg) scale(5.2);opacity:0;filter:blur(5px) drop-shadow(0 0 42px #65caff)}
+}
+@keyframes jet-approach-left{
+  0%{transform:translate(-50%,-50%) translate(-3vw,-5vh) rotate(180deg) scale(.018);opacity:0}
+  18%{opacity:.86}
+  48%{transform:translate(-50%,-50%) translate(-13vw,7vh) rotate(180deg) scale(.78);opacity:.92}
+  62%{transform:translate(-50%,-50%) translate(-9vw,12vh) rotate(205deg) scale(1.75);opacity:1}
+  100%{transform:translate(-50%,-50%) translate(-3vw,-118vh) rotate(360deg) scale(4.4);opacity:0;filter:blur(5px)}
+}
+@keyframes jet-approach-right{
+  0%{transform:translate(-50%,-50%) translate(3vw,-5vh) rotate(180deg) scale(.018);opacity:0}
+  18%{opacity:.86}
+  48%{transform:translate(-50%,-50%) translate(13vw,7vh) rotate(180deg) scale(.78);opacity:.92}
+  62%{transform:translate(-50%,-50%) translate(9vw,12vh) rotate(155deg) scale(1.75);opacity:1}
+  100%{transform:translate(-50%,-50%) translate(3vw,-118vh) rotate(360deg) scale(4.4);opacity:0;filter:blur(5px)}
+}
+#airforceIntro .mountain-scene{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:0;transform:translateY(42vh) scale(.075);transform-origin:50% 54%;will-change:transform,opacity;animation:mountain-arrive 4.5s 3.15s cubic-bezier(.16,.72,.2,1) forwards}
 #airforceIntro .mountain-scene svg{position:absolute;inset:auto 0 0;width:100%;height:82%;overflow:visible}
 #airforceIntro .mountain-caption{position:absolute;bottom:clamp(95px,16vh,160px);left:20px;right:20px;text-align:center;font:700 11px/1.5 "Instrument Sans",sans-serif;letter-spacing:.34em;color:#c1d9ec;text-transform:uppercase;opacity:0;animation:caption-in .8s 4.15s forwards}
 @keyframes mountain-arrive{0%{opacity:0;transform:translateY(42vh) scale(.075);filter:blur(8px)}16%{opacity:1}55%{opacity:1;transform:translateY(0) scale(1.08);filter:blur(0)}82%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
