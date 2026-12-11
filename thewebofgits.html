@@ -1306,12 +1306,12 @@ main{position:relative;z-index:1}
   #airforceBackdrop svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;display:block!important;overflow:hidden!important}
   #airforceBackdrop>svg:not(.af-phone-scene){visibility:hidden!important;opacity:0!important}
   #airforceBackdrop .af-phone-scene{display:block!important;visibility:visible!important;opacity:1!important}
-  #airforceBackdrop .af-phone-jet{animation:af-phone-fly 7s ease-in-out infinite alternate}
+  #airforceBackdrop .af-phone-jet{animation:af-phone-float 7s ease-in-out infinite alternate}
   #airforceBackdrop:before{background:linear-gradient(180deg,rgba(4,13,27,.08),rgba(4,15,29,.16) 54%,rgba(4,15,29,.55))!important;z-index:2!important}
   #airforceBackdrop:after{z-index:3!important;opacity:.45!important}
 }
 @media (min-width:701px){#airforceBackdrop .af-phone-scene{display:none!important}}
-@keyframes af-phone-fly{from{transform:translate(214px,158px) scale(.86)}to{transform:translate(222px,146px) scale(.9)}}
+@keyframes af-phone-float{from{translate:0 4px}to{translate:0 -5px}}
 
 </style>
 </head>
