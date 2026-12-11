@@ -1642,7 +1642,7 @@ body{background:var(--bg)}
     window.clearTimeout(timer);
     revealBackdrop();
     intro.classList.add('is-leaving');
-    window.setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},1450);
+    window.setTimeout(function(){intro.style.display='none';},1850);
   }
   function playIntro(){
     if(reduced){intro.remove();revealBackdrop();return;}
@@ -1657,7 +1657,7 @@ body{background:var(--bg)}
     timer=window.setTimeout(closeIntro,8200);
   }
   var seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}
-  if(seen||reduced){intro.remove();revealBackdrop();}
+  if(seen||reduced){intro.style.display='none';revealBackdrop();}
   else{timer=window.setTimeout(closeIntro,8200);}
   if(replay)replay.addEventListener('click',playIntro);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro.isConnected)closeIntro();});
