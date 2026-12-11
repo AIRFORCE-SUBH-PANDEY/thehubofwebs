@@ -1313,6 +1313,27 @@ main{position:relative;z-index:1}
 @media (min-width:701px){#airforceBackdrop .af-phone-scene{display:none!important}}
 @keyframes af-phone-float{from{translate:0 4px}to{translate:0 -5px}}
 
+
+/* One consistent two-crest mountain design across the intro handoff and live page. */
+@media(max-width:700px){
+  #airforceIntro .mountain-scene svg{display:block!important;opacity:1!important;transform:none!important}
+  #airforceIntro .mountain-scene{bottom:0!important;height:38svh!important;min-height:250px!important}
+  #airforceBackdrop .af-phone-scene{display:block!important;visibility:visible!important;opacity:1!important}
+  #airforceBackdrop .af-phone-jet{
+    transform:translate(105px,70px) scale(.30)!important;
+    transform-origin:0 0!important;
+    animation:af-phone-float 7s ease-in-out infinite alternate!important;
+    filter:drop-shadow(0 0 7px rgba(190,231,255,.95))!important;
+  }
+  #airforceBackdrop .af-phone-scene path[fill="url(#afPhonePeak)"]{opacity:.74!important}
+  #airforceBackdrop .af-phone-scene path[fill="#0b2a45"]{opacity:.86!important}
+  #airforceBackdrop .af-phone-scene path[stroke="url(#afPhoneTrail)"]{stroke-width:5!important;opacity:1!important}
+  #airforceBackdrop .af-phone-scene path[stroke="#e8f7ff"]{stroke-width:2!important;opacity:.9!important}
+}
+@media(min-width:701px){
+  #airforceBackdrop .af-phone-scene{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1353,9 +1374,9 @@ main{position:relative;z-index:1}
       </defs>
       <path d="M0 844V692L48 665 112 590 174 677 222 649 285 558 342 660 390 686V844Z" fill="url(#afPhonePeak)" opacity=".58"/>
       <path d="M0 844V735L62 700 112 628 166 704 224 677 285 600 342 692 390 716V844Z" fill="#0b2a45" opacity=".72"/>
-      <path d="M76 238 C118 191 151 170 205 158" fill="none" stroke="url(#afPhoneTrail)" stroke-width="5" stroke-linecap="round" opacity=".9" filter="drop-shadow(0 0 5px rgba(190,231,255,.75))"/>
-      <path d="M82 250 C124 203 158 182 211 170" fill="none" stroke="#e8f7ff" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
-      <g class="af-phone-jet" transform="translate(218 154) scale(.88)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="2" stroke-linejoin="round" filter="drop-shadow(0 0 7px rgba(190,231,255,.95))">
+      <path d="M24 224 C76 176 112 142 178 119" fill="none" stroke="url(#afPhoneTrail)" stroke-width="5" stroke-linecap="round" opacity=".9" filter="drop-shadow(0 0 5px rgba(190,231,255,.75))"/>
+      <path d="M31 239 C83 191 119 157 184 134" fill="none" stroke="#e8f7ff" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
+      <g class="af-phone-jet" transform="translate(105 70) scale(.30)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="2" stroke-linejoin="round" filter="drop-shadow(0 0 7px rgba(190,231,255,.95))">
         <path d="M300 397 281 350 266 300 218 275 25 247 28 226 236 222 260 181 232 72 250 48 286 166 300 188 314 166 350 48 368 72 340 181 364 222 572 226 575 247 382 275 334 300 319 350Z"/>
         <path d="m258 224 42-23 42 23-18 83-24 49-24-49z" fill="#183d5c" stroke="#d7edfb" stroke-width="3"/>
         <path d="M300 198c-23 0-35 23-34 48l9 50 25 24 25-24 9-50c1-25-11-48-34-48Z" fill="#78a9c9" stroke="#e8f7ff" stroke-width="3"/>
@@ -1394,7 +1415,7 @@ main{position:relative;z-index:1}
      <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
    </svg>
   <div class="intro-title">IDEAS TAKE FLIGHT. PROJECTS REACH NEW HEIGHTS.<span class="intro-sub">WEB OF GITS · DIGITAL FLIGHT DECK</span></div>
-  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".36" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient></defs><path fill="#123858" d="M0 665 150 515 260 560 430 340 560 500 720 275 850 455 1030 225 1170 465 1335 305 1470 500 1600 395V900H0Z"/><path fill="url(#introPeak)" d="M0 730 150 570 260 615 430 395 560 555 720 330 850 510 1030 280 1170 520 1335 360 1470 555 1600 450V900H0Z"/><path fill="#e5f5ff" opacity=".9" d="m390 448 40-53 48 69-40-24-18 7zm285-80 45-38 42 75-45-26-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/><path fill="#07192d" opacity=".82" d="M0 805q390-92 790-6t810-7v108H0Z"/></svg></div>
+  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".36" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient></defs><path fill="#123858" d="M0 690 180 620 430 330 680 625 900 560 1160 285 1410 620 1600 690V900H0Z"/><path fill="url(#introPeak)" d="M0 735 180 665 430 385 680 670 900 610 1160 340 1410 665 1600 735V900H0Z"/><path fill="#e5f5ff" opacity=".9" d="m365 415 65-30 65 48-67-20-63 2zm665-35 130-40 115 85-120-48-125 3z"/><path fill="#07192d" opacity=".82" d="M0 805q390-92 790-6t810-7v108H0Z"/></svg></div>
   <div class="mountain-caption">FROM THE HIMALAYAS TO THE HORIZON · BUILT TO EXPLORE</div>
 </div>
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -2166,89 +2187,3 @@ main{position:relative;z-index:1}
 
 </body>
 </html>
-
-/* MOBILE BACKDROP RECOVERY: retain the real SVG scenery; lower and soften its ridge. */
-@media (max-width:700px){
-  #airforceBackdrop{opacity:.92!important;background:linear-gradient(180deg,#07182e 0%,#123a5b 58%,#07182b 100%)!important;}
-  #airforceBackdrop.is-revealed{opacity:.92!important;}
-  #airforceBackdrop svg{display:block!important;visibility:visible!important;opacity:1!important;z-index:0!important;}
-  #airforceBackdrop .af-mountain-ridges{
-    display:inline!important;visibility:visible!important;
-    opacity:.48!important;
-    transform:translate3d(0,145px,0) scale(.98)!important;
-    transform-origin:50% 100%!important;
-  }
-  #airforceBackdrop .af-phone-mountains{display:none!important;}
-  #airforceBackdrop .af-flight-path{
-    display:inline!important;visibility:visible!important;opacity:.28!important;
-    transform:translate3d(0,-105px,0) scale(.54)!important;
-    transform-origin:50% 8%!important;
-  }
-  #airforceBackdrop:before{
-    background:linear-gradient(180deg,rgba(4,13,27,.16) 0%,rgba(5,18,34,.22) 50%,rgba(4,15,29,.62) 100%)!important;
-  }
-  #airforceBackdrop:after{
-    background:linear-gradient(180deg,rgba(3,12,25,.06),transparent 42%,rgba(3,13,25,.12))!important;
-  }
-}
-
-
-/* MOBILE SCENERY REFINEMENT: two clean peaks and a prominent full-width aircraft trail. */
-@media(max-width:700px){
-  #airforceBackdrop .af-mountain-ridges{
-    opacity:.43!important;
-    transform:translate3d(0,145px,0) scale(1)!important;
-    transform-origin:50% 100%!important;
-  }
-  #airforceBackdrop .af-flight-path{
-    opacity:.9!important;
-    transform:translate3d(0,-95px,0) scale(.72)!important;
-    transform-origin:50% 8%!important;
-  }
-  #airforceBackdrop .af-trailing-jet{
-    opacity:1!important;
-    filter:drop-shadow(0 0 7px rgba(193,230,255,.95)) drop-shadow(0 0 18px rgba(85,174,235,.72))!important;
-  }
-  #airforceBackdrop .af-contrail{opacity:1!important;stroke-width:10!important;}
-  #airforceBackdrop .af-contrail-thin{opacity:.92!important;stroke-width:3!important;}
-}
-
-
-/* ===== DEFINITIVE PHONE AIRCRAFT + MOUNTAIN VISIBILITY FIX ===== */
-@media (max-width:700px){
-  /* Restore the actual SVG ridge layer; previous rules hid it with visibility:hidden. */
-  #airforceBackdrop .af-mountain-ridges{
-    display:inline!important;
-    visibility:visible!important;
-    opacity:.34!important;
-    transform:translate3d(0,105px,0) scale(1)!important;
-    transform-origin:50% 100%!important;
-  }
-  /* The earlier scaled flight-path group pushed its plane outside the phone viewport.
-     Keep the trail full-width and independently place the aircraft inside the viewBox. */
-  #airforceBackdrop .af-flight-path{
-    transform:none!important;
-    transform-origin:0 0!important;
-    opacity:.96!important;
-  }
-  #airforceBackdrop .af-trailing-jet{
-    transform-box:view-box!important;
-    transform-origin:0 0!important;
-    transform:translate(790px,155px) rotate(7deg) scale(2.65)!important;
-    opacity:1!important;
-    filter:drop-shadow(0 0 7px rgba(190,231,255,.95)) drop-shadow(0 0 16px rgba(85,174,235,.8))!important;
-  }
-  #airforceBackdrop .af-contrail{
-    d:path("M35 245 C250 105 470 105 790 155")!important;
-    stroke-width:10!important;
-    opacity:.95!important;
-  }
-  #airforceBackdrop .af-contrail-thin{
-    d:path("M45 263 C260 123 480 123 790 173")!important;
-    stroke-width:3!important;
-    opacity:.82!important;
-  }
-  #airforceBackdrop:before{
-    background:linear-gradient(180deg,rgba(4,13,27,.12) 0%,rgba(5,18,34,.2) 55%,rgba(4,15,29,.7) 100%)!important;
-  }
-}
