@@ -1019,21 +1019,32 @@ body{background:var(--bg)}
 }
 
 
-/* Card identity labels live below the artwork, never over project screenshots. */
-.card-body>.art-top{
-  position:relative!important;inset:auto!important;z-index:1!important;
-  display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;
-  gap:8px;margin:0 0 16px;padding:0;
+/* Explicit, unique card metadata row: rendered beneath artwork, above project title. */
+.card .card-meta-row{
+  position:static!important;inset:auto!important;z-index:auto!important;
+  width:100%;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;flex-wrap:wrap!important;gap:9px!important;
+  margin:0 0 17px!important;padding:0!important;
+  pointer-events:auto;
 }
-.card-body>.art-top .art-index,
-.card-body>.art-top .art-status{
-  display:inline-flex;align-items:center;min-height:28px;
-  padding:7px 11px;border:1px solid rgba(151,216,255,.34)!important;
-  border-radius:999px;background:rgba(12,39,62,.72)!important;
-  color:#d9efff!important;font-size:9px;line-height:1;
-  letter-spacing:.12em;box-shadow:none;backdrop-filter:blur(8px);
+.card .card-meta-row .art-index,
+.card .card-meta-row .art-status{
+  position:static!important;display:inline-flex!important;float:none!important;
+  align-items:center!important;justify-content:center!important;
+  min-height:30px!important;width:auto!important;
+  margin:0!important;padding:8px 12px!important;
+  border:1px solid rgba(151,216,255,.38)!important;border-radius:999px!important;
+  background:rgba(7,30,52,.88)!important;color:#e4f4ff!important;
+  font:800 9px/1.1 "Instrument Sans",sans-serif!important;
+  letter-spacing:.12em!important;text-transform:uppercase!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.16)!important;
+  backdrop-filter:blur(9px);
 }
-.card-body>.art-top .art-status{border-color:rgba(255,166,105,.42)!important;color:#ffc18f!important}
+.card .card-meta-row .art-status{
+  border-color:rgba(255,166,105,.55)!important;
+  background:rgba(104,49,27,.52)!important;color:#ffc18f!important;
+}
+.card-art>.art-top,.card-art>.card-meta-row{display:none!important}
 </style>
 </head>
 <body>
@@ -1401,7 +1412,7 @@ body{background:var(--bg)}
     c.style.setProperty('--lc', LC[p.language] || LC.Other);
 
     var art = el('div', 'card-art');
-    var top = el('div', 'art-top');
+    var top = el('div', 'card-meta-row');
     var number = items.indexOf(p) + 1;
     top.appendChild(el('span', 'art-index', 'PROJECT / ' + ('0' + number).slice(-2)));
     top.appendChild(el('span', 'art-status', feat ? '★ FEATURED' : (p.demoUrl ? '● LIVE DEMO' : 'OPEN SOURCE')));
