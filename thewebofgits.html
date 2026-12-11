@@ -977,6 +977,25 @@ body{background:var(--bg)}
 .card .desc,.card-note{color:#b5cce0}
 .card .lang{color:#c5e5f8}
 .card .lang i{box-shadow:0 0 12px currentColor}
+
+/* Make the new mission content visible immediately, not buried below the old description. */
+.mission-brief{
+  display:grid!important;grid-template-columns:34px minmax(0,1fr);gap:11px;
+  margin:18px 0 12px!important;padding:14px 15px!important;
+  border:1px solid rgba(107,199,246,.38)!important;border-left:3px solid #f39a59!important;
+  border-radius:13px!important;
+  background:linear-gradient(105deg,rgba(18,61,91,.9),rgba(8,29,51,.94))!important;
+  box-shadow:inset 0 1px 0 rgba(220,243,255,.1),0 8px 22px rgba(0,0,0,.14)!important;
+}
+.mission-wing{width:30px!important;height:30px!important;border-radius:9px!important;background:rgba(243,154,89,.16)!important;color:#ffb36d!important}
+.mission-kicker{color:#86d4ff!important;font-size:9px!important;letter-spacing:.2em!important}
+.mission-copy p{color:#d6e8f5!important;font-size:12px!important;line-height:1.55!important}
+.card-tags{display:flex!important;flex-wrap:wrap;gap:7px!important;margin:0 0 14px!important}
+.card-tag{padding:6px 10px!important;border:1px solid rgba(119,195,237,.34)!important;border-radius:999px!important;background:rgba(26,75,108,.38)!important;color:#c9e9fb!important;font-size:9px!important;font-weight:800!important;letter-spacing:.07em!important}
+.card-tag:before{background:#ff9a5b!important;box-shadow:0 0 8px rgba(255,154,91,.75)!important}
+.card .desc{margin-top:8px!important}
+@media(max-width:640px){.mission-brief{margin:14px 0 10px!important;padding:12px!important}.card-tags{gap:6px!important}}
+
 .card .btn{border:1px solid rgba(164,218,247,.3);box-shadow:0 5px 16px rgba(0,0,0,.16);transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
 .card .btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .card .btn.outline{background:rgba(139,202,238,.08);color:#d8efff;border-color:rgba(163,215,243,.32)}
@@ -1416,9 +1435,6 @@ body{background:var(--bg)}
     l.appendChild(document.createTextNode(p.language));
     h.appendChild(l);
     body.appendChild(h);
-    body.appendChild(el('p', 'desc', p.description));
-    var note = PROJECT_NOTES[p.id];
-    if (note) body.appendChild(el('p', 'card-note', note));
 
     var missionSpecs = {
       'nostalgic-chess': { brief: 'A classic strategy sortie: challenge the computer or play locally on a full 3D board.', tags: ['3D BOARD','LOCAL + AI','ADAPTIVE DIFFICULTY'] },
@@ -1442,6 +1458,9 @@ body{background:var(--bg)}
     var tags = el('div', 'card-tags');
     mission.tags.forEach(function (tag) { tags.appendChild(el('span', 'card-tag', tag)); });
     body.appendChild(tags);
+    body.appendChild(el('p', 'desc', p.description));
+    var note = PROJECT_NOTES[p.id];
+    if (note) body.appendChild(el('p', 'card-note', note));
 
     var r = el('div', 'row');
     if (p.demoUrl) {
