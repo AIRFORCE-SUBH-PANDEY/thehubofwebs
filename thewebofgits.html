@@ -93,6 +93,33 @@ kbd{font:600 12px "Instrument Sans";border:1px solid var(--line);border-bottom-w
 .card .btn.solid{box-shadow:0 8px 22px color-mix(in srgb,var(--lc) 22%,transparent)}
 .card .btn.outline{background:transparent;border:1px solid rgba(255,255,255,.72);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
 .card .btn.outline:hover{background:rgba(255,255,255,.08);border-color:#fff}
+
+/* Flight-deck card upgrade: readable mission briefs, telemetry chips and cinematic artwork */
+.card{border-color:color-mix(in srgb,var(--lc) 38%,var(--line));background:linear-gradient(155deg,rgba(7,25,47,.98),color-mix(in srgb,var(--lc) 8%,var(--solid)) 58%,rgba(4,16,31,.98));box-shadow:0 18px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(190,228,255,.12)}
+.card-art{height:190px;background-image:linear-gradient(115deg,rgba(3,17,34,.2),rgba(4,22,42,.68)),linear-gradient(120deg,color-mix(in srgb,var(--lc) 48%,#071a30),#07172b 78%)}
+.card-art:after{width:260px;height:260px;right:8%;top:-150px;box-shadow:0 0 0 28px rgba(116,202,255,.055),0 0 0 58px rgba(116,202,255,.035),0 0 0 88px rgba(116,202,255,.02)}
+.card-art.has-shot .card-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:saturate(.86) contrast(1.08);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.card:hover .card-art.has-shot .card-shot{transform:scale(1.045);opacity:.94}
+.card-art.has-shot:before{z-index:1;background:linear-gradient(90deg,rgba(3,15,30,.68),rgba(3,15,30,.08) 70%),linear-gradient(0deg,rgba(3,15,30,.55),transparent 75%),linear-gradient(rgba(190,225,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(190,225,255,.09) 1px,transparent 1px);background-size:auto,auto,28px 28px,28px 28px;mask-image:none}
+.art-top{z-index:3}.art-index,.art-status{border-color:rgba(151,216,255,.38);background:rgba(3,18,36,.72);box-shadow:0 5px 18px rgba(0,0,0,.18)}
+.art-symbol{z-index:2;margin-right:18px;color:#e7f6ff;text-shadow:0 0 28px color-mix(in srgb,var(--lc) 75%,transparent),0 8px 32px #000}
+.card .star{top: auto;bottom:14px;left:16px;border:1px solid rgba(255,190,111,.7);background:linear-gradient(100deg,#c65d2c,#9b4829);box-shadow:0 0 24px rgba(255,132,70,.24);font-size:10px;padding:8px 12px}
+.card-body{padding:24px 25px 25px}
+.card .head{align-items:flex-start}
+.card h3{color:#f2f8ff;text-shadow:0 2px 18px rgba(70,175,255,.13)}
+.card .desc{color:#b9cde0;min-height:4.8em}
+.mission-brief{position:relative;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;margin:0 0 18px;padding:14px 15px;border:1px solid color-mix(in srgb,var(--lc) 42%,rgba(129,190,226,.2));border-radius:14px;background:linear-gradient(120deg,rgba(12,43,70,.82),rgba(7,25,46,.74));box-shadow:inset 0 1px 0 rgba(210,238,255,.08)}
+.mission-brief:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--lc);box-shadow:0 0 12px var(--lc)}
+.mission-wing{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:#ffb45f;background:rgba(255,166,83,.12);font-size:16px}
+.mission-copy{min-width:0}.mission-kicker{display:block;margin-bottom:3px;color:#82cfff;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.mission-copy p{margin:0;color:#c5d8e9;font-size:12px;line-height:1.55}
+.card-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.card-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(130,197,239,.25);border-radius:999px;background:rgba(20,55,85,.48);color:#b9d8ef;font-size:10px;font-weight:700;letter-spacing:.035em}
+.card-tag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lc);box-shadow:0 0 8px var(--lc)}
+.card .row{margin-top:auto;border-top-color:rgba(125,190,232,.22)}
+.card .btn.solid{background:linear-gradient(110deg,#e66e3c,#b95c48 55%,#386e9e);color:#fff;border:1px solid rgba(255,193,135,.5);box-shadow:0 8px 24px rgba(226,107,60,.2)}
+.card .btn.outline{border-color:rgba(134,202,246,.42);background:rgba(12,39,64,.55);color:#d8efff}
+@media(max-width:640px){.card-art{height:164px}.card-body{padding:19px 17px 18px}.card .desc{min-height:0}.mission-brief{padding:12px}.card-tags{gap:6px}.card .row{gap:8px}.card .btn{flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){.card,.card-art .card-shot{transition:none!important}}
 .card .btn:not(.solid){background:color-mix(in srgb,var(--surface) 75%,transparent)}
 .card .link{font-size:13px}.card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}.card .row .btn{flex:0 0 auto}.card .row .btn.outline{margin-left:auto}
 .card.feat{background:linear-gradient(145deg,color-mix(in srgb,var(--lc) 16%,var(--solid)),var(--solid) 64%)}
@@ -1392,6 +1419,29 @@ body{background:var(--bg)}
     body.appendChild(el('p', 'desc', p.description));
     var note = PROJECT_NOTES[p.id];
     if (note) body.appendChild(el('p', 'card-note', note));
+
+    var missionSpecs = {
+      'nostalgic-chess': { brief: 'A classic strategy sortie: challenge the computer or play locally on a full 3D board.', tags: ['3D BOARD','LOCAL + AI','ADAPTIVE DIFFICULTY'] },
+      'omnimathsolver': { brief: 'A mathematics flight deck for symbolic calculus, algebra, matrices and live graph exploration.', tags: ['SYMBOLIC MATH','3D GRAPHING','CALCULUS + ALGEBRA'] },
+      'snake-server': { brief: 'Real-time multiplayer infrastructure with authoritative rooms and synchronized game state.', tags: ['WEBSOCKETS','MULTIPLAYER','REAL-TIME SYNC'] },
+      'ultimate-game-arcade': { brief: 'A launch platform for playable browser games, from quick matches to nostalgic experiences.', tags: ['GAME COLLECTION','BROWSER PLAY','ARCADE UI'] },
+      'cgpacalculator': { brief: 'An academic planning instrument for grades, semester scores and CGPA calculations.', tags: ['GRADE PLANNING','CGPA','ACADEMIC TOOL'] },
+      'expenses': { brief: 'A practical personal-finance console for tracking daily spending and reviewing expenses.', tags: ['EXPENSE LOG','BUDGETING','TRACKING'] },
+      'taskflow-web': { brief: 'A lightweight task command centre with a clean workflow and synchronized progress.', tags: ['TASK MANAGEMENT','FIREBASE','SYNC'] },
+      'taskflow-py': { brief: 'A Python workflow helper that turns task lists into a simple, focused routine.', tags: ['PYTHON','WORKFLOW','AUTOMATION'] },
+      'neon-run': { brief: 'A fast arcade challenge built around responsive controls, timing and score chasing.', tags: ['ARCADE','REACTION','HIGH SCORE'] }
+    };
+    var mission = missionSpecs[p.id] || { brief: 'Explore the build, inspect its capabilities and launch the live project.', tags: [p.language.toUpperCase(), 'OPEN SOURCE', 'LIVE BUILD'] };
+    var brief = el('div', 'mission-brief');
+    brief.appendChild(el('span', 'mission-wing', '✦'));
+    var briefCopy = el('div', 'mission-copy');
+    briefCopy.appendChild(el('span', 'mission-kicker', 'MISSION BRIEF'));
+    briefCopy.appendChild(el('p', null, mission.brief));
+    brief.appendChild(briefCopy);
+    body.appendChild(brief);
+    var tags = el('div', 'card-tags');
+    mission.tags.forEach(function (tag) { tags.appendChild(el('span', 'card-tag', tag)); });
+    body.appendChild(tags);
 
     var r = el('div', 'row');
     if (p.demoUrl) {
