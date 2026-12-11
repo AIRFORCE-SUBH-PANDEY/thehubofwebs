@@ -811,11 +811,10 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
 
 /* Air Force-inspired mountain atmosphere */
-#airforceBackdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1)}#airforceBackdrop.is-revealed{opacity:.92}
-#airforceBackdrop:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,13,27,.08) 0%,rgba(5,18,34,.12) 48%,rgba(4,15,29,.74) 100%);z-index:1}
-#airforceBackdrop svg{position:absolute;left:0;bottom:0;width:100%;height:min(76vh,850px);min-height:390px;filter:drop-shadow(0 -12px 34px rgba(50,139,197,.12))}
-#airforceBackdrop .ridge-back{opacity:.42;animation:ridge-drift 42s ease-in-out infinite alternate}
-#airforceBackdrop .ridge-front{opacity:.76;animation:ridge-drift 54s ease-in-out infinite alternate-reverse}
+#airforceBackdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 2.4s cubic-bezier(.2,.7,.2,1)}#airforceBackdrop.is-revealed{opacity:.92}
+#airforceBackdrop:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,13,27,.04) 0%,rgba(5,18,34,.1) 48%,rgba(4,15,29,.72) 100%);z-index:1}
+#airforceBackdrop svg{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 -14px 28px rgba(50,139,197,.16))}
+@media(max-width:700px){#airforceBackdrop svg{height:100%;min-height:100svh}}
 @keyframes ridge-drift{to{transform:translateX(1.5%)}}
 body{background:var(--bg)}
 .bg .blob{opacity:.18}
@@ -826,7 +825,7 @@ body{background:var(--bg)}
 #airforceReplay{display:inline-flex;align-items:center;gap:7px;margin-left:8px;padding:7px 11px;border:1px solid rgba(128,200,240,.3);border-radius:999px;background:rgba(9,30,54,.55);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.09em;cursor:pointer;backdrop-filter:blur(12px);transition:.2s}
 #airforceReplay:hover{color:var(--ink);border-color:var(--a1);background:rgba(30,91,137,.35)}
 /* Cinematic Air Force fly-in: aircraft pass first, Himalayan range rises after */
-#airforceIntro{position:fixed;inset:0;z-index:100005;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#123b60 0%,#071a31 48%,#020812 100%);color:#eff8ff;opacity:1;visibility:visible;perspective:1400px;isolation:isolate;transition:opacity 1.15s ease,visibility 1.15s ease}
+#airforceIntro{position:fixed;inset:0;z-index:100005;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#123b60 0%,#071a31 48%,#020812 100%);color:#eff8ff;opacity:1;visibility:visible;perspective:1400px;isolation:isolate;transition:opacity 1.5s ease,visibility 1.5s ease}
 #airforceIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 #airforceIntro .intro-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 88%,#397eaa55,transparent 55%),linear-gradient(180deg,#061329 0%,#0a2745 58%,#020914 100%);z-index:0}
 #airforceIntro .intro-grid{position:absolute;inset:0;z-index:1;opacity:.08;background-image:linear-gradient(rgba(115,192,237,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(115,192,237,.22) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(transparent,#000 50%,#000)}
@@ -873,19 +872,20 @@ body{background:var(--bg)}
 @keyframes caption-in{to{opacity:1}}
 @keyframes intro-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){
- #airforceIntro .jet{top:45%;width:clamp(112px,32vw,190px)}
- #airforceIntro .jet-lead{width:clamp(150px,43vw,245px)}
- #airforceIntro .jet-left,#airforceIntro .jet-right{width:clamp(85px,23vw,135px)}
- #airforceIntro .intro-title{bottom:clamp(82px,14vh,115px);font-size:clamp(15px,4vw,21px)}
- #airforceIntro .intro-label{letter-spacing:.2em;font-size:9px}
- #airforceIntro .mountain-caption{letter-spacing:.16em;font-size:9px}
+ #airforceIntro .jet{top:46%;width:clamp(112px,31vw,190px)}
+ #airforceIntro .jet-lead{width:clamp(160px,44vw,250px)}
+ #airforceIntro .jet-left,#airforceIntro .jet-right{width:clamp(92px,25vw,145px)}
+ #airforceIntro .intro-title{top:auto;bottom:clamp(76px,11vh,108px);left:14px;right:14px;font-size:clamp(13px,3.7vw,20px);line-height:1.35;letter-spacing:.07em}
+ #airforceIntro .intro-label{letter-spacing:.17em;font-size:9px}
+ #airforceIntro .mountain-caption{letter-spacing:.1em;font-size:8px;line-height:1.6;bottom:clamp(22px,5vh,42px)}
  #airforceReplay{margin-left:0;margin-top:6px}
 }
-@media(prefers-reduced-motion:reduce){#airforceIntro{display:none!important}#airforceBackdrop .ridge-back,#airforceBackdrop .ridge-front{animation:none!important}}
-@keyframes caption-in{to{opacity:1}}
-@keyframes intro-title-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:700px){#airforceIntro .intro-title{top:calc(50% + 75px)}#airforceIntro .jet{top:47%}#airforceIntro .jet-lead{width:clamp(86px,20vw,130px)}#airforceReplay{margin-left:0;margin-top:6px}}
-@media(prefers-reduced-motion:reduce){#airforceIntro{display:none!important}#airforceBackdrop .ridge-back,#airforceBackdrop .ridge-front{animation:none!important}}
+@media(max-height:560px) and (orientation:landscape){
+ #airforceIntro .jet{top:43%}
+ #airforceIntro .intro-title{bottom:5vh;font-size:clamp(12px,2.2vw,18px)}
+ #airforceIntro .mountain-caption{bottom:2vh}
+}
+@media(prefers-reduced-motion:reduce){#airforceIntro{display:none!important}#airforceBackdrop{opacity:.92!important;transition:none!important}}
 
 </style>
 </head>
@@ -893,20 +893,11 @@ body{background:var(--bg)}
 
 <div id="airforceBackdrop" aria-hidden="true">
   <svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" role="presentation">
-    <defs>
-      <linearGradient id="afMountainBack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#397da8" stop-opacity=".42"/><stop offset="1" stop-color="#102b49" stop-opacity=".8"/></linearGradient>
-      <linearGradient id="afMountainFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b4c70" stop-opacity=".72"/><stop offset="1" stop-color="#061326" stop-opacity=".98"/></linearGradient>
-      <linearGradient id="afSnow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7efff" stop-opacity=".85"/><stop offset="1" stop-color="#74a9ca" stop-opacity=".16"/></linearGradient>
-    </defs>
-    <g class="ridge-back" fill="url(#afMountainBack)">
-      <path d="M0 530 115 415 180 465 305 290 380 390 495 235 590 370 710 205 820 355 935 250 1050 390 1175 235 1295 385 1415 270 1600 465V760H0Z"/>
-      <path d="m250 344 55-54 75 100-54-30-24 8zM445 292l50-57 95 135-78-62-30 12zM660 265l50-60 110 150-82-68-35 12zM1122 292l53-57 120 150-83-65-34 13z" fill="url(#afSnow)" opacity=".55"/>
-    </g>
-    <g class="ridge-front" fill="url(#afMountainFront)">
-      <path d="m0 600 155-115 95 65 150-175 90 100 145-220 110 150 130-190 120 180 135-140 120 155 115-105 135 145v310H0Z"/>
-      <path d="m332 426 58-51 100 100-75-39-36 12zM590 320l45-65 110 150-75-60-38 16zM865 318l45-68 116 160-84-65-38 13zM1230 425l55-55 108 116-75-45-35 12z" fill="url(#afSnow)" opacity=".7"/>
-    </g>
-    <path d="M0 648Q420 600 800 655T1600 642V760H0Z" fill="#04101f" opacity=".72"/>
+    <defs><linearGradient id="afMountainBlend" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9dcf2"/><stop offset=".42" stop-color="#386f98"/><stop offset="1" stop-color="#07172b"/></linearGradient></defs>
+    <path fill="#183e60" d="M0 510 180 330 290 420 480 180 620 390 810 110 970 360 1130 190 1280 400 1430 250 1600 450V760H0Z"/>
+    <path fill="url(#afMountainBlend)" d="m280 420 200-240 140 210 190-280 160 250 160-170 150 210 150-160 170 200v350H0V510Z"/>
+    <path fill="#d8efff" opacity=".82" d="m418 254 62-74 67 100-54-37-23 10zm322-73 70-71 74 116-63-43-28 12zm376 52 44-43 66 90-51-30-25 9z"/>
+    <path fill="#061326" d="M0 620q400-90 800 5t800-2v137H0Z"/>
   </svg>
 </div>
 <div id="airforceIntro" role="presentation" aria-hidden="true">
@@ -938,9 +929,9 @@ body{background:var(--bg)}
      <path class="dark-panel" d="m218 237 43 10-8 34-46-17zm164 0-43 10 8 34 46-17z"/>
      <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
    </svg>
-  <div class="intro-title">THREE AIRCRAFT. ONE MISSION.<span class="intro-sub">WEB OF GITS · DIGITAL FLIGHT DECK</span></div>
+  <div class="intro-title">IDEAS TAKE FLIGHT. PROJECTS REACH NEW HEIGHTS.<span class="intro-sub">WEB OF GITS · DIGITAL FLIGHT DECK</span></div>
   <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9dcf2"/><stop offset=".42" stop-color="#386f98"/><stop offset="1" stop-color="#07172b"/></linearGradient></defs><path fill="#183e60" d="M0 510 180 330 290 420 480 180 620 390 810 110 970 360 1130 190 1280 400 1430 250 1600 450V760H0Z"/><path fill="url(#introPeak)" d="m280 420 200-240 140 210 190-280 160 250 160-170 150 210 150-160 170 200v350H0V510Z"/><path fill="#d8efff" opacity=".82" d="m418 254 62-74 67 100-54-37-23 10zm322-73 70-71 74 116-63-43-28 12zm376 52 44-43 66 90-51-30-25 9z"/><path fill="#061326" d="M0 620q400-90 800 5t800-2v137H0Z"/></svg></div>
-  <div class="mountain-caption">FROM THE HIMALAYAS TO THE HORIZON</div>
+  <div class="mountain-caption">FROM THE HIMALAYAS TO THE HORIZON · BUILT TO EXPLORE</div>
 </div>
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="spot" id="spot" aria-hidden="true"></div>
@@ -1696,29 +1687,39 @@ body{background:var(--bg)}
   var backdrop=document.getElementById('airforceBackdrop');
   if(!intro)return;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var key='subh_airforce_intro_seen_v1', timer=0;
+  var key='subh_airforce_intro_seen_v2', timer=0, handoffTimer=0;
   function revealBackdrop(){if(backdrop)backdrop.classList.add('is-revealed');}
+  function hideBackdrop(){if(backdrop)backdrop.classList.remove('is-revealed');}
+  function beginHandoff(){
+    window.clearTimeout(handoffTimer);
+    // The mountain animation has nearly settled at this point. Fade its matching
+    // silhouette into the real page background before the intro layer disappears.
+    handoffTimer=window.setTimeout(revealBackdrop,8750);
+  }
   function closeIntro(){
     window.clearTimeout(timer);
+    window.clearTimeout(handoffTimer);
     revealBackdrop();
     intro.classList.add('is-leaving');
-    window.setTimeout(function(){intro.style.display='none';},1850);
+    window.setTimeout(function(){intro.style.display='none';},1500);
   }
   function playIntro(){
     if(reduced){intro.remove();revealBackdrop();return;}
-    if(backdrop)backdrop.classList.remove('is-revealed');
+    window.clearTimeout(timer);
+    window.clearTimeout(handoffTimer);
+    hideBackdrop();
     intro.classList.remove('is-leaving');
     intro.style.display='grid';
     intro.querySelectorAll('.jet,.mountain-scene,.intro-title,.mountain-caption').forEach(function(el){
       el.style.animation='none';void el.offsetWidth;el.style.animation='';
     });
     try{sessionStorage.setItem(key,'1');}catch(e){}
-    window.clearTimeout(timer);
+    beginHandoff();
     timer=window.setTimeout(closeIntro,10300);
   }
   var seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}
   if(seen||reduced){intro.style.display='none';revealBackdrop();}
-  else{timer=window.setTimeout(closeIntro,10300);}
+  else{beginHandoff();timer=window.setTimeout(closeIntro,10300);}
   if(replay)replay.addEventListener('click',playIntro);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro.isConnected)closeIntro();});
 })();
