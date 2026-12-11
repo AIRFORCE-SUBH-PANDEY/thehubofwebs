@@ -2181,3 +2181,43 @@ main{position:relative;z-index:1}
   #airforceBackdrop .af-contrail{opacity:1!important;stroke-width:10!important;}
   #airforceBackdrop .af-contrail-thin{opacity:.92!important;stroke-width:3!important;}
 }
+
+
+/* ===== DEFINITIVE PHONE AIRCRAFT + MOUNTAIN VISIBILITY FIX ===== */
+@media (max-width:700px){
+  /* Restore the actual SVG ridge layer; previous rules hid it with visibility:hidden. */
+  #airforceBackdrop .af-mountain-ridges{
+    display:inline!important;
+    visibility:visible!important;
+    opacity:.34!important;
+    transform:translate3d(0,105px,0) scale(1)!important;
+    transform-origin:50% 100%!important;
+  }
+  /* The earlier scaled flight-path group pushed its plane outside the phone viewport.
+     Keep the trail full-width and independently place the aircraft inside the viewBox. */
+  #airforceBackdrop .af-flight-path{
+    transform:none!important;
+    transform-origin:0 0!important;
+    opacity:.96!important;
+  }
+  #airforceBackdrop .af-trailing-jet{
+    transform-box:view-box!important;
+    transform-origin:0 0!important;
+    transform:translate(790px,155px) rotate(7deg) scale(2.65)!important;
+    opacity:1!important;
+    filter:drop-shadow(0 0 7px rgba(190,231,255,.95)) drop-shadow(0 0 16px rgba(85,174,235,.8))!important;
+  }
+  #airforceBackdrop .af-contrail{
+    d:path("M35 245 C250 105 470 105 790 155")!important;
+    stroke-width:10!important;
+    opacity:.95!important;
+  }
+  #airforceBackdrop .af-contrail-thin{
+    d:path("M45 263 C260 123 480 123 790 173")!important;
+    stroke-width:3!important;
+    opacity:.82!important;
+  }
+  #airforceBackdrop:before{
+    background:linear-gradient(180deg,rgba(4,13,27,.12) 0%,rgba(5,18,34,.2) 55%,rgba(4,15,29,.7) 100%)!important;
+  }
+}
