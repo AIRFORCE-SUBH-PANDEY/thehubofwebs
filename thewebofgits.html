@@ -825,26 +825,63 @@ body{background:var(--bg)}
 #hubCommandTrigger,.theme-switch{border-color:rgba(123,198,239,.28)}
 #airforceReplay{display:inline-flex;align-items:center;gap:7px;margin-left:8px;padding:7px 11px;border:1px solid rgba(128,200,240,.3);border-radius:999px;background:rgba(9,30,54,.55);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.09em;cursor:pointer;backdrop-filter:blur(12px);transition:.2s}
 #airforceReplay:hover{color:var(--ink);border-color:var(--a1);background:rgba(30,91,137,.35)}
-/* Cinematic opening sequence */
-#airforceIntro{position:fixed;inset:0;z-index:100005;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#153c61 0%,#081a31 48%,#030914 100%);color:#eff8ff;opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s ease}
+/* Cinematic Air Force fly-in: aircraft pass first, Himalayan range rises after */
+#airforceIntro{position:fixed;inset:0;z-index:100005;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#123b60 0%,#071a31 48%,#020812 100%);color:#eff8ff;opacity:1;visibility:visible;perspective:1400px;isolation:isolate;transition:opacity 1.15s ease,visibility 1.15s ease}
 #airforceIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-#airforceIntro .intro-sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,13,28,.1),transparent 48%,rgba(3,10,20,.7));}
-#airforceIntro .intro-grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(115,192,237,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(115,192,237,.25) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(transparent,#000 45%,#000)}
-#airforceIntro .intro-label{position:absolute;top:clamp(28px,7vh,72px);left:0;width:100%;text-align:center;font:700 11px/1.5 "Instrument Sans",sans-serif;letter-spacing:.34em;color:#9cc9e8;text-transform:uppercase}
-#airforceIntro .intro-title{position:absolute;top:calc(50% + 105px);left:20px;right:20px;text-align:center;font:800 clamp(18px,3vw,30px)/1.2 Sora,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f4f8ff;text-shadow:0 0 28px #4b9ddc66;animation:intro-title-in 1s .55s both}
-#airforceIntro .intro-sub{display:block;margin-top:12px;font:600 10px/1.5 "Instrument Sans",sans-serif;letter-spacing:.28em;color:#a7c2d8}
-#airforceIntro .flight-line{position:absolute;left:-30%;top:43%;width:160%;height:1px;background:linear-gradient(90deg,transparent,#70caff88,#e8c46f99,transparent);box-shadow:0 0 18px #59bfff55;transform:rotate(-8deg)}
-#airforceIntro{perspective:1100px}
- #airforceIntro .jet{position:absolute;left:50%;top:48%;z-index:3;width:clamp(170px,27vw,360px);height:auto;filter:drop-shadow(0 0 15px #65caff88);fill:url(#jetMetal);stroke:#c8eaff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transform-origin:50% 54%;will-change:transform,opacity,filter}
- #airforceIntro .jet .canopy{fill:#163e62;stroke:#e5f6ff;stroke-width:2}
- #airforceIntro .jet .dark-panel{fill:#102b45;stroke:#8fcdf0;stroke-width:1.5}
- #airforceIntro .jet-lead{width:clamp(230px,39vw,520px);animation:jet-approach-lead 4.45s .1s cubic-bezier(.18,.72,.22,1) forwards}
- #airforceIntro .jet-left{width:clamp(135px,22vw,280px);opacity:.82;animation:jet-approach-left 4.25s .2s cubic-bezier(.18,.72,.22,1) forwards}
- #airforceIntro .jet-right{width:clamp(135px,22vw,280px);opacity:.82;animation:jet-approach-right 4.25s .3s cubic-bezier(.18,.72,.22,1) forwards}
- @keyframes jet-approach-lead{0%{transform:translate(-50%,-50%) translateY(-9vh) scale(.055);opacity:0;filter:blur(2px)}12%{opacity:1}39%{transform:translate(-50%,-50%) translateY(2vh) scale(.92);opacity:1;filter:blur(0) drop-shadow(0 0 22px #65caffbb)}52%{transform:translate(-50%,-50%) translateY(12vh) scale(1.9);opacity:1}61%{transform:translate(-50%,-50%) translateY(3vh) rotateX(48deg) rotateZ(-5deg) scale(2.45);opacity:1}72%{transform:translate(-50%,-50%) translateY(-28vh) rotateX(72deg) rotateZ(-7deg) scale(3.25);opacity:1}100%{transform:translate(-50%,-50%) translateY(-145vh) rotateX(82deg) rotateZ(-7deg) scale(5.4);opacity:0;filter:blur(5px)}}
- @keyframes jet-approach-left{0%{transform:translate(-50%,-50%) translate(-7vw,-7vh) scale(.045);opacity:0}18%{opacity:.86}43%{transform:translate(-50%,-50%) translate(-17vw,5vh) scale(.78);opacity:.92}58%{transform:translate(-50%,-50%) translate(-12vw,10vh) rotateX(60deg) rotateZ(-9deg) scale(1.8);opacity:1}72%{transform:translate(-50%,-50%) translate(-8vw,-25vh) rotateX(76deg) rotateZ(-9deg) scale(2.8);opacity:1}100%{transform:translate(-50%,-50%) translate(-4vw,-132vh) rotateX(82deg) rotateZ(-9deg) scale(4.5);opacity:0;filter:blur(5px)}}
- @keyframes jet-approach-right{0%{transform:translate(-50%,-50%) translate(7vw,-7vh) scale(.045);opacity:0}18%{opacity:.86}43%{transform:translate(-50%,-50%) translate(17vw,5vh) scale(.78);opacity:.92}58%{transform:translate(-50%,-50%) translate(12vw,10vh) rotateX(60deg) rotateZ(9deg) scale(1.8);opacity:1}72%{transform:translate(-50%,-50%) translate(8vw,-25vh) rotateX(76deg) rotateZ(9deg) scale(2.8);opacity:1}100%{transform:translate(-50%,-50%) translate(4vw,-132vh) rotateX(82deg) rotateZ(9deg) scale(4.5);opacity:0;filter:blur(5px)}}
- #airforceIntro .mountain-scene{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:0;transform:translateY(48vh) scale(.055);transform-origin:50% 54%;will-change:transform,opacity;animation:mountain-arrive 4.8s 3.55s cubic-bezier(.16,.72,.2,1) forwards}16%{opacity:1}55%{opacity:1;transform:translateY(0) scale(1.08);filter:blur(0)}82%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#airforceIntro .intro-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 88%,#397eaa55,transparent 55%),linear-gradient(180deg,#061329 0%,#0a2745 58%,#020914 100%);z-index:0}
+#airforceIntro .intro-grid{position:absolute;inset:0;z-index:1;opacity:.08;background-image:linear-gradient(rgba(115,192,237,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(115,192,237,.22) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(transparent,#000 50%,#000)}
+#airforceIntro .intro-label{position:absolute;z-index:7;top:clamp(22px,5vh,54px);left:0;width:100%;text-align:center;font:700 11px/1.5 "Instrument Sans",sans-serif;letter-spacing:.34em;color:#b5d9f0;text-transform:uppercase}
+#airforceIntro .intro-title{position:absolute;z-index:7;top:auto;bottom:clamp(70px,13vh,130px);left:18px;right:18px;text-align:center;font:800 clamp(17px,2.7vw,29px)/1.2 Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f4f8ff;text-shadow:0 3px 30px #020812;opacity:0;animation:intro-title-in 1s 5.6s both}
+#airforceIntro .intro-sub{display:block;margin-top:12px;font:600 10px/1.5 "Instrument Sans",sans-serif;letter-spacing:.28em;color:#b4cfe2}
+#airforceIntro .flight-line{display:none}
+#airforceIntro .jet{position:absolute;left:50%;top:47%;z-index:4;width:clamp(150px,23vw,310px);height:auto;fill:url(#jetMetal);stroke:#d8efff;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;transform-origin:50% 50%;will-change:transform,opacity,filter;filter:drop-shadow(0 5px 18px #4ba9ed66)}
+#airforceIntro .jet .canopy{fill:#163e62;stroke:#e5f6ff;stroke-width:2}
+#airforceIntro .jet .dark-panel{fill:#102b45;stroke:#8fcdf0;stroke-width:1.5}
+#airforceIntro .jet-lead{width:clamp(190px,30vw,390px);animation:jet-lead-flight 5.25s .05s cubic-bezier(.2,.7,.25,1) both}
+#airforceIntro .jet-left{width:clamp(105px,16vw,205px);animation:jet-wing-flight-left 5s .18s cubic-bezier(.2,.7,.25,1) both}
+#airforceIntro .jet-right{width:clamp(105px,16vw,205px);animation:jet-wing-flight-right 5s .28s cubic-bezier(.2,.7,.25,1) both}
+@keyframes jet-lead-flight{
+  0%{transform:translate(-50%,-50%) translateY(-12vh) scale(.08);opacity:0;filter:blur(1px) drop-shadow(0 0 4px #75caff)}
+  12%{opacity:1;filter:blur(0) drop-shadow(0 5px 18px #4ba9ed66)}
+  38%{transform:translate(-50%,-50%) translateY(0) scale(.82);opacity:1}
+  49%{transform:translate(-50%,-50%) translateY(2vh) scale(.9);opacity:1}
+  62%{transform:translate(-50%,-50%) translateY(-8vh) rotateX(22deg) rotateZ(-4deg) scale(.78);opacity:1}
+  78%{transform:translate(-50%,-50%) translateY(-55vh) rotateX(48deg) rotateZ(-7deg) scale(.58);opacity:.95}
+  100%{transform:translate(-50%,-50%) translateY(-135vh) rotateX(62deg) rotateZ(-9deg) scale(.28);opacity:0;filter:blur(1px)}
+}
+@keyframes jet-wing-flight-left{
+  0%{transform:translate(-50%,-50%) translate(-13vw,-10vh) scale(.07);opacity:0}
+  15%{opacity:.9}
+  40%{transform:translate(-50%,-50%) translate(-16vw,1vh) scale(.7);opacity:.92}
+  57%{transform:translate(-50%,-50%) translate(-19vw,-8vh) rotateX(22deg) rotateZ(-8deg) scale(.72);opacity:1}
+  78%{transform:translate(-50%,-50%) translate(-29vw,-52vh) rotateX(48deg) rotateZ(-11deg) scale(.48);opacity:.9}
+  100%{transform:translate(-50%,-50%) translate(-40vw,-128vh) rotateX(60deg) rotateZ(-14deg) scale(.22);opacity:0}
+}
+@keyframes jet-wing-flight-right{
+  0%{transform:translate(-50%,-50%) translate(13vw,-10vh) scale(.07);opacity:0}
+  15%{opacity:.9}
+  40%{transform:translate(-50%,-50%) translate(16vw,1vh) scale(.7);opacity:.92}
+  57%{transform:translate(-50%,-50%) translate(19vw,-8vh) rotateX(22deg) rotateZ(8deg) scale(.72);opacity:1}
+  78%{transform:translate(-50%,-50%) translate(29vw,-52vh) rotateX(48deg) rotateZ(11deg) scale(.48);opacity:.9}
+  100%{transform:translate(-50%,-50%) translate(40vw,-128vh) rotateX(60deg) rotateZ(14deg) scale(.22);opacity:0}
+}
+#airforceIntro .mountain-scene{position:absolute;inset:0;z-index:2;display:block;overflow:hidden;opacity:0;transform:translate3d(0,58vh,-260px) scale(.76);transform-origin:50% 100%;will-change:transform,opacity;animation:mountain-arrive 5.8s 4.05s cubic-bezier(.16,.72,.2,1) both}
+#airforceIntro .mountain-scene:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#071a3100 30%,#06172a22 58%,#02081288 100%),radial-gradient(ellipse at 50% 100%,#79bde955,transparent 66%);pointer-events:none}
+#airforceIntro .mountain-scene svg{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 -14px 28px #5ba5d044)}
+#airforceIntro .mountain-caption{position:absolute;z-index:6;left:16px;right:16px;bottom:clamp(28px,6vh,60px);text-align:center;color:#d9edfb;font:700 10px/1.5 "Instrument Sans",sans-serif;letter-spacing:.3em;text-shadow:0 2px 14px #020812;opacity:0;animation:caption-in 1s 6.2s both}
+@keyframes mountain-arrive{0%{opacity:0;transform:translate3d(0,58vh,-260px) scale(.76);filter:blur(12px)}18%{opacity:.35}48%{opacity:1;transform:translate3d(0,8vh,0) scale(1.06);filter:blur(1px)}72%{transform:translate3d(0,0,0) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes caption-in{to{opacity:1}}
+@keyframes intro-title-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ #airforceIntro .jet{top:45%;width:clamp(112px,32vw,190px)}
+ #airforceIntro .jet-lead{width:clamp(150px,43vw,245px)}
+ #airforceIntro .jet-left,#airforceIntro .jet-right{width:clamp(85px,23vw,135px)}
+ #airforceIntro .intro-title{bottom:clamp(82px,14vh,115px);font-size:clamp(15px,4vw,21px)}
+ #airforceIntro .intro-label{letter-spacing:.2em;font-size:9px}
+ #airforceIntro .mountain-caption{letter-spacing:.16em;font-size:9px}
+ #airforceReplay{margin-left:0;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){#airforceIntro{display:none!important}#airforceBackdrop .ridge-back,#airforceBackdrop .ridge-front{animation:none!important}}
 @keyframes caption-in{to{opacity:1}}
 @keyframes intro-title-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:700px){#airforceIntro .intro-title{top:calc(50% + 75px)}#airforceIntro .jet{top:47%}#airforceIntro .jet-lead{width:clamp(86px,20vw,130px)}#airforceReplay{margin-left:0;margin-top:6px}}
@@ -1677,11 +1714,11 @@ body{background:var(--bg)}
     });
     try{sessionStorage.setItem(key,'1');}catch(e){}
     window.clearTimeout(timer);
-    timer=window.setTimeout(closeIntro,8700);
+    timer=window.setTimeout(closeIntro,10300);
   }
   var seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}
   if(seen||reduced){intro.style.display='none';revealBackdrop();}
-  else{timer=window.setTimeout(closeIntro,8200);}
+  else{timer=window.setTimeout(closeIntro,10300);}
   if(replay)replay.addEventListener('click',playIntro);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro.isConnected)closeIntro();});
 })();
