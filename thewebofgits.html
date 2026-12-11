@@ -854,6 +854,23 @@ body{background:var(--bg)}
 #airforceIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 #airforceIntro .intro-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 88%,#397eaa55,transparent 55%),linear-gradient(180deg,#061329 0%,#0a2745 58%,#020914 100%);z-index:0}
 #airforceIntro .intro-grid{position:absolute;inset:0;z-index:1;opacity:.08;background-image:linear-gradient(rgba(115,192,237,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(115,192,237,.22) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(transparent,#000 50%,#000)}
+/* Cinematic depth behind the incoming formation — fades before the Himalayas arrive. */
+#airforceIntro .intro-atmosphere{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;animation:intro-atmo-fade 5.1s ease-out both}
+#airforceIntro .atmo-halo{position:absolute;left:50%;top:48%;width:min(76vw,900px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(93,174,226,.16),rgba(61,137,190,.08) 34%,transparent 68%);filter:blur(8px)}
+#airforceIntro .atmo-ring{position:absolute;left:50%;top:48%;width:min(58vw,650px);aspect-ratio:1;border:1px solid rgba(160,215,246,.12);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 44px rgba(160,215,246,.025),0 0 0 92px rgba(160,215,246,.018)}
+#airforceIntro .atmo-ring:before,#airforceIntro .atmo-ring:after{content:"";position:absolute;inset:12%;border:1px dashed rgba(160,215,246,.11);border-radius:50%}
+#airforceIntro .atmo-ring:after{inset:26%;border-style:solid;opacity:.65}
+#airforceIntro .atmo-cloud{position:absolute;bottom:7%;width:44vw;height:17vh;min-height:100px;background:radial-gradient(ellipse,rgba(77,145,188,.2),rgba(43,103,147,.09) 42%,transparent 72%);filter:blur(22px);opacity:.85}
+#airforceIntro .atmo-cloud.left{left:-9%}
+#airforceIntro .atmo-cloud.right{right:-9%;transform:scaleX(-1);bottom:13%;width:39vw}
+#airforceIntro .atmo-beam{position:absolute;left:50%;top:48%;width:1px;height:56vh;background:linear-gradient(180deg,transparent,rgba(166,220,250,.16),transparent);transform:rotate(90deg);box-shadow:0 0 32px rgba(120,190,232,.18)}
+#airforceIntro .atmo-mark{position:absolute;color:rgba(180,218,241,.48);font:600 9px/1.6 "Instrument Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+#airforceIntro .atmo-mark.left{left:clamp(18px,6vw,90px);top:58%}
+#airforceIntro .atmo-mark.right{right:clamp(18px,6vw,90px);top:58%;text-align:right}
+#airforceIntro .atmo-mark span{display:block;color:rgba(180,218,241,.26);font-size:8px;letter-spacing:.16em}
+@keyframes intro-atmo-fade{0%{opacity:0}12%{opacity:1}58%{opacity:.9}82%{opacity:.3}100%{opacity:0}}
+@media(max-width:700px){#airforceIntro .atmo-ring{width:82vw;box-shadow:0 0 0 24px rgba(160,215,246,.02),0 0 0 52px rgba(160,215,246,.015)}#airforceIntro .atmo-cloud{width:65vw;height:14vh;filter:blur(18px)}#airforceIntro .atmo-mark{font-size:7px;letter-spacing:.12em}#airforceIntro .atmo-mark.left{left:12px;top:64%}#airforceIntro .atmo-mark.right{right:12px;top:64%}}
+@media(prefers-reduced-motion:reduce){#airforceIntro .intro-atmosphere{animation:none;opacity:.32}}
 #airforceIntro .intro-label{position:absolute;z-index:7;top:clamp(22px,5vh,54px);left:0;width:100%;text-align:center;font:700 11px/1.5 "Instrument Sans",sans-serif;letter-spacing:.34em;color:#b5d9f0;text-transform:uppercase}
 #airforceIntro .intro-title{position:absolute;z-index:7;top:auto;bottom:clamp(70px,13vh,130px);left:18px;right:18px;text-align:center;font:800 clamp(17px,2.7vw,29px)/1.2 Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f4f8ff;text-shadow:0 3px 30px #020812;opacity:0;animation:intro-title-in 1s 5.6s both}
 #airforceIntro .intro-sub{display:block;margin-top:12px;font:600 10px/1.5 "Instrument Sans",sans-serif;letter-spacing:.28em;color:#b4cfe2}
@@ -1388,7 +1405,7 @@ main{position:relative;z-index:1}
   </svg>
 </div>
 <div id="airforceIntro" role="presentation" aria-hidden="true">
-  <div class="intro-sky"></div><div class="intro-grid"></div><div class="intro-label">AIR OPERATIONS · SUBH PANDEY</div><div class="flight-line"></div>
+  <div class="intro-sky"></div><div class="intro-grid"></div><div class="intro-label">AIR OPERATIONS · SUBH PANDEY</div><div class="intro-atmosphere" aria-hidden="true"><div class="atmo-halo"></div><div class="atmo-ring"></div><div class="atmo-cloud left"></div><div class="atmo-cloud right"></div><div class="atmo-beam"></div><div class="atmo-mark left">FORMATION / 03<span>HIMALAYAN AIRSPACE</span></div><div class="atmo-mark right">FLIGHT DECK / 01<span>MISSION: EXPLORE</span></div></div><div class="flight-line"></div>
   <svg class="jet jet-left" viewBox="0 0 600 420" aria-hidden="true">
      <defs><linearGradient id="jetMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset=".38" stop-color="#9ebbd0"/><stop offset=".68" stop-color="#e9f5fc"/><stop offset="1" stop-color="#6689a4"/></linearGradient></defs>
      <path d="M300 397 281 350 266 300 218 275 25 247 28 226 236 222 260 181 232 72 250 48 286 166 300 188 314 166 350 48 368 72 340 181 364 222 572 226 575 247 382 275 334 300 319 350Z"/>
