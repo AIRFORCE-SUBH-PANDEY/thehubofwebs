@@ -1334,6 +1334,27 @@ main{position:relative;z-index:1}
   #airforceBackdrop .af-phone-scene{display:none!important}
 }
 
+
+/* DESKTOP MAIN BACKGROUND — preserve the established two-peak Himalayan scene.
+   The intro is a handoff only; it must not replace or restyle this live backdrop. */
+@media (min-width:701px){
+  #airforceBackdrop{
+    position:fixed!important;inset:0!important;z-index:0!important;
+    overflow:hidden!important;
+    background:linear-gradient(180deg,#07182e 0%,#123a5b 54%,#07182b 100%)!important;
+  }
+  #airforceBackdrop>svg:not(.af-phone-scene){
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    min-height:0!important;filter:drop-shadow(0 -18px 35px rgba(75,160,210,.2))!important;
+  }
+  #airforceBackdrop .af-flight-path,
+  #airforceBackdrop .af-mountain-ridges{
+    transform:none!important;visibility:visible!important;
+  }
+  #airforceBackdrop .af-mountain-ridges{opacity:1!important;}
+  #airforceBackdrop .af-phone-scene{display:none!important;}
+}
 </style>
 </head>
 <body>
