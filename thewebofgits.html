@@ -822,8 +822,6 @@ body{background:var(--bg)}
 .hero .grad,.type{background-image:linear-gradient(100deg,#7bd8ff,#4c9edb 52%,#f0cf7b)!important}
 .hero .pulse{background:#e8c46f;box-shadow:0 0 0 0 #e8c46f}
 #hubCommandTrigger,.theme-switch{border-color:rgba(123,198,239,.28)}
-#airforceReplay{display:inline-flex;align-items:center;gap:7px;margin-left:8px;padding:7px 11px;border:1px solid rgba(128,200,240,.3);border-radius:999px;background:rgba(9,30,54,.55);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.09em;cursor:pointer;backdrop-filter:blur(12px);transition:.2s}
-#airforceReplay:hover{color:var(--ink);border-color:var(--a1);background:rgba(30,91,137,.35)}
 /* Cinematic Air Force fly-in: aircraft pass first, Himalayan range rises after */
 #airforceIntro{position:fixed;inset:0;z-index:100005;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#123b60 0%,#071a31 48%,#020812 100%);color:#eff8ff;opacity:1;visibility:visible;perspective:1400px;isolation:isolate;transition:opacity 1.5s ease,visibility 1.5s ease}
 #airforceIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
@@ -878,7 +876,6 @@ body{background:var(--bg)}
  #airforceIntro .intro-title{top:auto;bottom:clamp(76px,11vh,108px);left:14px;right:14px;font-size:clamp(13px,3.7vw,20px);line-height:1.35;letter-spacing:.07em}
  #airforceIntro .intro-label{letter-spacing:.17em;font-size:9px}
  #airforceIntro .mountain-caption{letter-spacing:.1em;font-size:8px;line-height:1.6;bottom:clamp(22px,5vh,42px)}
- #airforceReplay{margin-left:0;margin-top:6px}
 }
 @media(max-height:560px) and (orientation:landscape){
  #airforceIntro .jet{top:43%}
@@ -964,7 +961,7 @@ body{background:var(--bg)}
     <!-- HERO -->
     <section class="hero">
       <div class="hero-meta"><span class="pill"><i class="pulse"></i>Building in public on GitHub</span><button class="theme-switch" type="button" data-act="theme" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span><span>Appearance</span></button>
-      <button id="hubCommandTrigger" type="button" aria-haspopup="dialog" aria-controls="hubCommandOverlay" title="Open quick actions"><span aria-hidden="true">⌘</span> Quick actions <kbd>K</kbd></button><button id="airforceReplay" type="button" title="Replay the aircraft and mountain opening">↻ REPLAY FLIGHT</button><span class="hero-formula" aria-hidden="true">∫ ∇ f(x) dx</span></div>
+      <button id="hubCommandTrigger" type="button" aria-haspopup="dialog" aria-controls="hubCommandOverlay" title="Open quick actions"><span aria-hidden="true">⌘</span> Quick actions <kbd>K</kbd></button><span class="hero-formula" aria-hidden="true">∫ ∇ f(x) dx</span></div>
       <h1>Things I’ve built and shipped: <span class="grad"><span class="type-slot"><span class="type" id="type"></span><span class="type-cursor" aria-hidden="true"></span></span></span></h1>
       <p class="sub">A collection of ideas turned into useful tools, experiments, and experiences. Pick a project and explore.</p>
       <div class="search">
@@ -1683,11 +1680,10 @@ body{background:var(--bg)}
 <script>
 (function(){
   var intro=document.getElementById('airforceIntro');
-  var replay=document.getElementById('airforceReplay');
   var backdrop=document.getElementById('airforceBackdrop');
   if(!intro)return;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var key='subh_airforce_intro_seen_v2', timer=0, handoffTimer=0;
+  var timer=0, handoffTimer=0;
   function revealBackdrop(){if(backdrop)backdrop.classList.add('is-revealed');}
   function hideBackdrop(){if(backdrop)backdrop.classList.remove('is-revealed');}
   function beginHandoff(){
@@ -1713,14 +1709,12 @@ body{background:var(--bg)}
     intro.querySelectorAll('.jet,.mountain-scene,.intro-title,.mountain-caption').forEach(function(el){
       el.style.animation='none';void el.offsetWidth;el.style.animation='';
     });
-    try{sessionStorage.setItem(key,'1');}catch(e){}
     beginHandoff();
     timer=window.setTimeout(closeIntro,10300);
   }
-  var seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}
-  if(seen||reduced){intro.style.display='none';revealBackdrop();}
-  else{beginHandoff();timer=window.setTimeout(closeIntro,10300);}
-  if(replay)replay.addEventListener('click',playIntro);
+  // Always run the full aircraft-to-mountain intro on every page load/reload.
+  // No session flag: revisiting or refreshing must replay the transition.
+  playIntro();
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro.isConnected)closeIntro();});
 })();
 </script>
