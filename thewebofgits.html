@@ -1172,6 +1172,46 @@ main{position:relative;z-index:1}
 }
 
 
+
+/* ===== MOBILE SCENERY COMPOSITION: quiet sky, two distant peaks, readable foreground ===== */
+@media (max-width:700px){
+  /* The desktop multi-peak SVG is replaced on phones by a deliberately simple two-crest horizon. */
+  #airforceBackdrop .af-mountain-ridges{opacity:0!important;visibility:hidden!important;}
+  #airforceBackdrop .af-phone-mountains{
+    display:block!important;
+    position:absolute!important;
+    z-index:1!important;
+    left:-5%!important;right:-5%!important;bottom:-1px!important;
+    height:30svh!important;min-height:210px!important;max-height:340px!important;
+    pointer-events:none!important;
+    opacity:.30!important;
+    background:linear-gradient(180deg,rgba(119,178,213,.76) 0%,rgba(43,99,135,.78) 42%,rgba(7,25,44,.96) 100%)!important;
+    clip-path:polygon(0 100%,0 78%,13% 70%,29% 17%,43% 71%,57% 66%,73% 28%,88% 74%,100% 68%,100% 100%)!important;
+    -webkit-clip-path:polygon(0 100%,0 78%,13% 70%,29% 17%,43% 71%,57% 66%,73% 28%,88% 74%,100% 68%,100% 100%)!important;
+  }
+  #airforceBackdrop .af-phone-mountains:before{
+    content:"";position:absolute;inset:20% 0 0;
+    background:linear-gradient(180deg,rgba(191,224,242,.44),rgba(24,67,98,.88));
+    clip-path:polygon(0 100%,0 75%,22% 53%,39% 76%,61% 18%,79% 72%,100% 48%,100% 100%);
+    -webkit-clip-path:polygon(0 100%,0 75%,22% 53%,39% 76%,61% 18%,79% 72%,100% 48%,100% 100%);
+    opacity:.42;
+  }
+  #airforceBackdrop .af-phone-mountains:after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:24%;
+    background:linear-gradient(180deg,rgba(5,20,37,.12),rgba(4,17,31,.92));
+  }
+  /* Keep the flight trail subtle and in the upper sky; do not let it cross the headline. */
+  #airforceBackdrop .af-flight-path{
+    transform:translate3d(0,-145px,0) scale(.52)!important;
+    transform-origin:50% 8%!important;
+    opacity:.30!important;
+  }
+  #airforceBackdrop:before{
+    background:linear-gradient(180deg,rgba(4,13,27,.24) 0%,rgba(5,18,34,.42) 58%,rgba(4,15,29,.78) 100%)!important;
+  }
+}
+@media (min-width:701px){#airforceBackdrop .af-phone-mountains{display:none!important;}}
+
 /* ===== FINAL PHONE READABILITY PASS: no compressed content or foreground-sized scenery ===== */
 @media (max-width: 640px) {
   html, body { width:100%; max-width:100%; overflow-x:hidden; }
@@ -1292,6 +1332,7 @@ main{position:relative;z-index:1}
       <path fill="#07192d" opacity=".8" d="M0 790q390-92 790-6t810-7v123H0Z"/>
     </g>
   </svg>
+  <div class="af-phone-mountains" aria-hidden="true"></div>
 </div>
 <div id="airforceIntro" role="presentation" aria-hidden="true">
   <div class="intro-sky"></div><div class="intro-grid"></div><div class="intro-label">AIR OPERATIONS · SUBH PANDEY</div><div class="flight-line"></div>
