@@ -834,37 +834,17 @@ body{background:var(--bg)}
 #airforceIntro .intro-title{position:absolute;top:calc(50% + 105px);left:20px;right:20px;text-align:center;font:800 clamp(18px,3vw,30px)/1.2 Sora,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f4f8ff;text-shadow:0 0 28px #4b9ddc66;animation:intro-title-in 1s .55s both}
 #airforceIntro .intro-sub{display:block;margin-top:12px;font:600 10px/1.5 "Instrument Sans",sans-serif;letter-spacing:.28em;color:#a7c2d8}
 #airforceIntro .flight-line{position:absolute;left:-30%;top:43%;width:160%;height:1px;background:linear-gradient(90deg,transparent,#70caff88,#e8c46f99,transparent);box-shadow:0 0 18px #59bfff55;transform:rotate(-8deg)}
-#airforceIntro .jet{position:absolute;left:50%;top:48%;z-index:3;width:clamp(82px,13vw,150px);height:auto;filter:drop-shadow(0 0 12px #65caff88);fill:#dceefa;stroke:#8fcdf0;stroke-width:1.3;stroke-linejoin:round;transform-origin:50% 50%;will-change:transform,opacity,filter}
-#airforceIntro .jet .canopy{fill:#4d91bd;stroke:#d6efff;stroke-width:1}
-#airforceIntro .jet-lead{width:clamp(96px,15vw,176px);animation:jet-approach-lead 3.7s .15s cubic-bezier(.18,.72,.22,1) forwards}
-#airforceIntro .jet-left{width:clamp(58px,9vw,108px);opacity:.82;animation:jet-approach-left 3.8s .28s cubic-bezier(.18,.72,.22,1) forwards}
-#airforceIntro .jet-right{width:clamp(58px,9vw,108px);opacity:.82;animation:jet-approach-right 3.75s .4s cubic-bezier(.18,.72,.22,1) forwards}
-@keyframes jet-approach-lead{
-  0%{transform:translate(-50%,-50%) translateY(-5vh) rotate(180deg) scale(.025);opacity:0;filter:blur(2px) drop-shadow(0 0 4px #65caff55)}
-  12%{opacity:1}
-  42%{transform:translate(-50%,-50%) translateY(5vh) rotate(180deg) scale(.95);opacity:1;filter:blur(0) drop-shadow(0 0 20px #65caffbb)}
-  58%{transform:translate(-50%,-50%) translateY(13vh) rotate(180deg) scale(2.1);opacity:1}
-  66%{transform:translate(-50%,-50%) translateY(8vh) rotate(225deg) scale(2.65);opacity:1;filter:drop-shadow(0 0 30px #8bdcff)}
-  100%{transform:translate(-50%,-50%) translateY(-125vh) rotate(360deg) scale(5.2);opacity:0;filter:blur(5px) drop-shadow(0 0 42px #65caff)}
-}
-@keyframes jet-approach-left{
-  0%{transform:translate(-50%,-50%) translate(-3vw,-5vh) rotate(180deg) scale(.018);opacity:0}
-  18%{opacity:.86}
-  48%{transform:translate(-50%,-50%) translate(-13vw,7vh) rotate(180deg) scale(.78);opacity:.92}
-  62%{transform:translate(-50%,-50%) translate(-9vw,12vh) rotate(205deg) scale(1.75);opacity:1}
-  100%{transform:translate(-50%,-50%) translate(-3vw,-118vh) rotate(360deg) scale(4.4);opacity:0;filter:blur(5px)}
-}
-@keyframes jet-approach-right{
-  0%{transform:translate(-50%,-50%) translate(3vw,-5vh) rotate(180deg) scale(.018);opacity:0}
-  18%{opacity:.86}
-  48%{transform:translate(-50%,-50%) translate(13vw,7vh) rotate(180deg) scale(.78);opacity:.92}
-  62%{transform:translate(-50%,-50%) translate(9vw,12vh) rotate(155deg) scale(1.75);opacity:1}
-  100%{transform:translate(-50%,-50%) translate(3vw,-118vh) rotate(360deg) scale(4.4);opacity:0;filter:blur(5px)}
-}
-#airforceIntro .mountain-scene{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:0;transform:translateY(42vh) scale(.075);transform-origin:50% 54%;will-change:transform,opacity;animation:mountain-arrive 4.5s 3.15s cubic-bezier(.16,.72,.2,1) forwards}
-#airforceIntro .mountain-scene svg{position:absolute;inset:auto 0 0;width:100%;height:82%;overflow:visible}
-#airforceIntro .mountain-caption{position:absolute;bottom:clamp(95px,16vh,160px);left:20px;right:20px;text-align:center;font:700 11px/1.5 "Instrument Sans",sans-serif;letter-spacing:.34em;color:#c1d9ec;text-transform:uppercase;opacity:0;animation:caption-in .8s 4.15s forwards}
-@keyframes mountain-arrive{0%{opacity:0;transform:translateY(42vh) scale(.075);filter:blur(8px)}16%{opacity:1}55%{opacity:1;transform:translateY(0) scale(1.08);filter:blur(0)}82%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#airforceIntro{perspective:1100px}
+ #airforceIntro .jet{position:absolute;left:50%;top:48%;z-index:3;width:clamp(170px,27vw,360px);height:auto;filter:drop-shadow(0 0 15px #65caff88);fill:url(#jetMetal);stroke:#c8eaff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transform-origin:50% 54%;will-change:transform,opacity,filter}
+ #airforceIntro .jet .canopy{fill:#163e62;stroke:#e5f6ff;stroke-width:2}
+ #airforceIntro .jet .dark-panel{fill:#102b45;stroke:#8fcdf0;stroke-width:1.5}
+ #airforceIntro .jet-lead{width:clamp(230px,39vw,520px);animation:jet-approach-lead 4.45s .1s cubic-bezier(.18,.72,.22,1) forwards}
+ #airforceIntro .jet-left{width:clamp(135px,22vw,280px);opacity:.82;animation:jet-approach-left 4.25s .2s cubic-bezier(.18,.72,.22,1) forwards}
+ #airforceIntro .jet-right{width:clamp(135px,22vw,280px);opacity:.82;animation:jet-approach-right 4.25s .3s cubic-bezier(.18,.72,.22,1) forwards}
+ @keyframes jet-approach-lead{0%{transform:translate(-50%,-50%) translateY(-9vh) scale(.055);opacity:0;filter:blur(2px)}12%{opacity:1}39%{transform:translate(-50%,-50%) translateY(2vh) scale(.92);opacity:1;filter:blur(0) drop-shadow(0 0 22px #65caffbb)}52%{transform:translate(-50%,-50%) translateY(12vh) scale(1.9);opacity:1}61%{transform:translate(-50%,-50%) translateY(3vh) rotateX(48deg) rotateZ(-5deg) scale(2.45);opacity:1}72%{transform:translate(-50%,-50%) translateY(-28vh) rotateX(72deg) rotateZ(-7deg) scale(3.25);opacity:1}100%{transform:translate(-50%,-50%) translateY(-145vh) rotateX(82deg) rotateZ(-7deg) scale(5.4);opacity:0;filter:blur(5px)}}
+ @keyframes jet-approach-left{0%{transform:translate(-50%,-50%) translate(-7vw,-7vh) scale(.045);opacity:0}18%{opacity:.86}43%{transform:translate(-50%,-50%) translate(-17vw,5vh) scale(.78);opacity:.92}58%{transform:translate(-50%,-50%) translate(-12vw,10vh) rotateX(60deg) rotateZ(-9deg) scale(1.8);opacity:1}72%{transform:translate(-50%,-50%) translate(-8vw,-25vh) rotateX(76deg) rotateZ(-9deg) scale(2.8);opacity:1}100%{transform:translate(-50%,-50%) translate(-4vw,-132vh) rotateX(82deg) rotateZ(-9deg) scale(4.5);opacity:0;filter:blur(5px)}}
+ @keyframes jet-approach-right{0%{transform:translate(-50%,-50%) translate(7vw,-7vh) scale(.045);opacity:0}18%{opacity:.86}43%{transform:translate(-50%,-50%) translate(17vw,5vh) scale(.78);opacity:.92}58%{transform:translate(-50%,-50%) translate(12vw,10vh) rotateX(60deg) rotateZ(9deg) scale(1.8);opacity:1}72%{transform:translate(-50%,-50%) translate(8vw,-25vh) rotateX(76deg) rotateZ(9deg) scale(2.8);opacity:1}100%{transform:translate(-50%,-50%) translate(4vw,-132vh) rotateX(82deg) rotateZ(9deg) scale(4.5);opacity:0;filter:blur(5px)}}
+ #airforceIntro .mountain-scene{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:0;transform:translateY(48vh) scale(.055);transform-origin:50% 54%;will-change:transform,opacity;animation:mountain-arrive 4.8s 3.55s cubic-bezier(.16,.72,.2,1) forwards}16%{opacity:1}55%{opacity:1;transform:translateY(0) scale(1.08);filter:blur(0)}82%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes caption-in{to{opacity:1}}
 @keyframes intro-title-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:700px){#airforceIntro .intro-title{top:calc(50% + 75px)}#airforceIntro .jet{top:47%}#airforceIntro .jet-lead{width:clamp(86px,20vw,130px)}#airforceReplay{margin-left:0;margin-top:6px}}
@@ -894,9 +874,33 @@ body{background:var(--bg)}
 </div>
 <div id="airforceIntro" role="presentation" aria-hidden="true">
   <div class="intro-sky"></div><div class="intro-grid"></div><div class="intro-label">AIR OPERATIONS · SUBH PANDEY</div><div class="flight-line"></div>
-  <svg class="jet jet-left" viewBox="0 0 300 180" aria-hidden="true"><path d="M150 7 162 49 245 91 252 108 164 88 164 139 194 160 190 170 150 154 110 170 106 160 136 139 136 88 48 108 55 91 138 49Z"/><path class="canopy" d="m150 38 8 33-8 17-8-17z"/><path d="m139 91-34 9m56-9 34 9M139 126l-18 20m40-20 18 20" fill="none"/></svg>
-  <svg class="jet jet-lead" viewBox="0 0 300 180" aria-hidden="true"><path d="M150 5 163 48 250 91 258 111 165 88 165 139 198 160 193 171 150 155 107 171 102 160 135 139 135 88 42 111 50 91 137 48Z"/><path class="canopy" d="m150 34 9 37-9 20-9-20z"/><path d="m137 91-38 11m64-11 38 11M137 126l-20 21m46-21 20 21" fill="none"/></svg>
-  <svg class="jet jet-right" viewBox="0 0 300 180" aria-hidden="true"><path d="M150 7 162 49 245 91 252 108 164 88 164 139 194 160 190 170 150 154 110 170 106 160 136 139 136 88 48 108 55 91 138 49Z"/><path class="canopy" d="m150 38 8 33-8 17-8-17z"/><path d="m139 91-34 9m56-9 34 9" fill="none"/></svg>
+  <svg class="jet jet-left" viewBox="0 0 600 420" aria-hidden="true">
+     <defs><linearGradient id="jetMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset=".38" stop-color="#9ebbd0"/><stop offset=".68" stop-color="#e9f5fc"/><stop offset="1" stop-color="#6689a4"/></linearGradient></defs>
+     <path d="M300 397 281 350 266 300 218 275 25 247 28 226 236 222 260 181 232 72 250 48 286 166 300 188 314 166 350 48 368 72 340 181 364 222 572 226 575 247 382 275 334 300 319 350Z"/>
+     <path class="dark-panel" d="m258 224 42-23 42 23-18 83-24 49-24-49z"/>
+     <path class="canopy" d="M300 198c-23 0-35 23-34 48l9 50 25 24 25-24 9-50c1-25-11-48-34-48Z"/>
+     <path d="m300 210 0 93m-25-56 50 0M258 228l-18 17 24 9m96-26 18 17-24 9" fill="none" stroke="#e4f5ff" stroke-width="3" opacity=".8"/>
+     <path class="dark-panel" d="m218 237 43 10-8 34-46-17zm164 0-43 10 8 34 46-17z"/>
+     <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
+   </svg>
+   <svg class="jet jet-lead" viewBox="0 0 600 420" aria-hidden="true">
+     <defs><linearGradient id="jetMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset=".38" stop-color="#9ebbd0"/><stop offset=".68" stop-color="#e9f5fc"/><stop offset="1" stop-color="#6689a4"/></linearGradient></defs>
+     <path d="M300 397 281 350 266 300 218 275 25 247 28 226 236 222 260 181 232 72 250 48 286 166 300 188 314 166 350 48 368 72 340 181 364 222 572 226 575 247 382 275 334 300 319 350Z"/>
+     <path class="dark-panel" d="m258 224 42-23 42 23-18 83-24 49-24-49z"/>
+     <path class="canopy" d="M300 198c-23 0-35 23-34 48l9 50 25 24 25-24 9-50c1-25-11-48-34-48Z"/>
+     <path d="m300 210 0 93m-25-56 50 0M258 228l-18 17 24 9m96-26 18 17-24 9" fill="none" stroke="#e4f5ff" stroke-width="3" opacity=".8"/>
+     <path class="dark-panel" d="m218 237 43 10-8 34-46-17zm164 0-43 10 8 34 46-17z"/>
+     <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
+   </svg>
+   <svg class="jet jet-right" viewBox="0 0 600 420" aria-hidden="true">
+     <defs><linearGradient id="jetMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset=".38" stop-color="#9ebbd0"/><stop offset=".68" stop-color="#e9f5fc"/><stop offset="1" stop-color="#6689a4"/></linearGradient></defs>
+     <path d="M300 397 281 350 266 300 218 275 25 247 28 226 236 222 260 181 232 72 250 48 286 166 300 188 314 166 350 48 368 72 340 181 364 222 572 226 575 247 382 275 334 300 319 350Z"/>
+     <path class="dark-panel" d="m258 224 42-23 42 23-18 83-24 49-24-49z"/>
+     <path class="canopy" d="M300 198c-23 0-35 23-34 48l9 50 25 24 25-24 9-50c1-25-11-48-34-48Z"/>
+     <path d="m300 210 0 93m-25-56 50 0M258 228l-18 17 24 9m96-26 18 17-24 9" fill="none" stroke="#e4f5ff" stroke-width="3" opacity=".8"/>
+     <path class="dark-panel" d="m218 237 43 10-8 34-46-17zm164 0-43 10 8 34 46-17z"/>
+     <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
+   </svg>
   <div class="intro-title">THREE AIRCRAFT. ONE MISSION.<span class="intro-sub">WEB OF GITS · DIGITAL FLIGHT DECK</span></div>
   <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9dcf2"/><stop offset=".42" stop-color="#386f98"/><stop offset="1" stop-color="#07172b"/></linearGradient></defs><path fill="#183e60" d="M0 510 180 330 290 420 480 180 620 390 810 110 970 360 1130 190 1280 400 1430 250 1600 450V760H0Z"/><path fill="url(#introPeak)" d="m280 420 200-240 140 210 190-280 160 250 160-170 150 210 150-160 170 200v350H0V510Z"/><path fill="#d8efff" opacity=".82" d="m418 254 62-74 67 100-54-37-23 10zm322-73 70-71 74 116-63-43-28 12zm376 52 44-43 66 90-51-30-25 9z"/><path fill="#061326" d="M0 620q400-90 800 5t800-2v137H0Z"/></svg></div>
   <div class="mountain-caption">FROM THE HIMALAYAS TO THE HORIZON</div>
@@ -1673,7 +1677,7 @@ body{background:var(--bg)}
     });
     try{sessionStorage.setItem(key,'1');}catch(e){}
     window.clearTimeout(timer);
-    timer=window.setTimeout(closeIntro,8200);
+    timer=window.setTimeout(closeIntro,8700);
   }
   var seen=false;try{seen=sessionStorage.getItem(key)==='1';}catch(e){}
   if(seen||reduced){intro.style.display='none';revealBackdrop();}
