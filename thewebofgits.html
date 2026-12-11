@@ -884,17 +884,39 @@ body{background:var(--bg)}
 }
 @media(prefers-reduced-motion:reduce){#airforceIntro{display:none!important}#airforceBackdrop{opacity:.92!important;transition:none!important}}
 
+
+/* Refined layered mountain silhouette + persistent aircraft contrail */
+#airforceBackdrop{background:linear-gradient(180deg,#07182e 0%,#123a5b 54%,#07182b 100%);}
+#airforceBackdrop:after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,12,25,.12),transparent 42%,rgba(3,13,25,.24));}
+#airforceBackdrop svg{filter:drop-shadow(0 -18px 35px rgba(75,160,210,.2));}
+#airforceBackdrop svg path{vector-effect:non-scaling-stroke;}
+#airforceIntro .mountain-scene svg{filter:drop-shadow(0 -20px 34px rgba(90,165,210,.24));}
+#airforceIntro .mountain-scene{transform-origin:50% 100%;}
+@media(max-width:700px){#airforceBackdrop svg{min-height:100svh;}#airforceBackdrop:before{background:linear-gradient(180deg,rgba(4,13,27,.08),rgba(4,15,29,.55));}}
 </style>
 </head>
 <body>
 
 <div id="airforceBackdrop" aria-hidden="true">
-  <svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" role="presentation">
-    <defs><linearGradient id="afMountainBlend" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9dcf2"/><stop offset=".42" stop-color="#386f98"/><stop offset="1" stop-color="#07172b"/></linearGradient></defs>
-    <path fill="#183e60" d="M0 510 180 330 290 420 480 180 620 390 810 110 970 360 1130 190 1280 400 1430 250 1600 450V760H0Z"/>
-    <path fill="url(#afMountainBlend)" d="m280 420 200-240 140 210 190-280 160 250 160-170 150 210 150-160 170 200v350H0V510Z"/>
-    <path fill="#d8efff" opacity=".82" d="m418 254 62-74 67 100-54-37-23 10zm322-73 70-71 74 116-63-43-28 12zm376 52 44-43 66 90-51-30-25 9z"/>
-    <path fill="#061326" d="M0 620q400-90 800 5t800-2v137H0Z"/>
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="presentation">
+    <defs>
+      <linearGradient id="afMountainBlend" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".34" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient>
+      <linearGradient id="afSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#07182e"/><stop offset=".62" stop-color="#16466b"/><stop offset="1" stop-color="#2c6488" stop-opacity=".1"/></linearGradient>
+      <linearGradient id="afTrail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d8f1ff" stop-opacity="0"/><stop offset=".7" stop-color="#d8f1ff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+      <filter id="afCloudBlur"><feGaussianBlur stdDeviation="22"/></filter>
+    </defs>
+    <rect width="1600" height="900" fill="url(#afSky)"/>
+    <g fill="#b8d8ec" opacity=".12" filter="url(#afCloudBlur)"><ellipse cx="270" cy="235" rx="250" ry="45"/><ellipse cx="1260" cy="300" rx="300" ry="55"/><ellipse cx="780" cy="180" rx="210" ry="36"/></g>
+    <path d="M110 160 Q650 65 1295 104" fill="none" stroke="url(#afTrail)" stroke-width="5" stroke-linecap="round" opacity=".78"/>
+    <path d="M105 174 Q650 82 1290 120" fill="none" stroke="#c9e9fa" stroke-width="1.5" opacity=".36"/>
+    <g transform="translate(1300 96) rotate(7)" fill="#e9f6ff" stroke="#a8d4ed" stroke-width="2">
+      <path d="M0 0 18 -7 11 -1 66 9 68 15 10 8 3 27 -2 28 -1 8 -42 19 -46 14 -8 0 -17 -12 -13 -14Z"/>
+      <path d="M-2 8 -8 34" fill="none" stroke="#d8efff" stroke-width="2"/>
+    </g>
+    <path fill="#173d5d" opacity=".92" d="M0 640 150 505 260 548 430 330 560 488 720 270 850 450 1030 220 1170 460 1335 300 1470 495 1600 390V900H0Z"/>
+    <path fill="url(#afMountainBlend)" d="M0 700 150 560 260 605 430 385 560 545 720 325 850 505 1030 275 1170 515 1335 355 1470 550 1600 445V900H0Z"/>
+    <path fill="#e5f5ff" opacity=".86" d="m390 438 40-53 48 69-40-24-18 7zm285-80 45-33 42 70-45-24-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/>
+    <path fill="#07192d" opacity=".8" d="M0 790q390-92 790-6t810-7v123H0Z"/>
   </svg>
 </div>
 <div id="airforceIntro" role="presentation" aria-hidden="true">
@@ -927,7 +949,7 @@ body{background:var(--bg)}
      <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
    </svg>
   <div class="intro-title">IDEAS TAKE FLIGHT. PROJECTS REACH NEW HEIGHTS.<span class="intro-sub">WEB OF GITS · DIGITAL FLIGHT DECK</span></div>
-  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9dcf2"/><stop offset=".42" stop-color="#386f98"/><stop offset="1" stop-color="#07172b"/></linearGradient></defs><path fill="#183e60" d="M0 510 180 330 290 420 480 180 620 390 810 110 970 360 1130 190 1280 400 1430 250 1600 450V760H0Z"/><path fill="url(#introPeak)" d="m280 420 200-240 140 210 190-280 160 250 160-170 150 210 150-160 170 200v350H0V510Z"/><path fill="#d8efff" opacity=".82" d="m418 254 62-74 67 100-54-37-23 10zm322-73 70-71 74 116-63-43-28 12zm376 52 44-43 66 90-51-30-25 9z"/><path fill="#061326" d="M0 620q400-90 800 5t800-2v137H0Z"/></svg></div>
+  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".36" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient></defs><path fill="#123858" d="M0 665 150 515 260 560 430 340 560 500 720 275 850 455 1030 225 1170 465 1335 305 1470 500 1600 395V900H0Z"/><path fill="url(#introPeak)" d="M0 730 150 570 260 615 430 395 560 555 720 330 850 510 1030 280 1170 520 1335 360 1470 555 1600 450V900H0Z"/><path fill="#e5f5ff" opacity=".9" d="m390 448 40-53 48 69-40-24-18 7zm285-80 45-38 42 75-45-26-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/><path fill="#07192d" opacity=".82" d="M0 805q390-92 790-6t810-7v108H0Z"/></svg></div>
   <div class="mountain-caption">FROM THE HIMALAYAS TO THE HORIZON · BUILT TO EXPLORE</div>
 </div>
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
