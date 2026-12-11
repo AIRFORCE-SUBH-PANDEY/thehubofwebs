@@ -995,11 +995,21 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     return url.charAt(url.length - 1) === '/' ? url.slice(0, -1) : url;
   }
   function ensureLive() {
-    // Keep one canonical card for each live repository and preserve all other saved projects.
+    // Migrate saved project URLs from the previous GitHub username before rendering links.
     var liveIds = LIVE.map(function (p) { return p.id; });
     var liveRepos = LIVE.map(function (p) { return cleanRepoUrl(p.repoUrl); });
     var seenIds = Object.create(null), seenRepos = Object.create(null);
-    var extras = items.filter(function (p) {
+    var extras = items.map(function (p) {
+      p = clone(p);
+      ['repoUrl','demoUrl'].forEach(function (key) {
+        if (typeof p[key] === 'string') {
+          p[key] = p[key]
+            .replace(/pandey-subh-1808\\.github\\.io/gi, 'airforce-subh-pandey.github.io')
+            .replace(/github\\.com\\/pandey-subh-1808\\//gi, 'github.com/airforce-subh-pandey/');
+        }
+      });
+      return p;
+    }).filter(function (p) {
       var repo = cleanRepoUrl(p.repoUrl);
       if (liveIds.indexOf(p.id) >= 0 || (repo && liveRepos.indexOf(repo) >= 0)) return false;
       if (seenIds[p.id] || (repo && seenRepos[repo])) return false;
@@ -1102,7 +1112,12 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     if (shotUrl) {
       art.classList.add('has-shot');
       var shot = el('img', 'card-shot');
-      shot.dataset.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(shotUrl) + '?w=1200';
+      if (p.id === 'snake-server' && /\\.svg(?:[?#]|$)/i.test(shotUrl)) {
+        // Raw SVG assets must be loaded directly; mshots cannot screenshot an SVG source URL.
+        shot.src = shotUrl;
+      } else {
+        shot.dataset.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(shotUrl) + '?w=1200';
+      }
       shot.fetchPriority = 'low';
       shot.alt = p.name + ' project preview';
       shot.loading = 'lazy';
