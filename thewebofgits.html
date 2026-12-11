@@ -1158,14 +1158,11 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
   /* count-up */
   function countTo(node, n) {
-    var from = parseInt(node.textContent, 10) || 0;
-    if (reduce || from === n) { node.textContent = n; return; }
-    var t0 = performance.now();
-    (function f(t) {
-      var k = Math.min(1, (t - t0) / 700);
-      node.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(f);
-    })(t0);
+    if (!node) return;
+    // Render the real value immediately. A requestAnimationFrame-only count-up
+    // can remain stuck at zero when a mobile browser throttles or pauses frames.
+    // Keep the statistic truthful and visible even before animations resume.
+    node.textContent = String(Number(n) || 0);
   }
 
   // Short, practical project highlights fill otherwise-empty card space without changing project links or layout.
