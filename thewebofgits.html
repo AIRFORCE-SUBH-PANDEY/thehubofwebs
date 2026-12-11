@@ -1165,6 +1165,12 @@ main{position:relative;z-index:1}
   .dock a,.dock button,.dock summary{touch-action:manipulation}
 }
 
+
+@media(max-width:700px){
+  .dock{transition:transform .24s ease,opacity .24s ease!important}
+  .dock.mobile-dock-hidden{transform:translate(-50%,calc(100% + 28px))!important;opacity:0;pointer-events:none}
+}
+
 </style>
 </head>
 <body>
@@ -1978,5 +1984,26 @@ main{position:relative;z-index:1}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&intro.isConnected)closeIntro();});
 })();
 </script>
+
+<script>
+/* On phones, tuck the floating dock away while scrolling down so it never masks project cards. */
+(function(){
+  if(!window.matchMedia('(max-width:700px)').matches) return;
+  var dock=document.querySelector('.dock');
+  if(!dock) return;
+  var lastY=window.scrollY||0, ticking=false;
+  function update(){
+    var y=window.scrollY||0, delta=y-lastY;
+    if(y<100 || delta < -5) dock.classList.remove('mobile-dock-hidden');
+    else if(delta>5 && y>140) dock.classList.add('mobile-dock-hidden');
+    lastY=y;ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){window.requestAnimationFrame(update);ticking=true;}
+  },{passive:true});
+  window.addEventListener('pageshow',function(){dock.classList.remove('mobile-dock-hidden');});
+})();
+</script>
+
 </body>
 </html>
