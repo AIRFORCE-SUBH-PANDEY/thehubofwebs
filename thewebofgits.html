@@ -1353,6 +1353,39 @@ main{position:relative;z-index:1}
 
 
 
+/* PHONE-ONLY LAYOUT REPAIR. Desktop/laptop rules remain untouched. */
+@media (max-width:700px){
+  /* Explicit top:auto overrides the base inset:0 so the mountain scene
+     actually occupies the lower phone horizon instead of the whole screen. */
+  #airforceIntro .mountain-scene{
+    top:auto!important;left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;height:42svh!important;min-height:260px!important;
+    max-height:390px!important;transform-origin:50% 100%!important;
+  }
+  #airforceIntro .mountain-scene svg{
+    position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;height:100%!important;display:block!important;
+  }
+  #airforceIntro .jet{top:44%!important}
+  #airforceIntro .jet-lead{width:clamp(158px,43vw,220px)!important}
+  #airforceIntro .jet-left,#airforceIntro .jet-right{width:clamp(88px,23vw,122px)!important}
+  #airforceIntro .atmo-halo{top:43%!important;width:94vw!important}
+  #airforceIntro .atmo-ring{top:43%!important;width:78vw!important}
+  #airforceIntro .atmo-mark.left,#airforceIntro .atmo-mark.right{top:60%!important}
+  #airforceIntro .intro-title{bottom:clamp(74px,10vh,96px)!important}
+  #airforceIntro .mountain-caption{bottom:clamp(18px,3.5vh,30px)!important}
+  /* Dedicated phone backdrop only; laptop SVG is not restyled. */
+  #airforceBackdrop{height:100svh!important;min-height:100svh!important}
+  #airforceBackdrop>svg:not(.af-phone-scene){display:none!important}
+  #airforceBackdrop .af-phone-scene{display:block!important;visibility:visible!important;opacity:1!important}
+}
+@media (max-width:390px){
+  #airforceIntro .intro-title{left:12px!important;right:12px!important;font-size:clamp(12px,3.45vw,15px)!important;letter-spacing:.045em!important}
+  #airforceIntro .intro-sub{font-size:8px!important;letter-spacing:.13em!important}
+  #airforceIntro .mountain-caption{font-size:7px!important;letter-spacing:.08em!important}
+  #airforceIntro .atmo-mark.left{left:10px!important}
+  #airforceIntro .atmo-mark.right{right:10px!important}
+}
 </style>
 </head>
 <body>
