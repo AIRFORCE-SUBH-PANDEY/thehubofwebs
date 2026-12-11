@@ -1130,6 +1130,41 @@ body{background:var(--bg)}
   .btn:active,.chip:active,.dock button:active { transform:scale(.98); }
 }
 
+
+/* ===== PHONE LAYERING FIX: background stays behind readable content ===== */
+body{position:relative;isolation:isolate}
+#airforceBackdrop{z-index:0!important}
+main{position:relative;z-index:1}
+#airforceBackdrop .af-flight-path,#airforceBackdrop .af-mountain-ridges{transform-box:fill-box}
+@media(max-width:700px){
+  /* Keep the aircraft and its complete trail high in the sky, away from copy. */
+  #airforceBackdrop .af-flight-path{
+    transform:translateY(-82px) scale(.82);
+    transform-origin:50% 12%;
+    opacity:.56;
+  }
+  /* Push the mountain silhouette down so it reads as distant scenery, not a foreground panel. */
+  #airforceBackdrop .af-mountain-ridges{
+    transform:translateY(170px) scale(1.03);
+    transform-origin:50% 100%;
+    opacity:.38;
+  }
+  #airforceBackdrop:before{
+    background:linear-gradient(180deg,rgba(4,13,27,.18) 0%,rgba(5,18,34,.28) 55%,rgba(4,15,29,.78) 100%);
+  }
+  .hero:after{display:none!important}
+  .hero .hero-formula{font-size:clamp(18px,5vw,23px);white-space:nowrap}
+  /* An opaque dock remains readable without showing cards through its glass. */
+  .dock{
+    background:rgba(4,18,35,.97)!important;
+    border-color:rgba(132,196,235,.42)!important;
+    box-shadow:0 10px 32px rgba(0,0,0,.48)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .dock a,.dock button,.dock summary{touch-action:manipulation}
+}
+
 </style>
 </head>
 <body>
@@ -1144,20 +1179,24 @@ body{background:var(--bg)}
     </defs>
     <rect width="1600" height="900" fill="url(#afSky)"/>
     <g fill="#b8d8ec" opacity=".12" filter="url(#afCloudBlur)"><ellipse cx="270" cy="235" rx="250" ry="45"/><ellipse cx="1260" cy="300" rx="300" ry="55"/><ellipse cx="780" cy="180" rx="210" ry="36"/></g>
-    <!-- Always-on aircraft flight path: deliberately inset from every viewport edge. -->
-    <path class="af-contrail" d="M210 205 C470 118 760 112 1015 145 S1190 168 1288 154" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
-    <path class="af-contrail-thin" d="M218 222 C480 137 765 132 1017 164 S1192 185 1287 172" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
-    <path d="M250 197 C520 116 825 115 1105 151" fill="none" stroke="#e6f7ff" stroke-width="1" stroke-dasharray="3 15" opacity=".35"/>
-    <g class="af-trailing-jet" transform="translate(1290 154) rotate(7) scale(1.48)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.8" stroke-linejoin="round">
-      <path d="M0 -31 7 -7 49 5 51 11 9 8 5 35 0 43 -5 35 -9 8 -51 11 -49 5 -7 -7Z"/>
-      <path d="M-5 -8 -20 -25 -16 -28 0 -16 16 -28 20 -25 5 -8Z" fill="#d9efff"/>
-      <path d="M0 -25 0 36" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>
-      <path d="M-5 7 0 18 5 7" fill="#6da6cb" stroke="none"/>
+    <!-- Always-on aircraft flight path, kept in its own layer for phone positioning. -->
+    <g class="af-flight-path">
+      <path class="af-contrail" d="M210 205 C470 118 760 112 1015 145 S1190 168 1288 154" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+      <path class="af-contrail-thin" d="M218 222 C480 137 765 132 1017 164 S1192 185 1287 172" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
+      <path d="M250 197 C520 116 825 115 1105 151" fill="none" stroke="#e6f7ff" stroke-width="1" stroke-dasharray="3 15" opacity=".35"/>
+      <g class="af-trailing-jet" transform="translate(1290 154) rotate(7) scale(1.48)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M0 -31 7 -7 49 5 51 11 9 8 5 35 0 43 -5 35 -9 8 -51 11 -49 5 -7 -7Z"/>
+        <path d="M-5 -8 -20 -25 -16 -28 0 -16 16 -28 20 -25 5 -8Z" fill="#d9efff"/>
+        <path d="M0 -25 0 36" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>
+        <path d="M-5 7 0 18 5 7" fill="#6da6cb" stroke="none"/>
+      </g>
     </g>
-    <path fill="#173d5d" opacity=".92" d="M0 640 150 505 260 548 430 330 560 488 720 270 850 450 1030 220 1170 460 1335 300 1470 495 1600 390V900H0Z"/>
-    <path fill="url(#afMountainBlend)" d="M0 700 150 560 260 605 430 385 560 545 720 325 850 505 1030 275 1170 515 1335 355 1470 550 1600 445V900H0Z"/>
-    <path fill="#e5f5ff" opacity=".86" d="m390 438 40-53 48 69-40-24-18 7zm285-80 45-33 42 70-45-24-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/>
-    <path fill="#07192d" opacity=".8" d="M0 790q390-92 790-6t810-7v123H0Z"/>
+    <g class="af-mountain-ridges">
+      <path fill="#173d5d" opacity=".92" d="M0 640 150 505 260 548 430 330 560 488 720 270 850 450 1030 220 1170 460 1335 300 1470 495 1600 390V900H0Z"/>
+      <path fill="url(#afMountainBlend)" d="M0 700 150 560 260 605 430 385 560 545 720 325 850 505 1030 275 1170 515 1335 355 1470 550 1600 445V900H0Z"/>
+      <path fill="#e5f5ff" opacity=".86" d="m390 438 40-53 48 69-40-24-18 7zm285-80 45-33 42 70-45-24-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/>
+      <path fill="#07192d" opacity=".8" d="M0 790q390-92 790-6t810-7v123H0Z"/>
+    </g>
   </svg>
 </div>
 <div id="airforceIntro" role="presentation" aria-hidden="true">
