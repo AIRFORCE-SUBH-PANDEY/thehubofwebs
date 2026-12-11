@@ -900,12 +900,84 @@ body{background:var(--bg)}
 @keyframes af-trail-glide{0%{stroke-dashoffset:170;opacity:.28}100%{stroke-dashoffset:0;opacity:.8}}
 @keyframes af-jet-drift{0%{translate:-10px 4px;opacity:.78}100%{translate:34px -12px;opacity:1}}
 @media(prefers-reduced-motion:reduce){#airforceBackdrop .af-contrail,#airforceBackdrop .af-contrail-thin,#airforceBackdrop .af-trailing-jet{animation:none!important}}
+
+/* Flight-deck project cards: steel-blue glass, runway markings and restrained cyan glow. */
+.card{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(132,196,235,.3)!important;
+  background:linear-gradient(155deg,rgba(18,52,82,.96),rgba(7,24,45,.97) 68%,rgba(9,35,58,.98))!important;
+  box-shadow:0 20px 48px rgba(0,8,20,.34),inset 0 1px 0 rgba(224,244,255,.12)!important;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important;
+}
+.card:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.62;
+  background:linear-gradient(115deg,rgba(111,202,246,.12),transparent 34%,transparent 70%,rgba(48,135,195,.13)),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(166,220,249,.035) 28px 29px);
+}
+.card:after{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--lc),#d9f3ff,var(--lc),transparent);opacity:.9;
+}
+.card:hover{
+  transform:translateY(-7px);
+  border-color:color-mix(in srgb,var(--lc) 72%,#d8f3ff)!important;
+  box-shadow:0 28px 65px rgba(0,9,24,.48),0 0 0 1px color-mix(in srgb,var(--lc) 22%,transparent),0 0 34px color-mix(in srgb,var(--lc) 18%,transparent),inset 0 1px 0 rgba(235,249,255,.2)!important;
+}
+.card-art{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 35%,#0a2039),#07172c 76%)!important;
+  border-bottom:1px solid rgba(153,211,243,.2);
+}
+.card-art:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background:linear-gradient(110deg,transparent 15%,rgba(220,244,255,.12) 48%,transparent 70%),
+    repeating-linear-gradient(90deg,transparent 0 44px,rgba(190,229,250,.045) 45px 46px);
+}
+.card-art:after{
+  content:"";position:absolute;width:220px;height:220px;right:4%;top:-145px;border-radius:50%;
+  border:1px solid rgba(210,240,255,.22);box-shadow:0 0 0 18px rgba(210,240,255,.035),0 0 0 38px rgba(210,240,255,.025);
+}
+.card-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58;filter:saturate(.78) contrast(1.08);mix-blend-mode:screen}
+.card-art.has-shot:after{background:linear-gradient(90deg,rgba(4,17,33,.38),rgba(4,17,33,.06) 55%,rgba(4,17,33,.22))}
+.art-top{position:relative;z-index:2}
+.art-index,.art-status{
+  border:1px solid rgba(193,229,250,.28)!important;
+  background:rgba(4,20,38,.68)!important;color:#d9efff!important;
+  backdrop-filter:blur(10px);letter-spacing:.12em;
+}
+.card-body{position:relative;background:linear-gradient(180deg,rgba(9,29,51,.18),rgba(5,19,36,.52))}
+.card h3{color:#f0f8ff;letter-spacing:-.025em}
+.card .desc,.card-note{color:#b5cce0}
+.card .lang{color:#c5e5f8}
+.card .lang i{box-shadow:0 0 12px currentColor}
+.card .btn{border:1px solid rgba(164,218,247,.3);box-shadow:0 5px 16px rgba(0,0,0,.16);transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.card .btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.card .btn.outline{background:rgba(139,202,238,.08);color:#d8efff;border-color:rgba(163,215,243,.32)}
+@media(max-width:640px){
+ .card{border-radius:22px!important}
+ .card:hover{transform:none}
+ .card-art{border-radius:21px 21px 0 0}
+ .card-shot{opacity:.48}
+}
+@media(prefers-reduced-motion:reduce){.card,.card .btn{transition:none!important}.card:hover,.card .btn:hover{transform:none}}
+/* Keep the jet and its complete contrail inside the viewport on phones and tablets. */
+#airforceBackdrop{overflow:hidden}
+#airforceBackdrop svg{width:100%;height:100%;min-height:0}
+#airforceBackdrop .af-contrail,#airforceBackdrop .af-contrail-thin{filter:drop-shadow(0 0 5px rgba(191,231,255,.72));}
+#airforceBackdrop .af-trailing-jet{filter:drop-shadow(0 0 9px rgba(190,231,255,.8));}
+@media(max-width:700px){
+ #airforceBackdrop svg{preserveAspectRatio:none}
+ #airforceBackdrop .af-trailing-jet{transform-box:fill-box;transform-origin:center;animation:af-jet-drift 8s ease-in-out infinite alternate}
+ #airforceBackdrop .af-contrail{stroke-width:9}
+ #airforceBackdrop .af-contrail-thin{stroke-width:2.5}
+}
+
 </style>
 </head>
 <body>
 
 <div id="airforceBackdrop" aria-hidden="true">
-  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="presentation">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="none" role="presentation">
     <defs>
       <linearGradient id="afMountainBlend" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".34" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient>
       <linearGradient id="afSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#07182e"/><stop offset=".62" stop-color="#16466b"/><stop offset="1" stop-color="#2c6488" stop-opacity=".1"/></linearGradient>
@@ -914,11 +986,15 @@ body{background:var(--bg)}
     </defs>
     <rect width="1600" height="900" fill="url(#afSky)"/>
     <g fill="#b8d8ec" opacity=".12" filter="url(#afCloudBlur)"><ellipse cx="270" cy="235" rx="250" ry="45"/><ellipse cx="1260" cy="300" rx="300" ry="55"/><ellipse cx="780" cy="180" rx="210" ry="36"/></g>
-    <path class="af-contrail" d="M110 160 Q650 65 1295 104" fill="none" stroke="url(#afTrail)" stroke-width="5" stroke-linecap="round" opacity=".78"/>
-    <path class="af-contrail-thin" d="M105 174 Q650 82 1290 120" fill="none" stroke="#c9e9fa" stroke-width="1.5" opacity=".36"/>
-    <g class="af-trailing-jet" transform="translate(1300 96) rotate(7)" fill="#e9f6ff" stroke="#a8d4ed" stroke-width="2">
-      <path d="M0 0 18 -7 11 -1 66 9 68 15 10 8 3 27 -2 28 -1 8 -42 19 -46 14 -8 0 -17 -12 -13 -14Z"/>
-      <path d="M-2 8 -8 34" fill="none" stroke="#d8efff" stroke-width="2"/>
+    <!-- Always-on aircraft flight path: deliberately inset from every viewport edge. -->
+    <path class="af-contrail" d="M210 205 C470 118 760 112 1015 145 S1190 168 1288 154" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+    <path class="af-contrail-thin" d="M218 222 C480 137 765 132 1017 164 S1192 185 1287 172" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
+    <path d="M250 197 C520 116 825 115 1105 151" fill="none" stroke="#e6f7ff" stroke-width="1" stroke-dasharray="3 15" opacity=".35"/>
+    <g class="af-trailing-jet" transform="translate(1290 154) rotate(7) scale(1.48)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M0 -31 7 -7 49 5 51 11 9 8 5 35 0 43 -5 35 -9 8 -51 11 -49 5 -7 -7Z"/>
+      <path d="M-5 -8 -20 -25 -16 -28 0 -16 16 -28 20 -25 5 -8Z" fill="#d9efff"/>
+      <path d="M0 -25 0 36" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>
+      <path d="M-5 7 0 18 5 7" fill="#6da6cb" stroke="none"/>
     </g>
     <path fill="#173d5d" opacity=".92" d="M0 640 150 505 260 548 430 330 560 488 720 270 850 450 1030 220 1170 460 1335 300 1470 495 1600 390V900H0Z"/>
     <path fill="url(#afMountainBlend)" d="M0 700 150 560 260 605 430 385 560 545 720 325 850 505 1030 275 1170 515 1335 355 1470 550 1600 445V900H0Z"/>
