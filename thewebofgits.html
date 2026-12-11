@@ -773,6 +773,12 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 @media(max-width:600px){#wholeSnapControl{right:12px;top:max(18px,env(safe-area-inset-top));bottom:auto;width:64px;height:78px}}
 @media(prefers-reduced-motion:reduce){#wholeSnapControl,.snap-gauntlet{transition:none;animation:none!important}}
 
+
+
+/* Repair legacy account URLs and keep the desktop section dock clear of project actions. */
+@media (min-width: 1000px) {
+  .dock { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -849,15 +855,15 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
           <h3>Good ideas deserve to be <span>shared.</span></h3>
           <p>Explore the source, follow the experiments, and see what I’m building next. The projects are mine; the code is open.</p>
         </div>
-        <a class="about-cta" href="https://github.com/pandey-subh-1808" target="_blank" rel="noopener noreferrer">
+        <a class="about-cta" href="https://github.com/airforce-subh-pandey" target="_blank" rel="noopener noreferrer">
           <span class="about-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" role="img"><path d="M12 .297c-6.627 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.304-5.467-1.333-5.467-5.931 0-1.31.468-2.381 1.235-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.49 11.49 0 0 1 6.004 0c2.29-1.552 3.296-1.23 3.296-1.23.654 1.652.243 2.873.12 3.176.77.84 1.233 1.911 1.233 3.221 0 4.61-2.807 5.624-5.48 5.921.43.372.814 1.102.814 2.222 0 1.606-.015 2.901-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.598 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
           <span><strong>Visit GitHub</strong><small>Explore my profile</small></span>
         </a>
         <button class="profile-expand" type="button" data-act="profile-more" aria-expanded="false" aria-controls="profile-links"><span class="profile-expand-mark" aria-hidden="true">＋</span><span><strong>Explore the profile</strong><small>Repositories, activity &amp; more</small></span><span class="profile-expand-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" focusable="false" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         <div class="profile-links" id="profile-links" hidden>
-          <a href="https://github.com/pandey-subh-1808?tab=repositories" target="_blank" rel="noopener noreferrer"><span class="profile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span><span><strong>Browse code &amp; repositories</strong><small>Explore all public projects</small></span><b class="profile-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a>
-          <a href="https://github.com/pandey-subh-1808?tab=overview" target="_blank" rel="noopener noreferrer"><span class="profile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/><path d="M16 6h4v4"/></svg></span><span><strong>Contribution activity</strong><small>See the work in progress</small></span><b class="profile-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a>
-          <a href="https://github.com/pandey-subh-1808" target="_blank" rel="noopener noreferrer"><span class="profile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.72 1.15 1.72 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.55.23 2.7.11 2.98.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.34.75 1.01.75 2.04v3.03c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg></span><span><strong>GitHub profile</strong><small>Open the full profile</small></span><b class="profile-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a>
+          <a href="https://github.com/airforce-subh-pandey?tab=repositories" target="_blank" rel="noopener noreferrer"><span class="profile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/></svg></span><span><strong>Browse code &amp; repositories</strong><small>Explore all public projects</small></span><b class="profile-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a>
+          <a href="https://github.com/airforce-subh-pandey?tab=overview" target="_blank" rel="noopener noreferrer"><span class="profile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/><path d="M16 6h4v4"/></svg></span><span><strong>Contribution activity</strong><small>See the work in progress</small></span><b class="profile-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a>
+          <a href="https://github.com/airforce-subh-pandey" target="_blank" rel="noopener noreferrer"><span class="profile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.72 1.15 1.72 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.55.23 2.7.11 2.98.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.34.75 1.01.75 2.04v3.03c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg></span><span><strong>GitHub profile</strong><small>Open the full profile</small></span><b class="profile-link-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a>
         </div>
         <div class="about-watermark" aria-hidden="true">GH</div>
       </div>
@@ -867,7 +873,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> Subh Pandey · @pandey-subh-1808</div></footer>
+<footer><div class="wrap">© <span id="yr"></span> Subh Pandey · @airforce-subh-pandey</div></footer>
 
 <!-- Code viewer -->
 <div class="modal" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle">
@@ -929,31 +935,31 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   var STARTER = [
     { id:'neon-run', name:'neon_run', language:'HTML', pinned:true,
       description:'Canvas runner game with jumping and score tracking.',
-      repoUrl:'https://github.com/pandey-subh-1808/neon_run',
-      demoUrl:'https://pandey-subh-1808.github.io/neon_run/neon_run.html',
+      repoUrl:'https://github.com/airforce-subh-pandey/neon_run',
+      demoUrl:'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
       code:'<!DOCTYPE html>\n<html>\n<head><title>Neon Run</title></head>\n<body>\n  <canvas id="game"></canvas>\n</body>\n</html>' },
     { id:'cgpacalculator', name:'cgpacalculator', language:'HTML', pinned:true,
       description:'Grades and CGPA calculator.',
-      repoUrl:'https://github.com/pandey-subh-1808/cgpacalculator',
-      demoUrl:'https://pandey-subh-1808.github.io/cgpacalculator/grades.html',
+      repoUrl:'https://github.com/airforce-subh-pandey/cgpacalculator',
+      demoUrl:'https://airforce-subh-pandey.github.io/cgpacalculator/grades.html',
       code:'<!DOCTYPE html>\n<html>\n<head><title>Grades & CGPA</title></head>\n<body>\n  <h1>Grades & CGPA Calculator</h1>\n</body>\n</html>' },
     { id:'expenses', name:'expenses', language:'HTML', pinned:true,
       description:'Daily expense tracker.',
-      repoUrl:'https://github.com/pandey-subh-1808/expenses',
-      demoUrl:'https://pandey-subh-1808.github.io/expenses/expenses.html',
+      repoUrl:'https://github.com/airforce-subh-pandey/expenses',
+      demoUrl:'https://airforce-subh-pandey.github.io/expenses/expenses.html',
       code:'<!DOCTYPE html>\n<html>\n<head><title>Expenses</title></head>\n<body>\n  <h1>Expense Tracker</h1>\n</body>\n</html>' },
     { id:'snake-server', name:'snake-server', language:'JavaScript', pinned:false,
       description:'Real-time WebSocket server for multiplayer Snake rooms and state sync.',
-      repoUrl:'https://github.com/pandey-subh-1808/snake-server', demoUrl:'',
+      repoUrl:'https://github.com/airforce-subh-pandey/snake-server', demoUrl:'',
       code:"const WebSocket = require('ws');\nconst wss = new WebSocket.Server({ port: 8080 });\nconst rooms = new Map();\n\nwss.on('connection', (socket) => {\n  socket.on('message', (raw) => {\n    try {\n      const data = JSON.parse(raw.toString());\n      if (data.type === 'join' && data.room) {\n        if (!rooms.has(data.room)) rooms.set(data.room, new Set());\n        rooms.get(data.room).add(socket);\n        socket.room = data.room;\n      } else if (socket.room && rooms.has(socket.room)) {\n        for (const client of rooms.get(socket.room)) {\n          if (client !== socket && client.readyState === WebSocket.OPEN) {\n            client.send(JSON.stringify(data));\n          }\n        }\n      }\n    } catch (err) {\n      console.error('Invalid message:', err);\n    }\n  });\n  socket.on('close', () => {\n    if (socket.room && rooms.has(socket.room)) rooms.get(socket.room).delete(socket);\n  });\n});\nconsole.log('Snake server running on ws://localhost:8080');" },
     { id:'ultimate-game-arcade', name:'ultimate-game-arcade', language:'HTML', pinned:true,
       description:'Browser game launcher hosting interactive mini-games and scoreboards.',
-      repoUrl:'https://github.com/pandey-subh-1808/ultimate-game-arcade',
-      demoUrl:'https://pandey-subh-1808.github.io/ultimate-game-arcade/',
+      repoUrl:'https://github.com/airforce-subh-pandey/ultimate-game-arcade',
+      demoUrl:'https://airforce-subh-pandey.github.io/ultimate-game-arcade/',
       code:'<!DOCTYPE html>\n<html>\n<head><title>Arcade</title></head>\n<body><h1>Ultimate Game Arcade</h1></body>\n</html>' },
     { id:'taskflow-py', name:'taskflow.py', language:'Python', pinned:false,
       description:'Python task and workflow helper.',
-      repoUrl:'https://github.com/pandey-subh-1808/taskflow.py', demoUrl:'',
+      repoUrl:'https://github.com/airforce-subh-pandey/taskflow.py', demoUrl:'',
       code:'tasks = []\n\ndef add_task(name):\n    tasks.append({"name": name, "done": False})\n    return tasks\n\nprint(add_task("Write the first task"))' }
   ];
   // Permanent live projects: re-inserted on every load on every device, and always loaded from the live URL,
@@ -961,18 +967,18 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   var LIVE = [
     { id:'nostalgic-chess', name:'Nostalgic Chess', language:'HTML', pinned:true, live:true,
       description:'A full-screen 3D chess experience with classic Windows-inspired menus, animated wooden pieces, legal-move highlights, computer and local play, and adjustable difficulty.',
-      repoUrl:'https://github.com/pandey-subh-1808/ultimate-game-arcade/blob/main/chess-titans.html',
-      demoUrl:'https://pandey-subh-1808.github.io/ultimate-game-arcade/chess-titans.html',
+      repoUrl:'https://github.com/airforce-subh-pandey/ultimate-game-arcade/blob/main/chess-titans.html',
+      demoUrl:'https://airforce-subh-pandey.github.io/ultimate-game-arcade/chess-titans.html',
       code:'Loading the live chess game...' },
     { id:'omnimathsolver', name:'OmniMath Solver', language:'HTML', pinned:true, live:true,
       description:'Polished symbolic mathematics workbench for derivatives, integrals, differential equations, limits, equations and matrices.',
-      repoUrl:'https://github.com/pandey-subh-1808/omnimathsolver',
-      demoUrl:'https://pandey-subh-1808.github.io/omnimathsolver/',
+      repoUrl:'https://github.com/airforce-subh-pandey/omnimathsolver',
+      demoUrl:'https://airforce-subh-pandey.github.io/omnimathsolver/',
       code:'Loading the latest code from GitHub Pages...' },
     { id:'taskflow-web', name:'TaskFlow', language:'HTML', pinned:true, live:true,
       description:'Priority-aware task and workflow manager with due dates, dependency resolution, urgency scoring, filters and live workload statistics.',
-      repoUrl:'https://github.com/pandey-subh-1808/taskflow.py',
-      demoUrl:'https://pandey-subh-1808.github.io/thehubofwebs/taskflow.html',
+      repoUrl:'https://github.com/airforce-subh-pandey/taskflow.py',
+      demoUrl:'https://airforce-subh-pandey.github.io/thehubofwebs/taskflow.html',
       code:'Loading the browser edition...' }
   ];
   var LC = { HTML:'#ff7a45', JavaScript:'#f7c948', Python:'#4a90e2', Other:'#9a9ab0' };
@@ -1083,13 +1089,13 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
     };
     // Use a matching live project capture as the card artwork; keep the glyph as a graceful fallback.
     var projectShots = {
-      'ultimate-game-arcade':'https://pandey-subh-1808.github.io/ultimate-game-arcade/',
-      'nostalgic-chess':'https://pandey-subh-1808.github.io/ultimate-game-arcade/chess-titans.html',
-      'expenses':'https://pandey-subh-1808.github.io/expenses/expenses.html',
-      'cgpacalculator':'https://pandey-subh-1808.github.io/cgpacalculator/grades.html',
-      'neon-run':'https://pandey-subh-1808.github.io/neon_run/neon_run.html',
-      'taskflow-web':'https://pandey-subh-1808.github.io/thehubofwebs/taskflow.html',
-      'omnimathsolver':'https://pandey-subh-1808.github.io/omnimathsolver/'
+      'ultimate-game-arcade':'https://airforce-subh-pandey.github.io/ultimate-game-arcade/',
+      'nostalgic-chess':'https://airforce-subh-pandey.github.io/ultimate-game-arcade/chess-titans.html',
+      'expenses':'https://airforce-subh-pandey.github.io/expenses/expenses.html',
+      'cgpacalculator':'https://airforce-subh-pandey.github.io/cgpacalculator/grades.html',
+      'neon-run':'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
+      'taskflow-web':'https://airforce-subh-pandey.github.io/thehubofwebs/taskflow.html',
+      'omnimathsolver':'https://airforce-subh-pandey.github.io/omnimathsolver/'
     };
     var shotUrl = projectShots[p.id];
     if (shotUrl) {
@@ -1259,7 +1265,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
         d.dataset.theme = n; try { localStorage.setItem(THEME, n); } catch (x) {}
       } else if (act === 'export') {
         var url = URL.createObjectURL(new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' }));
-        var a = document.createElement('a'); a.href = url; a.download = 'pandey-subh-1808-projects.json'; a.click(); URL.revokeObjectURL(url);
+        var a = document.createElement('a'); a.href = url; a.download = 'airforce-subh-pandey-projects.json'; a.click(); URL.revokeObjectURL(url);
       } else if (act === 'reset') {
         if (confirm('Replace all projects with the defaults?')) { items = clone(STARTER); save(); render(); toast('Reset to defaults'); }
       }
