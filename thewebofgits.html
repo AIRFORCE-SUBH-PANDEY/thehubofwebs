@@ -779,6 +779,36 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 @media (min-width: 1000px) {
   .dock { display: none !important; }
 }
+
+/* ===== INTERACTION LAYER — additive; existing content and layout remain intact ===== */
+#hubReadProgress{position:fixed;z-index:99970;left:0;top:0;width:100%;height:3px;background:transparent;pointer-events:none}
+#hubReadProgress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));box-shadow:0 0 12px color-mix(in srgb,var(--a2) 65%,transparent)}
+#hubCommandTrigger{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--solid) 76%,transparent);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
+#hubCommandTrigger:hover{border-color:var(--a2);color:var(--ink);transform:translateY(-2px)}
+#hubCommandTrigger kbd{padding:2px 5px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:10px}
+#hubCommandOverlay{position:fixed;inset:0;z-index:100100;display:none;align-items:flex-start;justify-content:center;padding: min(18vh,140px) 18px 24px;background:rgba(4,5,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#hubCommandOverlay.open{display:flex}
+#hubCommandPanel{width:min(100%,560px);max-height:min(68vh,620px);overflow:hidden;border:1px solid color-mix(in srgb,var(--a2) 45%,var(--line));border-radius:22px;background:var(--solid);box-shadow:0 30px 100px #0009,0 0 50px color-mix(in srgb,var(--a2) 14%,transparent)}
+#hubCommandPanel header{display:flex;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid var(--line)}
+#hubCommandPanel header svg{flex:none;color:var(--a2)}
+#hubCommandInput{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 16px/1.4 "Instrument Sans",system-ui}
+#hubCommandInput::placeholder{color:var(--muted)}
+#hubCommandList{display:grid;gap:5px;padding:10px;max-height: min(48vh,440px);overflow:auto}
+.hub-command-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.hub-command-item:hover,.hub-command-item:focus-visible{border-color:color-mix(in srgb,var(--a2) 42%,var(--line));background:color-mix(in srgb,var(--a2) 12%,transparent)}
+.hub-command-item small{color:var(--muted);font-size:11px}
+#hubCommandFoot{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.card.hub-tilt{transform:perspective(1100px) rotateX(var(--hub-ry,0deg)) rotateY(var(--hub-rx,0deg)) translateY(-3px);transition:transform .16s ease,border-color .2s,box-shadow .2s;transform-style:preserve-3d;will-change:transform}
+.card.hub-tilt:hover{box-shadow:0 24px 65px rgba(0,0,0,.28),0 0 0 1px color-mix(in srgb,var(--a2) 30%,transparent)}
+.card.hub-spotlight{position:relative;isolation:isolate}
+.card.hub-spotlight:after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--hub-x,50%) var(--hub-y,50%),color-mix(in srgb,var(--a2) 17%,transparent),transparent 66%);transition:opacity .2s}
+.card.hub-spotlight:hover:after{opacity:1}
+.card.hub-spotlight>*{position:relative;z-index:1}
+.card.hub-command-focus{animation:hub-command-focus 1.6s ease both}
+@keyframes hub-command-focus{0%,100%{outline:0 solid transparent}18%,68%{outline:3px solid color-mix(in srgb,var(--a1) 75%,transparent);outline-offset:5px;box-shadow:0 0 38px color-mix(in srgb,var(--a1) 25%,transparent)}}
+@media(max-width:640px){#hubCommandTrigger{padding:7px 9px;font-size:11px}#hubCommandOverlay{padding-top:12vh}.card.hub-tilt{transform:none!important;transition:box-shadow .2s}}
+@media(prefers-reduced-motion:reduce){.card.hub-tilt{transform:none!important;transition:none!important}#hubCommandTrigger{transition:none}}
+
 </style>
 </head>
 <body>
@@ -813,7 +843,8 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   <div class="wrap">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-meta"><span class="pill"><i class="pulse"></i>Building in public on GitHub</span><button class="theme-switch" type="button" data-act="theme" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span><span>Appearance</span></button><span class="hero-formula" aria-hidden="true">∫ ∇ f(x) dx</span></div>
+      <div class="hero-meta"><span class="pill"><i class="pulse"></i>Building in public on GitHub</span><button class="theme-switch" type="button" data-act="theme" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span><span>Appearance</span></button>
+      <button id="hubCommandTrigger" type="button" aria-haspopup="dialog" aria-controls="hubCommandOverlay" title="Open quick actions"><span aria-hidden="true">⌘</span> Quick actions <kbd>K</kbd></button><span class="hero-formula" aria-hidden="true">∫ ∇ f(x) dx</span></div>
       <h1>Things I’ve built and shipped: <span class="grad"><span class="type-slot"><span class="type" id="type"></span><span class="type-cursor" aria-hidden="true"></span></span></span></h1>
       <p class="sub">A collection of ideas turned into useful tools, experiments, and experiences. Pick a project and explore.</p>
       <div class="search">
@@ -873,6 +904,15 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
 
 </main>
 
+
+<div id="hubReadProgress" aria-hidden="true"><span></span></div>
+<div id="hubCommandOverlay" aria-hidden="true">
+  <section id="hubCommandPanel" role="dialog" aria-modal="true" aria-label="Web of Gits quick actions">
+    <header><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hubCommandInput" type="search" autocomplete="off" placeholder="Search actions and projects…" aria-label="Search quick actions"></header>
+    <div id="hubCommandList" role="listbox" aria-label="Quick actions"></div>
+    <div id="hubCommandFoot"><span>↑ ↓ Navigate · Enter Select</span><span>Esc Close</span></div>
+  </section>
+</div>
 <footer><div class="wrap">© <span id="yr"></span> Subh Pandey · @airforce-subh-pandey</div></footer>
 
 <!-- Code viewer -->
@@ -937,7 +977,66 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
       description:'Canvas runner game with jumping and score tracking.',
       repoUrl:'https://github.com/airforce-subh-pandey/neon_run',
       demoUrl:'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
-      code:'<!DOCTYPE html>\n<html>\n<head><title>Neon Run</title></head>\n<body>\n  <canvas id="game"></canvas>\n</body>\n</html>' },
+      code:'<!DOCTYPE html>\n<html>\n<head><title>Neon Run</title></head>\n<body>\n  <canvas id="game"></canvas>\n
+<script>
+(function(){
+  'use strict';
+  var progress=document.querySelector('#hubReadProgress span');
+  var overlay=document.getElementById('hubCommandOverlay');
+  var input=document.getElementById('hubCommandInput');
+  var list=document.getElementById('hubCommandList');
+  var trigger=document.getElementById('hubCommandTrigger');
+  if(!progress||!overlay||!input||!list||!trigger)return;
+  var commands=[
+    {name:'Search projects',detail:'Focus the project search',keys:'/',run:function(){document.getElementById('q').focus();}},
+    {name:'Go to Featured',detail:'Jump to featured projects',keys:'F',run:function(){document.getElementById('featured').scrollIntoView({behavior:'smooth'});}},
+    {name:'Browse All Projects',detail:'Explore the complete project collection',keys:'P',run:function(){document.getElementById('projects').scrollIntoView({behavior:'smooth'});}},
+    {name:'Open GitHub Profile',detail:'Visit the public GitHub profile',keys:'G',run:function(){window.open('https://github.com/airforce-subh-pandey','_blank','noopener');}},
+    {name:'Toggle Appearance',detail:'Switch between light and dark themes',keys:'T',run:function(){var b=document.querySelector('[data-act="theme"]');if(b)b.click();}},
+    {name:'Go to About',detail:'Open the profile and contact section',keys:'A',run:function(){document.getElementById('about').scrollIntoView({behavior:'smooth'});}},
+    {name:'Back to Top',detail:'Return to the beginning of the hub',keys:'Home',run:function(){window.scrollTo({top:0,behavior:'smooth'});}},
+    {name:'Activate Infinity Gauntlet',detail:'Run the existing page snap effect',keys:'✦',run:function(){var b=document.getElementById('wholeSnapControl');if(b)b.click();}}
+  ];
+  var active=-1,visible=[];
+  function openPalette(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');input.value='';render();setTimeout(function(){input.focus();},30);}
+  function closePalette(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');trigger.focus();}
+  function run(item){closePalette();item.run();}
+  function render(){
+    var q=input.value.trim().toLowerCase();
+    visible=commands.filter(function(c){return (c.name+' '+c.detail).toLowerCase().includes(q);});
+    var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+    cards.forEach(function(card){var name=(card.querySelector('h3')||{}).textContent||'';if(q&&name.toLowerCase().includes(q))visible.push({name:'Open '+name,detail:'Find this project card',keys:'↵',run:function(){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.remove('hub-command-focus');void card.offsetWidth;card.classList.add('hub-command-focus');}});});
+    active=visible.length?0:-1;list.textContent='';
+    if(!visible.length){var empty=document.createElement('div');empty.className='hub-command-item';empty.textContent='No matching actions or projects';list.appendChild(empty);return;}
+    visible.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='hub-command-item';b.setAttribute('role','option');b.setAttribute('aria-selected',i===active?'true':'false');var left=document.createElement('span');left.textContent=c.name;var right=document.createElement('small');right.textContent=c.detail+' · '+c.keys;b.appendChild(left);b.appendChild(right);b.addEventListener('click',function(){run(c);});list.appendChild(b);});
+  }
+  function choose(delta){if(!visible.length)return;active=(active+delta+visible.length)%visible.length;Array.prototype.forEach.call(list.children,function(el,i){el.setAttribute('aria-selected',i===active?'true':'false');});list.children[active].scrollIntoView({block:'nearest'});}
+  trigger.addEventListener('click',openPalette);
+  input.addEventListener('input',render);
+  input.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();choose(1);}else if(e.key==='ArrowUp'){e.preventDefault();choose(-1);}else if(e.key==='Enter'&&active>=0){e.preventDefault();run(visible[active]);}else if(e.key==='Escape'){e.preventDefault();closePalette();}});
+  overlay.addEventListener('click',function(e){if(e.target===overlay)closePalette();});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(overlay.classList.contains('open'))closePalette();else openPalette();}
+    else if(e.key==='Escape'&&overlay.classList.contains('open'))closePalette();
+  });
+  var ticking=false;
+  function updateProgress(){var max=document.documentElement.scrollHeight-window.innerHeight;progress.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){window.requestAnimationFrame(updateProgress);ticking=true;}},{passive:true});updateProgress();
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    document.addEventListener('pointermove',function(e){
+      var card=e.target.closest&&e.target.closest('.card');if(!card)return;
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.classList.add('hub-tilt','hub-spotlight');
+      card.style.setProperty('--hub-rx',((x-.5)*3.2).toFixed(2)+'deg');
+      card.style.setProperty('--hub-ry',((.5-y)*3.2).toFixed(2)+'deg');
+      card.style.setProperty('--hub-x',(x*100).toFixed(1)+'%');card.style.setProperty('--hub-y',(y*100).toFixed(1)+'%');
+    },{passive:true});
+    document.addEventListener('pointerout',function(e){var card=e.target.closest&&e.target.closest('.card');if(card&&(!e.relatedTarget||!card.contains(e.relatedTarget))){card.style.setProperty('--hub-rx','0deg');card.style.setProperty('--hub-ry','0deg');}});
+  }
+})();
+</script>
+</body>\n</html>' },
     { id:'cgpacalculator', name:'cgpacalculator', language:'HTML', pinned:true,
       description:'Grades and CGPA calculator.',
       repoUrl:'https://github.com/airforce-subh-pandey/cgpacalculator',
