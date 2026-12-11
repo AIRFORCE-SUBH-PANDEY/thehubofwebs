@@ -1315,10 +1315,10 @@ main{position:relative;z-index:1}
     <g fill="#b8d8ec" opacity=".12" filter="url(#afCloudBlur)"><ellipse cx="270" cy="235" rx="250" ry="45"/><ellipse cx="1260" cy="300" rx="300" ry="55"/><ellipse cx="780" cy="180" rx="210" ry="36"/></g>
     <!-- Always-on aircraft flight path, kept in its own layer for phone positioning. -->
     <g class="af-flight-path">
-      <path class="af-contrail" d="M210 205 C470 118 760 112 1015 145 S1190 168 1288 154" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
-      <path class="af-contrail-thin" d="M218 222 C480 137 765 132 1017 164 S1192 185 1287 172" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
-      <path d="M250 197 C520 116 825 115 1105 151" fill="none" stroke="#e6f7ff" stroke-width="1" stroke-dasharray="3 15" opacity=".35"/>
-      <g class="af-trailing-jet" transform="translate(1290 154) rotate(7) scale(1.48)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.8" stroke-linejoin="round">
+      <path class="af-contrail" d="M35 245 C360 105 690 105 980 165 S1330 235 1510 145" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+      <path class="af-contrail-thin" d="M45 263 C370 123 700 123 990 183 S1340 253 1510 163" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
+      <path d="M65 235 C390 115 740 125 1120 190" fill="none" stroke="#e6f7ff" stroke-width="1" stroke-dasharray="3 15" opacity=".35"/>
+      <g class="af-trailing-jet" transform="translate(1500 145) rotate(7) scale(3.15)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.8" stroke-linejoin="round">
         <path d="M0 -31 7 -7 49 5 51 11 9 8 5 35 0 43 -5 35 -9 8 -51 11 -49 5 -7 -7Z"/>
         <path d="M-5 -8 -20 -25 -16 -28 0 -16 16 -28 20 -25 5 -8Z" fill="#d9efff"/>
         <path d="M0 -25 0 36" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>
@@ -1326,9 +1326,9 @@ main{position:relative;z-index:1}
       </g>
     </g>
     <g class="af-mountain-ridges">
-      <path fill="#173d5d" opacity=".92" d="M0 640 150 505 260 548 430 330 560 488 720 270 850 450 1030 220 1170 460 1335 300 1470 495 1600 390V900H0Z"/>
-      <path fill="url(#afMountainBlend)" d="M0 700 150 560 260 605 430 385 560 545 720 325 850 505 1030 275 1170 515 1335 355 1470 550 1600 445V900H0Z"/>
-      <path fill="#e5f5ff" opacity=".86" d="m390 438 40-53 48 69-40-24-18 7zm285-80 45-33 42 70-45-24-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/>
+      <path fill="#173d5d" opacity=".92" d="M0 690 180 620 430 330 680 625 900 560 1160 285 1410 620 1600 690V900H0Z"/>
+      <path fill="url(#afMountainBlend)" d="M0 735 180 665 430 385 680 670 900 610 1160 340 1410 665 1600 735V900H0Z"/>
+      <path fill="#e5f5ff" opacity=".86" d="m365 415 65-30 65 48-67-20-63 2zm665-35 130-40 115 85-120-48-125 3z"/>
       <path fill="#07192d" opacity=".8" d="M0 790q390-92 790-6t810-7v123H0Z"/>
     </g>
   </svg>
@@ -2159,4 +2159,25 @@ main{position:relative;z-index:1}
   #airforceBackdrop:after{
     background:linear-gradient(180deg,rgba(3,12,25,.06),transparent 42%,rgba(3,13,25,.12))!important;
   }
+}
+
+
+/* MOBILE SCENERY REFINEMENT: two clean peaks and a prominent full-width aircraft trail. */
+@media(max-width:700px){
+  #airforceBackdrop .af-mountain-ridges{
+    opacity:.43!important;
+    transform:translate3d(0,145px,0) scale(1)!important;
+    transform-origin:50% 100%!important;
+  }
+  #airforceBackdrop .af-flight-path{
+    opacity:.9!important;
+    transform:translate3d(0,-95px,0) scale(.72)!important;
+    transform-origin:50% 8%!important;
+  }
+  #airforceBackdrop .af-trailing-jet{
+    opacity:1!important;
+    filter:drop-shadow(0 0 7px rgba(193,230,255,.95)) drop-shadow(0 0 18px rgba(85,174,235,.72))!important;
+  }
+  #airforceBackdrop .af-contrail{opacity:1!important;stroke-width:10!important;}
+  #airforceBackdrop .af-contrail-thin{opacity:.92!important;stroke-width:3!important;}
 }
