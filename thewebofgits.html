@@ -1023,7 +1023,7 @@ footer{padding:48px 0 34px;border-top:1px solid var(--line);margin-top:58px;lett
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) { var p = JSON.parse(raw); if (Array.isArray(p) && p.length) { items = p; ensureLive(); return; } }
+      if (raw) { var p = JSON.parse(raw); if (Array.isArray(p) && p.length) { items = p; ensureLive(); try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} return; } }
     } catch (e) {}
     items = clone(STARTER); save();
   }
