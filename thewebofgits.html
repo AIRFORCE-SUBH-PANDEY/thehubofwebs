@@ -1468,11 +1468,13 @@ main{position:relative;z-index:1}
       <path class="af-contrail" d="M35 245 C360 105 690 105 980 165 S1330 235 1510 145" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
       <path class="af-contrail-thin" d="M45 263 C370 123 700 123 990 183 S1340 253 1510 163" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
       <path d="M65 235 C390 115 740 125 1120 190" fill="none" stroke="#e6f7ff" stroke-width="1" stroke-dasharray="3 15" opacity=".35"/>
-      <g class="af-trailing-jet" transform="translate(1500 145) rotate(7) scale(3.15)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.8" stroke-linejoin="round">
-        <path d="M0 -31 7 -7 49 5 51 11 9 8 5 35 0 43 -5 35 -9 8 -51 11 -49 5 -7 -7Z"/>
-        <path d="M-5 -8 -20 -25 -16 -28 0 -16 16 -28 20 -25 5 -8Z" fill="#d9efff"/>
-        <path d="M0 -25 0 36" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>
-        <path d="M-5 7 0 18 5 7" fill="#6da6cb" stroke="none"/>
+      <g class="af-trailing-jet" transform="translate(1500 145) rotate(7) scale(1.25)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.35" stroke-linejoin="round">
+        <!-- Top-down fighter silhouette: pointed nose, swept wings, twin tailplanes. -->
+        <path d="M0 -70 C-6 -59 -8 -39 -10 -20 L-59 8 -61 19 -14 8 -11 43 -27 61 -25 68 0 57 25 68 27 61 11 43 14 8 61 19 59 8 10 -20 C8 -39 6 -59 0 -70Z"/>
+        <path d="M-10 34 -27 47 -25 55 -7 47 0 51 7 47 25 55 27 47 10 34Z" fill="#d9efff"/>
+        <path d="M0 -54 C-8 -39 -8 -10 -6 18 L0 35 6 18 C8 -10 8 -39 0 -54Z" fill="#6e9fbe" stroke="#eaf7ff" stroke-width="1.2"/>
+        <path d="M0 -48 0 40" fill="none" stroke="#fff" stroke-width="1.3" opacity=".9"/>
+        <path d="M-4 45 0 54 4 45" fill="#6da6cb" stroke="none"/>
       </g>
     </g>
     <g class="af-mountain-ridges">
@@ -1491,12 +1493,14 @@ main{position:relative;z-index:1}
       <path d="M0 844V625L48 585 92 615 137 470 180 600 222 535 270 385 315 560 355 500 390 570V844Z" fill="#0b2a45" opacity=".72"/>
       <path d="M24 224 C76 176 112 142 178 119" fill="none" stroke="url(#afPhoneTrail)" stroke-width="5" stroke-linecap="round" opacity=".9" filter="drop-shadow(0 0 5px rgba(190,231,255,.75))"/>
       <path d="M31 239 C83 191 119 157 184 134" fill="none" stroke="#e8f7ff" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
-      <g class="af-phone-jet" transform="translate(105 70) scale(.30)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="2" stroke-linejoin="round" filter="drop-shadow(0 0 7px rgba(190,231,255,.95))">
-        <path d="M300 397 281 350 266 300 218 275 25 247 28 226 236 222 260 181 232 72 250 48 286 166 300 188 314 166 350 48 368 72 340 181 364 222 572 226 575 247 382 275 334 300 319 350Z"/>
-        <path d="m258 224 42-23 42 23-18 83-24 49-24-49z" fill="#183d5c" stroke="#d7edfb" stroke-width="3"/>
-        <path d="M300 198c-23 0-35 23-34 48l9 50 25 24 25-24 9-50c1-25-11-48-34-48Z" fill="#78a9c9" stroke="#e8f7ff" stroke-width="3"/>
-        <path d="m300 210 0 93m-25-56 50 0" fill="none" stroke="#e4f5ff" stroke-width="3" opacity=".9"/>
-      </g>
+      <g class="af-phone-jet" transform="translate(178 70) scale(.72)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.8" stroke-linejoin="round" filter="drop-shadow(0 0 7px rgba(190,231,255,.95))">
+         <!-- Same top-down aircraft silhouette as desktop, scaled for portrait. -->
+         <path d="M0 -70 C-6 -59 -8 -39 -10 -20 L-59 8 -61 19 -14 8 -11 43 -27 61 -25 68 0 57 25 68 27 61 11 43 14 8 61 19 59 8 10 -20 C8 -39 6 -59 0 -70Z"/>
+         <path d="M-10 34 -27 47 -25 55 -7 47 0 51 7 47 25 55 27 47 10 34Z" fill="#d9efff"/>
+         <path d="M0 -54 C-8 -39 -8 -10 -6 18 L0 35 6 18 C8 -10 8 -39 0 -54Z" fill="#6e9fbe" stroke="#eaf7ff" stroke-width="1.4"/>
+         <path d="M0 -48 0 40" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>
+         <path d="M-4 45 0 54 4 45" fill="#6da6cb" stroke="none"/>
+       </g>
     </svg>
   </svg>
 </div>
