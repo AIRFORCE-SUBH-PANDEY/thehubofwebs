@@ -1463,6 +1463,14 @@ main{position:relative;z-index:1}
 .card:focus-within{
   border-color:rgba(91,184,244,.62)!important;
 }
+/* Main-page performance tuning. Intro transition rules and animations remain untouched. */
+.blob{animation:none!important;filter:blur(38px)!important;opacity:.12!important}
+#airforceBackdrop svg{filter:none!important}
+#airforceBackdrop .af-contrail,
+#airforceBackdrop .af-contrail-thin{animation:none!important}
+@media(max-width:700px){
+  .blob{filter:blur(28px)!important;opacity:.09!important}
+}
 </style>
 </head>
 <body>
@@ -1993,7 +2001,7 @@ main{position:relative;z-index:1}
           io.unobserve(e.target);
         }
       });
-    }, { threshold: .04, rootMargin: '480px 0px' });
+    }, { threshold: .04, rootMargin: '160px 0px' });
     nodes.forEach(function (n, i) { n.style.transitionDelay = Math.min(i, 6) * 50 + 'ms'; io.observe(n); });
   }
 
@@ -2163,7 +2171,7 @@ main{position:relative;z-index:1}
   // Keep the existing restore recording for the Time Stone reversal.
   var reverseAudio=new Audio('https://www.google.com/logos/fnbx/thanos/thanos_reverse_sound.mp3');
   var reverseFallback='https://e-webdev.ru/example/experiments/thanos-snap/sound/thanos_reverse_sound.mp3';
-  [snapAudio,dustAudio,reverseAudio].forEach(function(audio){audio.preload='auto';audio.volume=1;});
+  [snapAudio,dustAudio,reverseAudio].forEach(function(audio){audio.preload='none';audio.volume=1;});
   var reverseSwitched=false;
   reverseAudio.addEventListener('error',function(){
     if(!reverseSwitched){reverseSwitched=true;reverseAudio.src=reverseFallback;reverseAudio.load();}
