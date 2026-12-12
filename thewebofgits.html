@@ -1877,8 +1877,8 @@ main{position:relative;z-index:1}
       art.classList.add('has-shot');
       var shot = el('img', 'card-shot');
       if (p.id === 'snake-server' && shotUrl.toLowerCase().indexOf('.svg') !== -1) {
-        // Raw SVG assets must be loaded directly; mshots cannot screenshot an SVG source URL.
-        shot.src = shotUrl;
+        // Keep even the local SVG preview deferred until its card approaches the viewport.
+        shot.dataset.src = shotUrl;
       } else {
         shot.dataset.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(shotUrl) + '?w=1200';
       }
@@ -1986,13 +1986,14 @@ main{position:relative;z-index:1}
   /* scroll reveal */
   function observe() {
     var nodes = document.querySelectorAll('.reveal:not(.in)');
-    if (!('IntersectionObserver' in window) || reduce) {
+    if (!('IntersectionObserver' in window)) {
       nodes.forEach(function (n) {
         n.classList.add('in');
-        n.querySelectorAll('.card-shot[data-src]').forEach(function (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+        n.querySelectorAll('.card-shot[data-src]').forEach(function (img) { img.loading = 'lazy'; img.src = img.dataset.src; img.removeAttribute('data-src'); });
       });
       return;
     }
+    if (reduce) nodes.forEach(function (n) { n.classList.add('in'); });
     io = io || new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) {
@@ -2001,7 +2002,7 @@ main{position:relative;z-index:1}
           io.unobserve(e.target);
         }
       });
-    }, { threshold: .04, rootMargin: '120px 0px' });
+    }, { threshold: .04, rootMargin: '480px 0px' });
     nodes.forEach(function (n, i) { n.style.transitionDelay = Math.min(i, 6) * 50 + 'ms'; io.observe(n); });
   }
 
