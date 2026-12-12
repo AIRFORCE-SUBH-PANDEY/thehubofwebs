@@ -1918,7 +1918,6 @@ main{position:relative;z-index:1}
     var tags = el('div', 'card-tags');
     mission.tags.forEach(function (tag) { tags.appendChild(el('span', 'card-tag', tag)); });
     body.appendChild(tags);
-    body.appendChild(el('p', 'desc', p.description));
 
     var r = el('div', 'row');
     if (p.demoUrl) {
