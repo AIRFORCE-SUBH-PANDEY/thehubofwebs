@@ -943,6 +943,13 @@ body{background:var(--bg)}
 #airforceBackdrop .af-trailing-jet{transform-box:fill-box;transform-origin:center;animation:af-jet-drift 8s ease-in-out infinite alternate;}
 @keyframes af-trail-glide{0%{stroke-dashoffset:170;opacity:.28}100%{stroke-dashoffset:0;opacity:.8}}
 @keyframes af-jet-drift{0%{translate:-10px 4px;opacity:.78}100%{translate:34px -12px;opacity:1}}
+@media(min-width:701px){
+  #airforceBackdrop .af-desktop-visible-jet{
+    opacity:1!important;
+    filter:drop-shadow(0 0 8px rgba(210,240,255,.98)) drop-shadow(0 0 20px rgba(105,190,240,.72));
+    animation:af-jet-drift 8s ease-in-out infinite alternate;
+  }
+}
 @media(prefers-reduced-motion:reduce){#airforceBackdrop .af-contrail,#airforceBackdrop .af-contrail-thin,#airforceBackdrop .af-trailing-jet{animation:none!important}}
 
 /* Flight-deck project cards: steel-blue glass, runway markings and restrained cyan glow. */
@@ -1465,17 +1472,10 @@ main{position:relative;z-index:1}
     <g fill="#b8d8ec" opacity=".12" filter="url(#afCloudBlur)"><ellipse cx="270" cy="235" rx="250" ry="45"/><ellipse cx="1260" cy="300" rx="300" ry="55"/><ellipse cx="780" cy="180" rx="210" ry="36"/></g>
     <!-- Always-on aircraft flight path, kept in its own layer for phone positioning. -->
     <g class="af-flight-path">
-      <path class="af-contrail" d="M35 245 C300 145 560 190 720 270 S850 360 950 400" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
-      <path class="af-contrail-thin" d="M45 263 C310 163 570 208 730 288 S860 378 950 418" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
+      <path class="af-contrail" d="M35 245 C300 145 560 115 850 145 S1060 175 1200 200" fill="none" stroke="url(#afTrail)" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+      <path class="af-contrail-thin" d="M45 263 C310 163 570 133 860 163 S1070 193 1200 218" fill="none" stroke="#d8efff" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
       <path d="M65 235 C390 115 740 125 1120 190" fill="none" stroke="#e6f7ff" stroke-width="1" stroke-dasharray="3 15" opacity=".35"/>
-      <g class="af-trailing-jet" transform="translate(950 400) rotate(7) scale(1.25)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.35" stroke-linejoin="round">
-        <!-- Top-down fighter silhouette: pointed nose, swept wings, twin tailplanes. -->
-        <path d="M0 -70 C-6 -59 -8 -39 -10 -20 L-59 8 -61 19 -14 8 -11 43 -27 61 -25 68 0 57 25 68 27 61 11 43 14 8 61 19 59 8 10 -20 C8 -39 6 -59 0 -70Z"/>
-        <path d="M-10 34 -27 47 -25 55 -7 47 0 51 7 47 25 55 27 47 10 34Z" fill="#d9efff"/>
-        <path d="M0 -54 C-8 -39 -8 -10 -6 18 L0 35 6 18 C8 -10 8 -39 0 -54Z" fill="#6e9fbe" stroke="#eaf7ff" stroke-width="1.2"/>
-        <path d="M0 -48 0 40" fill="none" stroke="#fff" stroke-width="1.3" opacity=".9"/>
-        <path d="M-4 45 0 54 4 45" fill="#6da6cb" stroke="none"/>
-      </g>
+      
     </g>
     <g class="af-mountain-ridges">
       <path fill="#173d5d" opacity=".92" d="M0 640 150 505 260 548 430 330 560 488 720 270 850 450 1030 220 1170 460 1335 300 1470 495 1600 390V900H0Z"/>
@@ -1483,6 +1483,15 @@ main{position:relative;z-index:1}
       <path fill="#e5f5ff" opacity=".86" d="m390 438 40-53 48 69-40-24-18 7zm285-80 45-33 42 70-45-24-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/>
       <path fill="#07192d" opacity=".8" d="M0 790q390-92 790-6t810-7v123H0Z"/>
     </g>
+    <!-- Desktop aircraft rendered above the mountain silhouette so it cannot be hidden behind the ridge. -->
+    <g class="af-trailing-jet af-desktop-visible-jet" transform="translate(1200 200) rotate(7) scale(1.65)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="1.35" stroke-linejoin="round">
+        <!-- Top-down fighter silhouette: pointed nose, swept wings, twin tailplanes. -->
+        <path d="M0 -70 C-6 -59 -8 -39 -10 -20 L-59 8 -61 19 -14 8 -11 43 -27 61 -25 68 0 57 25 68 27 61 11 43 14 8 61 19 59 8 10 -20 C8 -39 6 -59 0 -70Z"/>
+        <path d="M-10 34 -27 47 -25 55 -7 47 0 51 7 47 25 55 27 47 10 34Z" fill="#d9efff"/>
+        <path d="M0 -54 C-8 -39 -8 -10 -6 18 L0 35 6 18 C8 -10 8 -39 0 -54Z" fill="#6e9fbe" stroke="#eaf7ff" stroke-width="1.2"/>
+        <path d="M0 -48 0 40" fill="none" stroke="#fff" stroke-width="1.3" opacity=".9"/>
+        <path d="M-4 45 0 54 4 45" fill="#6da6cb" stroke="none"/>
+      </g>
 
     <svg class="af-phone-scene" x="0" y="0" width="1600" height="900" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
       <defs>
