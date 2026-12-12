@@ -1456,6 +1456,13 @@ main{position:relative;z-index:1}
   #airforceIntro .desktop-transition-mountains{display:inline!important}
   #airforceIntro .phone-transition-mountains{display:none!important}
 }
+
+/* Project card cleanup: remove mission brief panels and keep every card outline blue. */
+.card,
+.card:hover,
+.card:focus-within{
+  border-color:rgba(91,184,244,.62)!important;
+}
 </style>
 </head>
 <body>
@@ -1914,13 +1921,6 @@ main{position:relative;z-index:1}
       'neon-run': { brief: 'A fast arcade challenge built around responsive controls, timing and score chasing.', tags: ['ARCADE','REACTION','HIGH SCORE'] }
     };
     var mission = missionSpecs[p.id] || { brief: 'Explore the build, inspect its capabilities and launch the live project.', tags: [p.language.toUpperCase(), 'OPEN SOURCE', 'LIVE BUILD'] };
-    var brief = el('div', 'mission-brief');
-    brief.appendChild(el('span', 'mission-wing', '✦'));
-    var briefCopy = el('div', 'mission-copy');
-    briefCopy.appendChild(el('span', 'mission-kicker', 'MISSION BRIEF'));
-    briefCopy.appendChild(el('p', null, mission.brief));
-    brief.appendChild(briefCopy);
-    body.appendChild(brief);
     var tags = el('div', 'card-tags');
     mission.tags.forEach(function (tag) { tags.appendChild(el('span', 'card-tag', tag)); });
     body.appendChild(tags);
