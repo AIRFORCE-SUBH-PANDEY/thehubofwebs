@@ -1439,6 +1439,16 @@ main{position:relative;z-index:1}
   }
   #airforceBackdrop:after{z-index:3!important;opacity:.22!important}
 }
+/* Phone transition uses the exact five-peak silhouette from the live phone backdrop.
+   Desktop/laptop keeps its original six-peak transition artwork. */
+@media(max-width:700px){
+  #airforceIntro .desktop-transition-mountains{display:none!important}
+  #airforceIntro .phone-transition-mountains{display:inline!important}
+}
+@media(min-width:701px){
+  #airforceIntro .desktop-transition-mountains{display:inline!important}
+  #airforceIntro .phone-transition-mountains{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1520,7 +1530,7 @@ main{position:relative;z-index:1}
      <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
    </svg>
   <div class="intro-title">IDEAS TAKE FLIGHT. PROJECTS REACH NEW HEIGHTS.<span class="intro-sub">WEB OF GITS · DIGITAL FLIGHT DECK</span></div>
-  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="none"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".36" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient></defs><path fill="#123858" d="M0 665 150 515 260 560 430 340 560 500 720 275 850 455 1030 225 1170 465 1335 305 1470 500 1600 395V900H0Z"/><path fill="url(#introPeak)" d="M0 730 150 570 260 615 430 395 560 555 720 330 850 510 1030 280 1170 520 1335 360 1470 555 1600 450V900H0Z"/><path fill="#e5f5ff" opacity=".9" d="m390 448 40-53 48 69-40-24-18 7zm285-80 45-38 42 75-45-26-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/><path fill="#07192d" opacity=".82" d="M0 805q390-92 790-6t810-7v108H0Z"/></svg></div>
+  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="none"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".36" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient></defs><g class="desktop-transition-mountains"><path fill="#123858" d="M0 665 150 515 260 560 430 340 560 500 720 275 850 455 1030 225 1170 465 1335 305 1470 500 1600 395V900H0Z"/><path fill="url(#introPeak)" d="M0 730 150 570 260 615 430 395 560 555 720 330 850 510 1030 280 1170 520 1335 360 1470 555 1600 450V900H0Z"/><path fill="#e5f5ff" opacity=".9" d="m390 448 40-53 48 69-40-24-18 7zm285-80 45-38 42 75-45-26-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/><path fill="#07192d" opacity=".82" d="M0 805q390-92 790-6t810-7v108H0Z"/></g><g class="phone-transition-mountains" transform="scale(4.1025641 1.0663507)"><path d="M0 844V520L38 470 82 505 132 350 178 470 218 405 270 255 320 430 354 370 390 455V844Z" fill="#173d5d" opacity=".92"/><path d="M0 844V625L48 585 92 615 137 470 180 600 222 535 270 385 315 560 355 500 390 570V844Z" fill="url(#introPeak)"/><path d="m28 482 10-18 15 22-13-8-6 3zm90-111 14-22 17 27-17-9-7 4zm72 102 15-23 17 29-17-11-8 4zm67-191 13-21 17 27-17-10-7 4zm80 141 12-19 15 24-14-8-7 3z" fill="#e5f5ff" opacity=".9"/><path d="M0 790q95-80 195-5t195-7v66H0Z" fill="#07192d" opacity=".82"/></g></svg></div>
   <div class="mountain-caption">FROM THE HIMALAYAS TO THE HORIZON · BUILT TO EXPLORE</div>
 </div>
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
