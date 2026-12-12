@@ -1386,6 +1386,59 @@ main{position:relative;z-index:1}
   #airforceIntro .atmo-mark.left{left:10px!important}
   #airforceIntro .atmo-mark.right{right:10px!important}
 }
+/* FINAL PHONE-ONLY REPAIR: full-height intro mountains + visible live phone backdrop.
+   Laptop rules and desktop SVG are intentionally untouched. */
+@keyframes mountain-arrive-phone{
+  0%{opacity:0;transform:translate3d(0,72svh,0) scale(1.08);filter:blur(12px)}
+  18%{opacity:.35}
+  48%{opacity:1;transform:translate3d(0,8svh,0) scale(1.12);filter:blur(1px)}
+  72%{transform:translate3d(0,0,0) scale(1.10);filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1.08);filter:blur(0)}
+}
+@media(max-width:700px){
+  /* Make the whole multi-peak silhouette fill the portrait viewport. */
+  #airforceIntro .mountain-scene{
+    inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+    width:100vw!important;height:100svh!important;min-height:100svh!important;max-height:none!important;
+    transform-origin:50% 100%!important;
+    animation:mountain-arrive-phone 5.8s 4.05s cubic-bezier(.16,.72,.2,1) both!important;
+  }
+  #airforceIntro .mountain-scene svg{
+    inset:0!important;width:100%!important;height:100%!important;
+    preserveAspectRatio:none;object-fit:fill!important;
+  }
+  /* The phone SVG is nested inside the desktop root SVG. Keep that root
+     visible, hide only its desktop artwork, and reveal the phone composition. */
+  #airforceBackdrop{
+    position:fixed!important;inset:0!important;width:100vw!important;
+    height:100vh!important;height:100svh!important;min-height:100svh!important;
+    overflow:hidden!important;opacity:.98!important;z-index:0!important;
+    background:
+      radial-gradient(ellipse at 50% 44%,rgba(30,91,132,.36),transparent 62%),
+      radial-gradient(ellipse at 12% 72%,rgba(31,92,128,.18),transparent 48%),
+      linear-gradient(180deg,#06152b 0%,#0b2743 46%,#102f4b 72%,#06182d 100%)!important;
+  }
+  #airforceBackdrop>svg:not(.af-phone-scene){
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  }
+  #airforceBackdrop>svg>rect,
+  #airforceBackdrop>svg>g{display:none!important}
+  #airforceBackdrop .af-phone-scene{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    overflow:visible!important;
+  }
+  #airforceBackdrop .af-phone-scene path[fill="url(#afPhonePeak)"]{opacity:.94!important}
+  #airforceBackdrop .af-phone-scene path[fill="#0b2a45"]{opacity:.96!important}
+  #airforceBackdrop:before{
+    z-index:2!important;
+    background:
+      radial-gradient(ellipse at 50% 45%,rgba(91,164,207,.10),transparent 55%),
+      linear-gradient(180deg,rgba(3,12,25,.10),rgba(4,15,29,.12) 54%,rgba(4,15,29,.40))!important;
+  }
+  #airforceBackdrop:after{z-index:3!important;opacity:.22!important}
+}
 </style>
 </head>
 <body>
@@ -1424,8 +1477,8 @@ main{position:relative;z-index:1}
         <linearGradient id="afPhonePeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9cc9e3" stop-opacity=".58"/><stop offset=".55" stop-color="#376f94" stop-opacity=".55"/><stop offset="1" stop-color="#071b30" stop-opacity=".92"/></linearGradient>
         <linearGradient id="afPhoneTrail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d9f2ff" stop-opacity=".08"/><stop offset=".75" stop-color="#d9f2ff" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
       </defs>
-      <path d="M0 844V692L48 665 112 590 174 677 222 649 285 558 342 660 390 686V844Z" fill="url(#afPhonePeak)" opacity=".58"/>
-      <path d="M0 844V735L62 700 112 628 166 704 224 677 285 600 342 692 390 716V844Z" fill="#0b2a45" opacity=".72"/>
+      <path d="M0 844V520L38 470 82 505 132 350 178 470 218 405 270 255 320 430 354 370 390 455V844Z" fill="url(#afPhonePeak)" opacity=".58"/>
+      <path d="M0 844V625L48 585 92 615 137 470 180 600 222 535 270 385 315 560 355 500 390 570V844Z" fill="#0b2a45" opacity=".72"/>
       <path d="M24 224 C76 176 112 142 178 119" fill="none" stroke="url(#afPhoneTrail)" stroke-width="5" stroke-linecap="round" opacity=".9" filter="drop-shadow(0 0 5px rgba(190,231,255,.75))"/>
       <path d="M31 239 C83 191 119 157 184 134" fill="none" stroke="#e8f7ff" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
       <g class="af-phone-jet" transform="translate(105 70) scale(.30)" fill="#f2f9ff" stroke="#9fcce8" stroke-width="2" stroke-linejoin="round" filter="drop-shadow(0 0 7px rgba(190,231,255,.95))">
@@ -1467,7 +1520,7 @@ main{position:relative;z-index:1}
      <path d="m286 344 14 42 14-42M240 231l-176-1m296 0 176 1" fill="none" stroke="#dff2ff" stroke-width="3" opacity=".65"/>
    </svg>
   <div class="intro-title">IDEAS TAKE FLIGHT. PROJECTS REACH NEW HEIGHTS.<span class="intro-sub">WEB OF GITS · DIGITAL FLIGHT DECK</span></div>
-  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".36" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient></defs><path fill="#123858" d="M0 665 150 515 260 560 430 340 560 500 720 275 850 455 1030 225 1170 465 1335 305 1470 500 1600 395V900H0Z"/><path fill="url(#introPeak)" d="M0 730 150 570 260 615 430 395 560 555 720 330 850 510 1030 280 1170 520 1335 360 1470 555 1600 450V900H0Z"/><path fill="#e5f5ff" opacity=".9" d="m390 448 40-53 48 69-40-24-18 7zm285-80 45-38 42 75-45-26-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/><path fill="#07192d" opacity=".82" d="M0 805q390-92 790-6t810-7v108H0Z"/></svg></div>
+  <div class="mountain-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="none"><defs><linearGradient id="introPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7e8f7"/><stop offset=".36" stop-color="#568db2"/><stop offset="1" stop-color="#102d49"/></linearGradient></defs><path fill="#123858" d="M0 665 150 515 260 560 430 340 560 500 720 275 850 455 1030 225 1170 465 1335 305 1470 500 1600 395V900H0Z"/><path fill="url(#introPeak)" d="M0 730 150 570 260 615 430 395 560 555 720 330 850 510 1030 280 1170 520 1335 360 1470 555 1600 450V900H0Z"/><path fill="#e5f5ff" opacity=".9" d="m390 448 40-53 48 69-40-24-18 7zm285-80 45-38 42 75-45-26-18 8zm310-49 45-34 43 72-46-26-18 9zm310 69 40-23 39 63-40-20-17 7z"/><path fill="#07192d" opacity=".82" d="M0 805q390-92 790-6t810-7v108H0Z"/></svg></div>
   <div class="mountain-caption">FROM THE HIMALAYAS TO THE HORIZON · BUILT TO EXPLORE</div>
 </div>
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
