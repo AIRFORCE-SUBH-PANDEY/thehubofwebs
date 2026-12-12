@@ -87,7 +87,7 @@ kbd{font:600 12px "Instrument Sans";border:1px solid var(--line);border-bottom-w
 .lang i{width:8px;height:8px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 15%,transparent)}
 .star{position:absolute;z-index:3;top:auto;bottom:12px;left:12px;font-size:9px;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#fff;background:color-mix(in srgb,var(--lc) 82%,#111827);padding:6px 9px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px)}
 .desc{margin:12px 0 22px;color:var(--muted);font-size:15px;line-height:1.7;flex:1;max-width:58ch}
-.card-note{display:flex;align-items:flex-start;gap:9px;margin:-5px 0 20px;padding:11px 13px;border:1px solid color-mix(in srgb,var(--lc) 22%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--lc) 6%,transparent);color:var(--muted);font-size:12px;line-height:1.55}.card-note::before{content:"✦";flex:none;color:var(--lc);font-size:13px;margin-top:1px}.card-note strong{color:var(--ink);font-weight:700}
+
 .card .row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;padding-top:17px;border-top:1px solid var(--line)}
 .card .btn{padding:11px 15px;border-radius:11px;font-size:13px}
 .card .btn.solid{box-shadow:0 8px 22px color-mix(in srgb,var(--lc) 22%,transparent)}
@@ -998,7 +998,7 @@ body{background:var(--bg)}
 }
 .card-body{position:relative;background:linear-gradient(180deg,rgba(9,29,51,.18),rgba(5,19,36,.52))}
 .card h3{color:#f0f8ff;letter-spacing:-.025em}
-.card .desc,.card-note{color:#b5cce0}
+.card .desc{color:#b5cce0}
 .card .lang{color:#c5e5f8}
 .card .lang i{box-shadow:0 0 12px currentColor}
 
@@ -1284,7 +1284,7 @@ main{position:relative;z-index:1}
   .mission-kicker { font-size:10px!important; letter-spacing:.15em!important; }
   .card-tags { display:flex!important; flex-wrap:wrap!important; gap:7px!important; margin:0 0 15px!important; }
   .card-tag { max-width:100%!important; padding:7px 9px!important; font-size:10px!important; line-height:1.25!important; }
-  .card .desc,.card-note { font-size:14px!important; line-height:1.68!important; overflow-wrap:anywhere; }
+  .card .desc { font-size:14px!important; line-height:1.68!important; overflow-wrap:anywhere; }
   .card .row { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; }
   .card .row .btn { min-width:0!important; min-height:48px!important; width:100%!important; padding:12px 8px!important; font-size:13px!important; white-space:normal!important; text-align:center!important; }
 
@@ -1838,19 +1838,6 @@ main{position:relative;z-index:1}
     // Keep the statistic truthful and visible even before animations resume.
     node.textContent = String(Number(n) || 0);
   }
-
-  // Short, practical project highlights fill otherwise-empty card space without changing project links or layout.
-  var PROJECT_NOTES = {
-    'neon-run':'Touch and keyboard controls, rhythm-synced obstacles, power-ups, ghost racing and daily seeded challenges.',
-    'cgpacalculator':'Enter marks or grades, import result PDFs, track semester SGPA/CGPA and simulate the SGPA needed for a target.',
-    'expenses':'Log itemised spending by category, set daily limits and review monthly calendar totals with offline saving and JSON backups.',
-    'snake-server':'Room-based WebSocket server logic that relays live game messages between connected players.',
-    'ultimate-game-arcade':'Includes Snake with Normal, Wrap and Trap modes, plus classic Tic-Tac-Toe and Mine-Tac-Toe with local achievements.',
-    'nostalgic-chess':'Play against the computer or locally, with a 3D board, custom difficulty, classic move and capture colours, and a dedicated full-screen game view.',
-    'taskflow-py':'A lightweight Python task helper: add tasks and keep their completion state organised in a simple list.',
-    'omnimathsolver':'Symbolic calculus and algebra with derivatives, integrals, limits, equations, series and matrix operations, plus interactive graphing.',
-    'taskflow-web':'Plan work with due dates, dependency tracking, urgency scoring, filters and workload statistics.'
-  };
 
   function card(p, feat) {
     var li = el('li', 'reveal'), c = el('div', 'card' + (feat ? ' feat' : ''));
