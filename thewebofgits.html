@@ -1932,8 +1932,6 @@ main{position:relative;z-index:1}
     mission.tags.forEach(function (tag) { tags.appendChild(el('span', 'card-tag', tag)); });
     body.appendChild(tags);
     body.appendChild(el('p', 'desc', p.description));
-    var note = PROJECT_NOTES[p.id];
-    if (note) body.appendChild(el('p', 'card-note', note));
 
     var r = el('div', 'row');
     if (p.demoUrl) {
