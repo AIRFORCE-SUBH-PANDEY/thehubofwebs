@@ -1471,6 +1471,11 @@ main{position:relative;z-index:1}
 @media(max-width:700px){
   .blob{filter:blur(28px)!important;opacity:.09!important}
 }
+/* Keep every project card visually complete while remote screenshots load.
+   The local glyph remains visible until its screenshot has actually loaded. */
+.card-art.has-shot:not(.shot-loaded) .art-symbol{display:flex!important;z-index:2}
+.card-art.has-shot.shot-loaded .art-symbol{display:none!important}
+.card-art .card-shot{background:transparent}
 </style>
 </head>
 <body>
@@ -1888,6 +1893,7 @@ main{position:relative;z-index:1}
       shot.alt = p.name + ' project preview';
       shot.loading = 'lazy';
       shot.decoding = 'async';
+      shot.onload = function () { art.classList.add('shot-loaded'); };
       shot.onerror = function () { shot.remove(); art.classList.remove('has-shot'); };
       art.appendChild(shot);
     }
