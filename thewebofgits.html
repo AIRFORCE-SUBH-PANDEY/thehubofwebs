@@ -1737,28 +1737,6 @@ main{position:relative;z-index:1}
       repoUrl:'https://github.com/airforce-subh-pandey/cgpacalculator',
       demoUrl:'https://airforce-subh-pandey.github.io/cgpacalculator/grades.html',
       code:'<!DOCTYPE html>\n<html>\n<head><title>Grades & CGPA</title></head>\n<body>\n  <h1>Grades & CGPA Calculator</h1>\n
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script>
-(function(){
-  var totalEl=document.getElementById("visitor-total"),onlineEl=document.getElementById("visitor-online");
-  if(!totalEl||!onlineEl||!window.firebase)return;
-  var config={apiKey:"AIzaSyA5K_PZhf3vQ2j8xySisvqqWeipKmb5p14",authDomain:"websitecounter.firebaseapp.com",databaseURL:"https://websitecounter-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"websitecounter",storageBucket:"websitecounter.firebasestorage.app",messagingSenderId:"1007582324308",appId:"1:1007582324308:web:3cc17033c88d90692a2fc1"};
-  try{
-    if(!firebase.apps.length)firebase.initializeApp(config);
-    var db=firebase.database();
-    firebase.auth().signInAnonymously().then(function(){
-      var uid=firebase.auth().currentUser.uid;
-      var visits=db.ref("visits"),presence=db.ref("presence/"+uid);
-      visits.child(uid).transaction(function(old){return old===null?true:undefined;});
-      visits.on("value",function(s){totalEl.textContent=Object.keys(s.val()||{}).length.toLocaleString();},function(){totalEl.textContent="—";});
-      db.ref("presence").on("value",function(s){onlineEl.textContent=Object.keys(s.val()||{}).length.toLocaleString();},function(){onlineEl.textContent="—";});
-      db.ref(".info/connected").on("value",function(s){if(s.val()===true){presence.onDisconnect().remove().then(function(){presence.set({connectedAt:firebase.database.ServerValue.TIMESTAMP});});}});
-    }).catch(function(){totalEl.textContent="ERR";onlineEl.textContent="ERR";});
-  }catch(e){totalEl.textContent="ERR";onlineEl.textContent="ERR";}
-})();
-</script>
 </body>\n</html>' },
     { id:'expenses', name:'expenses', language:'HTML', pinned:true,
       description:'Daily expense tracker.',
@@ -2350,5 +2328,28 @@ main{position:relative;z-index:1}
 })();
 </script>
 
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+(function(){
+  var totalEl=document.getElementById("visitor-total"),onlineEl=document.getElementById("visitor-online");
+  if(!totalEl||!onlineEl||!window.firebase)return;
+  var config={apiKey:"AIzaSyA5K_PZhf3vQ2j8xySisvqqWeipKmb5p14",authDomain:"websitecounter.firebaseapp.com",databaseURL:"https://websitecounter-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"websitecounter",storageBucket:"websitecounter.firebasestorage.app",messagingSenderId:"1007582324308",appId:"1:1007582324308:web:3cc17033c88d90692a2fc1"};
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(config);
+    var db=firebase.database();
+    firebase.auth().signInAnonymously().then(function(){
+      var uid=firebase.auth().currentUser.uid;
+      var visits=db.ref("visits"),presence=db.ref("presence/"+uid);
+      visits.child(uid).transaction(function(old){return old===null?true:undefined;});
+      visits.on("value",function(s){totalEl.textContent=Object.keys(s.val()||{}).length.toLocaleString();},function(){totalEl.textContent="ERR";});
+      db.ref("presence").on("value",function(s){onlineEl.textContent=Object.keys(s.val()||{}).length.toLocaleString();},function(){onlineEl.textContent="ERR";});
+      db.ref(".info/connected").on("value",function(s){if(s.val()===true){presence.onDisconnect().remove().then(function(){presence.set({connectedAt:firebase.database.ServerValue.TIMESTAMP});});}});
+    }).catch(function(){totalEl.textContent="ERR";onlineEl.textContent="ERR";});
+  }catch(e){totalEl.textContent="ERR";onlineEl.textContent="ERR";}
+})();
+</script>
 </body>
 </html>
