@@ -1490,28 +1490,15 @@ main{position:relative;z-index:1}
 .card-art.has-shot.shot-loaded .art-symbol{display:none!important}
 .card-art .card-shot{background:transparent}
 
-/* Firebase visitor counter */
-/* Clearly visible visitor counter in its own reserved page section. */
-.visitor-monitor{
-  /* This section sits outside .wrap, so explicitly lift it above the fixed scenery. */
-  position:relative;z-index:5;isolation:isolate;
-  width:min(100% - 32px,720px);box-sizing:border-box;
-  margin:34px auto 28px;padding:22px 24px;min-height:112px;
-  border:1px solid rgba(116,183,226,.72);border-radius:14px;
-  background:#071d32;
-  box-shadow:0 10px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(190,228,255,.12);
-  display:flex;justify-content:center;align-items:center;
-  gap:clamp(34px,8vw,100px);flex-wrap:nowrap;text-align:center;
-}
-.visitor-stat{position:relative;z-index:1;min-width:180px}
-.visitor-stat strong{display:block;color:var(--a3);font:800 clamp(1.55rem,3vw,2rem) ui-monospace,SFMono-Regular,Consolas,monospace;margin-top:8px}
-.visitor-stat span{font:700 .78rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:#d4e8f7;white-space:nowrap}
-.visitor-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#69e6a6;box-shadow:0 0 10px #69e6a6;margin-right:8px;vertical-align:middle}
-@media(max-width:480px){
-  .visitor-monitor{width:calc(100% - 28px);padding:18px 10px;gap:12px;min-height:96px;margin:26px auto 22px}
-  .visitor-stat{min-width:0;flex:1}
-  .visitor-stat strong{font-size:1.35rem}
-  .visitor-stat span{font-size:.62rem;letter-spacing:.06em}
+/* Visitor counts are integrated into the hero's existing project-stat strip. */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.visitor-pair{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+.visitor-pair>span{display:block;min-width:0;text-align:left;font-size:10px;color:var(--muted);line-height:1.25}
+.visitor-pair b{display:block!important;font:800 22px/1.15 Sora,sans-serif!important;color:var(--a3);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.visitor-pair i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#69e6a6;box-shadow:0 0 8px #69e6a6;margin-right:4px;vertical-align:middle}
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .visitor-pair b{font-size:21px!important}
 }
 </style>
 </head>
@@ -1647,6 +1634,14 @@ main{position:relative;z-index:1}
         <div class="stat"><b id="sTotal">0</b><span>projects</span></div>
         <div class="stat"><b id="sLive">0</b><span>live demos</span></div>
         <div class="stat"><b id="sLang">0</b><span>technologies</span></div>
+        <div class="stat visitor-stat" aria-label="Live website visitors">
+          <div class="visitor-pair">
+            <span>TOTAL<br>VISITORS</span><b id="visitor-total">—</b>
+          </div>
+          <div class="visitor-pair">
+            <span><i aria-hidden="true"></i>ONLINE<br>NOW</span><b id="visitor-online">—</b>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -1697,10 +1692,6 @@ main{position:relative;z-index:1}
 
 
 <div id="hubReadProgress" aria-hidden="true"><span></span></div>
-<div class="visitor-monitor" aria-label="Live website visitor statistics">
- <div class="visitor-stat"><span>TOTAL VISITORS</span><strong id="visitor-total">—</strong></div>
- <div class="visitor-stat"><span><i class="visitor-live" aria-hidden="true"></i>ONLINE NOW</span><strong id="visitor-online">—</strong></div>
-</div>
 <footer><div class="wrap">© <span id="yr"></span> Subh Pandey · @airforce-subh-pandey</div></footer>
 
 <!-- Code viewer -->
