@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
 <script>
-/* Always start a fresh page visit at the top, never at the previous scroll position. */
+/* Always open the page at its true top, not at a saved position or #featured anchor. */
 (function(){
   if('scrollRestoration' in history) history.scrollRestoration='manual';
-  function startAtTop(){ window.scrollTo(0,0); }
+  /* Remove any saved section fragment before the browser can jump to it. */
+  if(location.hash) history.replaceState(history.state,'',location.pathname+location.search);
+  function startAtTop(){
+    window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  startAtTop();
+  window.addEventListener('DOMContentLoaded',startAtTop,{once:true});
   window.addEventListener('load',startAtTop,{once:true});
   window.addEventListener('pageshow',startAtTop);
 })();
