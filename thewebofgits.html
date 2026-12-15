@@ -1478,8 +1478,23 @@ main{position:relative;z-index:1}
 .card-art .card-shot{background:transparent}
 
 /* Firebase visitor counter */
-.visitor-monitor{margin:24px auto 0;padding:18px 20px;max-width:620px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;justify-content:center;align-items:center;gap:clamp(22px,5vw,54px);flex-wrap:wrap;text-align:center}
-.visitor-stat{min-width:132px}.visitor-stat strong{display:block;color:var(--a3);font:800 clamp(1.35rem,4vw,2rem) ui-monospace,SFMono-Regular,Consolas,monospace;margin-top:5px}.visitor-stat span{font:600 .68rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:var(--muted)}.visitor-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#69e6a6;box-shadow:0 0 12px #69e6a6;margin-right:7px}
+/* Compact, permanent footer counter: normal document flow, never floating or sticky. */
+footer .visitor-monitor{
+  width:min(100%,460px);box-sizing:border-box;margin:14px auto 0;padding:10px 16px;
+  min-height:54px;border:1px solid var(--line);border-radius:10px;
+  background:rgba(5,22,42,.42);display:flex;justify-content:center;align-items:center;
+  gap:clamp(24px,7vw,64px);flex-wrap:nowrap;text-align:center;
+}
+footer .visitor-stat{min-width:118px}
+footer .visitor-stat strong{display:inline-block;color:var(--a3);font:800 1rem ui-monospace,SFMono-Regular,Consolas,monospace;margin:3px 0 0 8px}
+footer .visitor-stat span{font:600 .62rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.visitor-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#69e6a6;box-shadow:0 0 9px #69e6a6;margin-right:6px;vertical-align:middle}
+@media(max-width:480px){
+  footer .visitor-monitor{gap:14px;padding:9px 8px}
+  footer .visitor-stat{min-width:0}
+  footer .visitor-stat strong{font-size:.9rem;margin-left:4px}
+  footer .visitor-stat span{font-size:.55rem;letter-spacing:.06em}
+}
 </style>
 </head>
 <body>
