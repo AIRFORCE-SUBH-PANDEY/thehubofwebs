@@ -852,6 +852,19 @@ body{background:var(--bg)}
 /* Cinematic Air Force fly-in: aircraft pass first, Himalayan range rises after */
 #airforceIntro{position:fixed;inset:0;z-index:100005;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#123b60 0%,#071a31 48%,#020812 100%);color:#eff8ff;opacity:1;visibility:visible;perspective:1400px;isolation:isolate;transition:opacity 1.5s ease,visibility 1.5s ease}
 #airforceIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#skipIntroBtn{
+  position:absolute;z-index:20;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));
+  display:inline-flex;align-items:center;gap:7px;padding:8px 13px;
+  border:1px solid rgba(210,235,255,.42);border-radius:999px;
+  background:rgba(5,20,38,.48);color:#eaf6ff;
+  font:600 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.04em;
+  cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+#skipIntroBtn:hover{background:rgba(35,91,132,.72);border-color:rgba(210,235,255,.75);transform:translateY(-1px)}
+#skipIntroBtn:focus-visible{outline:2px solid #f0cf7b;outline-offset:3px}
+@media(max-width:480px){#skipIntroBtn{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:7px 10px;font-size:11px}}
+
 #airforceIntro .intro-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 88%,#397eaa55,transparent 55%),linear-gradient(180deg,#061329 0%,#0a2745 58%,#020914 100%);z-index:0}
 #airforceIntro .intro-grid{position:absolute;inset:0;z-index:1;opacity:.08;background-image:linear-gradient(rgba(115,192,237,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(115,192,237,.22) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(transparent,#000 50%,#000)}
 /* Cinematic depth behind the incoming formation — fades before the Himalayas arrive. */
@@ -1553,6 +1566,7 @@ footer .visitor-stat span{font:600 .62rem ui-monospace,SFMono-Regular,Consolas,m
   </svg>
 </div>
 <div id="airforceIntro" role="presentation" aria-hidden="true">
+  <button id="skipIntroBtn" type="button" aria-label="Skip introduction">Skip intro <span aria-hidden="true">↗</span></button>
   <div class="intro-sky"></div><div class="intro-grid"></div><div class="intro-label">AIR OPERATIONS · SUBH PANDEY</div><div class="intro-atmosphere" aria-hidden="true"><div class="atmo-halo"></div><div class="atmo-ring"></div><div class="atmo-cloud left"></div><div class="atmo-cloud right"></div><div class="atmo-beam"></div><div class="atmo-mark left">FORMATION / 03<span>HIMALAYAN AIRSPACE</span></div><div class="atmo-mark right">FLIGHT DECK / 01<span>MISSION: EXPLORE</span></div></div><div class="flight-line"></div>
   <svg class="jet jet-left" viewBox="0 0 600 420" aria-hidden="true">
      <defs><linearGradient id="jetMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset=".38" stop-color="#9ebbd0"/><stop offset=".68" stop-color="#e9f5fc"/><stop offset="1" stop-color="#6689a4"/></linearGradient></defs>
@@ -2302,6 +2316,8 @@ footer .visitor-stat span{font:600 .62rem ui-monospace,SFMono-Regular,Consolas,m
     intro.classList.add('is-leaving');
     window.setTimeout(function(){intro.style.display='none';},1500);
   }
+  var skipButton=document.getElementById('skipIntroBtn');
+  if(skipButton)skipButton.addEventListener('click',closeIntro);
   function playIntro(){
     if(reduced){intro.remove();revealBackdrop();return;}
     window.clearTimeout(timer);
