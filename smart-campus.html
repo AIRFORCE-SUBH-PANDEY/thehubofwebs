@@ -11,15 +11,36 @@ const key='smart-campus-lf-v1';let data={lost:[],found:[]};try{const saved=JSON.
 const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch(e){alert('Unable to save in this browser.')}} 
 function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
-function matches(){let out=[];for(const l of data.lost)for(const f of data.found){if(l.status==='Returned'||f.status==='Returned')continue;const tokens=r=>new Set((r.name+' '+r.desc).toLowerCase().match(/[a-z0-9]+/g)||[]);let a=tokens(l),b=tokens(f),inter=[...a].filter(x=>b.has(x)).length,union=new Set([...a,...b]).size;let score=(l.cat===f.cat?.35:0)+(l.loc.toLowerCase()===f.loc.toLowerCase()?.25:0)+.4*(union?inter/union:0);if(score>=.45)out.push({l,f,score})}return out.sort((a,b)=>b.score-a.score)}
+function matches(){
+ const stop=new Set(['a','an','the','of','with','and','in','on','my','is']);
+ const tokens=t=>new Set((t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(x=>!stop.has(x)));
+ const sim=(a,b)=>{a=tokens(a);b=tokens(b);return a.size&&b.size?[...a].filter(x=>b.has(x)).length/new Set([...a,...b]).size:0};
+ let out=[];
+ for(const l of data.lost)for(const f of data.found){
+  if(l.status!=='Pending'||f.status!=='Available')continue;
+  let score=(l.cat===f.cat?25:0)+(l.loc.trim().toLowerCase()===f.loc.trim().toLowerCase()?25:0)+Math.round(30*sim(l.name,f.name))+Math.round(20*sim(l.desc,f.desc));
+  if(f.date<l.date)score-=15;
+  if(score>=50)out.push({l,f,score:Math.max(0,score)/100});
+ }return out.sort((a,b)=>b.score-a.score)
+}
 function stats(){const n=$('stats');n.replaceChildren();for(const [label,num] of [['Lost',data.lost.length],['Found',data.found.length],['Matches',matches().length]]){let d=el('div',undefined,'stat');d.append(el('b',num),el('span',label));n.append(d)}}
 const tabs=['Report lost','Report found','Search','All lost','All found','Matches','Summary'];let active='Search';
 function go(tab){active=tab;stats();$('nav').replaceChildren();for(const t of tabs){let b=el('button',t,t===tab?'active':'');b.onclick=()=>go(t);$('nav').append(b)}const p=$('panel');p.replaceChildren(el('h2',tab));if(tab.startsWith('Report'))return report(tab==='Report lost'?'lost':'found');if(tab==='Matches')return showMatches();if(tab==='Summary')return summary();if(tab==='Search')return search();showRecords(data[tab==='All lost'?'lost':'found'])}
 function field(form,label,type='text',required=true){let l=el('label',label),n=el(type==='textarea'?'textarea':'input');if(type!=='textarea')n.type=type;n.required=required;l.append(n);form.append(l);return n}
-function report(kind){const f=el('form');let person=field(f,'Student / finder name'),srn=field(f,'SRN');srn.pattern='PES[0-9]{7,10}';srn.title='PES followed by 7–10 digits';let name=field(f,'Item name');let label=el('label','Category'),cat=el('select');cats.forEach(c=>cat.append(el('option',c)));label.append(cat);f.append(label);let loc=field(f,'Location'),date=field(f,'Date','date'),desc=field(f,'Description','textarea',false);let b=el('button','Save report','primary');b.type='submit';f.append(b);f.onsubmit=e=>{e.preventDefault();let prefix=kind==='lost'?'L':'F';let max=Math.max(100,...data[kind].map(r=>Number(r.id.slice(1))||0));data[kind].push({id:prefix+(max+1),person:person.value,srn:srn.value,name:name.value,cat:cat.value,loc:loc.value,date:date.value,desc:desc.value,status:kind==='lost'?'Pending':'Available'});save();go(kind==='lost'?'All lost':'All found')};$('panel').append(f)}
+function report(kind){const f=el('form');let person=field(f,'Student / finder name'),srn=field(f,'SRN');srn.pattern='PES[0-9]UG[0-9]{2}[A-Z]{2}[0-9]{3}';srn.title='Format: PES2UG26EC235';srn.addEventListener('input',()=>{srn.value=srn.value.toUpperCase()});let name=field(f,'Item name');let label=el('label','Category'),cat=el('select');cats.forEach(c=>cat.append(el('option',c)));label.append(cat);f.append(label);let loc=field(f,'Location'),date=field(f,'Date','date'),desc=field(f,'Description','textarea',true);let b=el('button','Save report','primary');b.type='submit';f.append(b);f.onsubmit=e=>{e.preventDefault();let prefix=kind==='lost'?'L':'F';let max=Math.max(100,...data[kind].map(r=>Number(r.id.slice(1))||0));data[kind].push({id:prefix+(max+1),person:person.value,srn:srn.value,name:name.value,cat:cat.value,loc:loc.value,date:date.value,desc:desc.value,status:kind==='lost'?'Pending':'Available'});save();go(kind==='lost'?'All lost':'All found')};$('panel').append(f)}
 function showRecords(records){let grid=el('div',undefined,'records');for(const r of records){let c=el('article',undefined,'record');c.append(el('span',r.id+' · '+r.status,'tag'),el('h3',r.name),el('p',r.cat+' · '+r.loc),el('p',r.date),el('p',r.desc));if(r.status!=='Returned'){let b=el('button','Mark returned');b.onclick=()=>{if(confirm('Mark this item as returned?')){r.status='Returned';save();go(active)}};c.append(b)}grid.append(c)}if(!records.length)grid.append(el('p','No matching items.'));$('panel').append(grid)}
 function search(){let f=el('div',undefined,'filters'),q=el('input'),cat=el('select'),loc=el('input');q.placeholder='Keyword or ID';loc.placeholder='Location';cat.append(el('option','All categories'));cats.forEach(c=>cat.append(el('option',c)));f.append(q,cat,loc);$('panel').append(f);let results=el('div');$('panel').append(results);function update(){results.replaceChildren();let old=$('panel');let records=[...data.lost,...data.found].filter(r=>(r.name+' '+r.desc+' '+r.id).toLowerCase().includes(q.value.toLowerCase())&&(cat.selectedIndex===0||r.cat===cat.value)&&r.loc.toLowerCase().includes(loc.value.toLowerCase()));let grid=el('div',undefined,'records');for(const r of records){let c=el('article',undefined,'record');c.append(el('span',r.id+' · '+r.status,'tag'),el('h3',r.name),el('p',r.cat+' · '+r.loc),el('p',r.date),el('p',r.desc));grid.append(c)}if(!records.length)grid.append(el('p','No matching items.'));results.append(grid)}f.oninput=update;update()}
-function showMatches(){const m=matches();if(!m.length)$('panel').append(el('p','No matches above the threshold (45%).'));for(const x of m)$('panel').append(el('p',x.l.id+' '+x.l.name+' ↔ '+x.f.id+' '+x.f.name+' — '+Math.round(x.score*100)+'%'))}
+function showMatches(){
+ const m=matches(),p=$('panel');
+ if(!m.length)p.append(el('p','No possible matches at or above 50%.'));
+ for(const x of m){
+  let c=el('article',undefined,'record');
+  c.append(el('span',Math.round(x.score*100)+'% match','tag'),el('h3',x.l.name+' ↔ '+x.f.name),el('p',x.l.id+' · '+x.l.loc+' / '+x.f.id+' · '+x.f.loc));
+  let b=el('button','Confirm match','primary');
+  b.onclick=()=>{if(confirm('Confirm these two reports as a match?')){x.l.status='Matched';x.f.status='Matched';save();go('Matches')}};
+  c.append(b);p.append(c)
+ }
+}
 function summary(){let all=[...data.lost,...data.found];$('panel').append(el('p','Lost: '+data.lost.length+' · Found: '+data.found.length+' · Possible matches: '+matches().length),el('p','Pending: '+data.lost.filter(r=>r.status==='Pending').length+' · Available: '+data.found.filter(r=>r.status==='Available').length),el('p','Categories: '+[...new Set(all.map(r=>r.cat))].join(', ')),el('p','Locations: '+[...new Set(all.map(r=>r.loc))].join(', ')))}
 go('Search');
 </script></body></html>
