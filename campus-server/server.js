@@ -9,7 +9,7 @@ app.get('/smart-campus.html',(req,res)=>res.sendFile(path.join(__dirname,'..','s
 app.get('/',(req,res)=>res.redirect('/smart-campus.html'));
 app.get('/api/reports',async(req,res)=>{try{
  const {rows}=await pool.query('SELECT id, kind, data FROM reports ORDER BY created_at DESC LIMIT 1000');
- res.json(rows.map(r=>({...r.data,id:r.id,kind:r.kind})));
+ res.json(rows.map(r=>{const {person,srn,...publicData}=r.data;return {...publicData,id:r.id,kind:r.kind}}));
 }catch(e){res.status(500).json({error:'Unable to load reports'});}});
 app.post('/api/reports',async(req,res)=>{try{
  const {kind,report,owner}=req.body;
