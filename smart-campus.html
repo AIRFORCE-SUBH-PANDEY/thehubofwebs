@@ -21,17 +21,22 @@ const $=id=>document.getElementById(id);
 let db,auth,fs,unsubscribe;
 const api='/api/reports';
 const config={apiKey:"AIzaSyBImXgOXxL5up1vzt74v1K3rNy_mRzNK8A",authDomain:"smart-campus-lost-and-fo-acfaa.firebaseapp.com",projectId:"smart-campus-lost-and-fo-acfaa",storageBucket:"smart-campus-lost-and-fo-acfaa.firebasestorage.app",messagingSenderId:"851486640631",appId:"1:851486640631:web:828de5ff65f78d727d86f2"};
+function connectionError(err){
+ const code=err?.code||'unknown';
+ const msg=code==='permission-denied'?'Firestore access denied. Publish the project’s firestore.rules in Firebase Console.':code==='auth/operation-not-allowed'?'Enable Anonymous sign-in in Firebase Authentication.':code==='unavailable'?'Firestore is offline or unreachable. Check your connection and retry.':'Firebase connection failed ('+code+'). Check Authentication and Firestore settings.';
+ $('sync-status').textContent=msg;console.error('Firebase connection:',err);
+}
 async function connect(){
  try{
  const [app,authentication,firestore]=await Promise.all([import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js')]);
  fs=firestore;const instance=app.initializeApp(config);auth=authentication.getAuth(instance);db=fs.getFirestore(instance);
  await new Promise((resolve,reject)=>{let off=authentication.onAuthStateChanged(auth,user=>{off();if(user)resolve();else authentication.signInAnonymously(auth).then(resolve,reject)},reject)});
- unsubscribe=fs.onSnapshot(fs.collection(db,'reports'),snap=>{
+ unsubscribe=fs.onSnapshot(fs.collection(db,'reports'),{includeMetadataChanges:true},snap=>{
  const rows=snap.docs.map(d=>({...d.data(),id:d.id}));data={lost:rows.filter(r=>r.kind==='lost'),found:rows.filter(r=>r.kind==='found')};
- $('sync-status').textContent='Connected to shared Firebase database';
+ $('sync-status').textContent=snap.metadata.fromCache?'Showing cached reports; waiting for Firebase server…':'Connected to shared Firebase database';
  if(!document.querySelector('form')&&!document.querySelector('.filters input:focus'))go(active);else stats();
- },err=>{$('sync-status').textContent='Database unavailable. Check Firestore rules.';console.error(err)});
- }catch(e){$('sync-status').textContent='Connection failed. Check Firebase authentication and Firestore.';console.error(e)}
+ },err=>connectionError(err));
+ }catch(e){connectionError(e)}
 }
 async function request(url,options={}){
  if(!db||!auth?.currentUser)throw Error('Firebase is not connected yet.');
