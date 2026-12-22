@@ -19,6 +19,7 @@ const cats=['Electronics','Books','Accessories','Personal Belongings','Others'];
 let data={lost:[],found:[]};
 const $=id=>document.getElementById(id);
 let db,auth,fs,unsubscribe;
+const api='/api/reports';
 const config={apiKey:"AIzaSyBImXgOXxL5up1vzt74v1K3rNy_mRzNK8A",authDomain:"smart-campus-lost-and-fo-acfaa.firebaseapp.com",projectId:"smart-campus-lost-and-fo-acfaa",storageBucket:"smart-campus-lost-and-fo-acfaa.firebasestorage.app",messagingSenderId:"851486640631",appId:"1:851486640631:web:828de5ff65f78d727d86f2"};
 async function connect(){
  try{
