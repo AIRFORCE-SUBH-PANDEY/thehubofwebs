@@ -176,7 +176,7 @@
 
     var glyphs = {
       'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗',
-      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉'
+      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉','smart-campus-lost-found':'⌕'
     };
     // Use a matching live project capture as the card artwork; keep the glyph as a graceful fallback.
     var projectShots = {
@@ -188,6 +188,7 @@
       'neon-run':'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
       'taskflow-web':'assets/taskflow-preview.svg',
       'saferoute-emergency-ops':'assets/saferoute-preview.svg',
+      'smart-campus-lost-found':'assets/lost-found-preview.svg',
       'omnimathsolver':'https://airforce-subh-pandey.github.io/omnimathsolver/'
     };
     var shotUrl = projectShots[p.id];
