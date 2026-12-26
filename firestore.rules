@@ -22,5 +22,10 @@ service cloud.firestore {
       && request.resource.data.status in ['Returned','Matched'];
    allow delete: if false;
   }
+  // SafeRoute uses one shared document for live incidents and response teams.
+  // Anonymous Firebase Authentication is required by the client.
+  match /saferoute/{documentId} {
+   allow read, write: if request.auth != null && documentId == 'shared';
+  }
  }
 }
