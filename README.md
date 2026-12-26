@@ -16,7 +16,7 @@ A personal project hub and launcher for browser experiments, utilities, games an
 │   ├── github-earth-horizon.svg  # Hub background artwork
 │   ├── snake-server-preview.svg # Local project-card artwork
 │   ├── taskflow-preview.svg     # TaskFlow card artwork
-│   └── signalzero-preview.svg    # SignalZero card artwork
+│   └── saferoute-preview.svg    # SignalZero card artwork
 ├── saferoute.html                # SignalZero application
 ├── saferoute/README.md           # SignalZero setup and security notes
 ├── smart-campus.html             # Smart Campus Lost & Found web interface
