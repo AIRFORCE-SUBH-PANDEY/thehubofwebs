@@ -1,12 +1,12 @@
-# SafeRoute Emergency Ops
+# SignalZero
 
-SafeRoute is a standalone browser-based emergency-operations prototype migrated into the Web of Gits repository. It provides an interface for recording and coordinating incidents, viewing shared operational data, sharing device location and planning routes.
+SignalZero is a standalone browser-based emergency-operations prototype migrated into the Web of Gits repository. It provides an interface for recording and coordinating incidents, viewing shared operational data, sharing device location and planning routes.
 
 ## Files
 
 - `../saferoute.html` — complete application entry point, with its HTML, CSS and JavaScript embedded.
-- `../firestore.rules` — Firestore rules for the shared SafeRoute document and the Smart Campus reports collection.
-- `../assets/saferoute-preview.svg` — static artwork used for the SafeRoute project card in Web of Gits.
+- `../firestore.rules` — Firestore rules for the shared SignalZero document and the Smart Campus reports collection.
+- `../assets/signalzero-preview.svg` — static artwork used for the SignalZero project card in Web of Gits.
 
 ## Open the application
 
@@ -34,7 +34,7 @@ saferoute/shared
 Before using shared sync:
 
 1. Enable **Anonymous** sign-in under Firebase Authentication → Sign-in method.
-2. Publish the SafeRoute rule from the repository's `firestore.rules` to the correct Firebase project's Firestore rules.
+2. Publish the SignalZero rule from the repository's `firestore.rules` to the correct Firebase project's Firestore rules.
 3. Confirm the client Firebase configuration in `saferoute.html` still points to the intended project.
 4. Test sign-in and shared updates in more than one browser session.
 
@@ -46,4 +46,4 @@ This is suitable only for a demonstration/prototype. It is **not** a secure prod
 
 ## Migration notes
 
-The application was copied from the former OverClocked.exe project into this repository. Its main page keeps the original embedded application code; there are no separate local SafeRoute JavaScript or CSS bundles to install. The Web of Gits card uses a repository-local SVG preview image rather than relying on an external screenshot generator.
+The application was copied from the former OverClocked.exe project into this repository. Its main page keeps the original embedded application code; there are no separate local SignalZero JavaScript or CSS bundles to install. The Web of Gits card uses a repository-local SVG preview image rather than relying on an external screenshot generator.
