@@ -187,6 +187,7 @@
       'cgpacalculator':'https://airforce-subh-pandey.github.io/cgpacalculator/grades.html',
       'neon-run':'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
       'taskflow-web':'https://airforce-subh-pandey.github.io/taskflow.py/taskflow.html',
+      'saferoute-emergency-ops':'https://airforce-subh-pandey.github.io/thehubofwebs/saferoute.html',
       'omnimathsolver':'https://airforce-subh-pandey.github.io/omnimathsolver/'
     };
     var shotUrl = projectShots[p.id];
