@@ -186,15 +186,15 @@
       'expenses':'https://airforce-subh-pandey.github.io/expenses/expenses.html',
       'cgpacalculator':'https://airforce-subh-pandey.github.io/cgpacalculator/grades.html',
       'neon-run':'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
-      'taskflow-web':'https://airforce-subh-pandey.github.io/taskflow.py/taskflow.html',
-      'saferoute-emergency-ops':'https://airforce-subh-pandey.github.io/thehubofwebs/saferoute.html',
+      'taskflow-web':'assets/taskflow-preview.svg',
+      'saferoute-emergency-ops':'assets/saferoute-preview.svg',
       'omnimathsolver':'https://airforce-subh-pandey.github.io/omnimathsolver/'
     };
     var shotUrl = projectShots[p.id];
     if (shotUrl) {
       art.classList.add('has-shot');
       var shot = el('img', 'card-shot');
-      if (p.id === 'snake-server' && shotUrl.toLowerCase().indexOf('.svg') !== -1) {
+      if (shotUrl.toLowerCase().indexOf('.svg') !== -1) {
         // Keep even the local SVG preview deferred until its card approaches the viewport.
         shot.dataset.src = shotUrl;
       } else {
