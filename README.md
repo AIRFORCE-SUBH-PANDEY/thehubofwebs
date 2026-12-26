@@ -16,9 +16,9 @@ A personal project hub and launcher for browser experiments, utilities, games an
 │   ├── github-earth-horizon.svg  # Hub background artwork
 │   ├── snake-server-preview.svg # Local project-card artwork
 │   ├── taskflow-preview.svg     # TaskFlow card artwork
-│   └── saferoute-preview.svg    # SafeRoute card artwork
-├── saferoute.html                # SafeRoute Emergency Ops application
-├── saferoute/README.md           # SafeRoute setup and security notes
+│   └── signalzero-preview.svg    # SignalZero card artwork
+├── saferoute.html                # SignalZero application
+├── saferoute/README.md           # SignalZero setup and security notes
 ├── smart-campus.html             # Smart Campus Lost & Found web interface
 ├── smart-campus/
 │   └── lost_and_found.py         # Python/JSON Lost & Found implementation
@@ -40,13 +40,13 @@ The hub includes project cards, featured/pinned projects, search and filtering, 
 - `assets/css/webofgits.css` — visual styling.
 - `assets/js/webofgits.js` — rendering, project definitions, interactions and lazy-loaded card artwork.
 
-The TaskFlow and SafeRoute cards use SVG artwork stored in this repository. These local previews do not depend on a third-party website screenshot service.
+The TaskFlow and SignalZero cards use SVG artwork stored in this repository. These local previews do not depend on a third-party website screenshot service.
 
 ## Projects and applications
 
 | Project | Repository content / location | Purpose |
 |---|---|---|
-| SafeRoute Emergency Ops | [saferoute.html](saferoute.html) | Emergency operations interface with shared incident data, team coordination, GPS and route planning. See [SafeRoute setup notes](saferoute/README.md). |
+| SignalZero | [saferoute.html](saferoute.html) | Emergency operations interface with shared incident data, team coordination, GPS and route planning. See [SignalZero setup notes](saferoute/README.md). |
 | Smart Campus – Lost & Found | [smart-campus.html](smart-campus.html) | Campus lost/found reporting and matching interface. |
 | Smart Campus Python implementation | [lost_and_found.py](smart-campus/lost_and_found.py) | Command-line lost/found workflow with JSON-file persistence. |
 | Smart Campus API | [campus-server](campus-server/) | Express API backed by PostgreSQL for report storage and owner-authorized status updates. |
@@ -82,11 +82,11 @@ The Render blueprint in `render.yaml` defines a Node.js web service and PostgreS
 
 ### Firebase-backed features
 
-`firestore.rules` contains rules for the Smart Campus `reports` collection and SafeRoute's shared `saferoute/shared` document. Rules in this repository do not publish themselves: deploy them through the Firebase console or Firebase CLI to the Firebase project used by the client. SafeRoute also requires Anonymous Authentication to be enabled. Read the [SafeRoute README](saferoute/README.md) before enabling the shared document rule.
+`firestore.rules` contains rules for the Smart Campus `reports` collection and SignalZero's shared `saferoute/shared` document. Rules in this repository do not publish themselves: deploy them through the Firebase console or Firebase CLI to the Firebase project used by the client. SignalZero also requires Anonymous Authentication to be enabled. Read the [SignalZero README](saferoute/README.md) before enabling the shared document rule.
 
 ## Important security and operational notes
 
-- SafeRoute's current shared-document rule allows any authenticated user to read and write the shared document. It is a prototype collaboration model, not a production authorization boundary.
+- SignalZero's current shared-document rule allows any authenticated user to read and write the shared document. It is a prototype collaboration model, not a production authorization boundary.
 - Do not put sensitive personal, medical, location or emergency-response information into a public prototype.
 - The Smart Campus API validates basic input and only permits the report owner token to update a report status. Treat this as application-level ownership, not a substitute for a complete production identity and abuse-prevention design.
 - Map tiles, routing, fonts and Firebase SDKs are external services; their availability and terms are outside this repository.
