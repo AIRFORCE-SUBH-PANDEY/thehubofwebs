@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">Smart Campus Lost and Found preview</title>
+<desc id="desc">A campus lost and found dashboard with a search panel, item cards, and illustrated belongings.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102b2b"/><stop offset="1" stop-color="#193d38"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#f8f5e9"/><stop offset="1" stop-color="#e9eadb"/></linearGradient>
+ <linearGradient id="mint" x2="1" y2="1"><stop stop-color="#b9d1b0"/><stop offset="1" stop-color="#8eae98"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#071714" flood-opacity=".3"/></filter>
+</defs>
+<rect width="1200" height="620" fill="url(#bg)"/>
+<circle cx="1010" cy="80" r="220" fill="#8eae98" opacity=".12"/>
+<circle cx="140" cy="580" r="260" fill="#b9d1b0" opacity=".07"/>
+<rect x="34" y="32" width="1132" height="556" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+<rect x="34" y="32" width="238" height="556" rx="22" fill="#183d36"/>
+<path d="M250 32h22v556h-22z" fill="#183d36"/>
+<rect x="62" y="64" width="48" height="48" rx="14" fill="#d5e3c8"/>
+<path d="M76 87h20m-10-10v20" stroke="#214c40" stroke-width="4" stroke-linecap="round"/>
+<text x="124" y="85" fill="#f7f4e8" font-family="Arial,sans-serif" font-size="21" font-weight="700">Smart Campus</text>
+<text x="124" y="108" fill="#b9d1b0" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">LOST &amp; FOUND</text>
+<text x="62" y="168" fill="#91b7a4" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">WORKSPACE</text>
+<rect x="54" y="188" width="196" height="44" rx="10" fill="#2b5a4c"/>
+<text x="78" y="216" fill="#fff9e9" font-family="Arial,sans-serif" font-size="16">⌕   Search items</text>
+<text x="78" y="270" fill="#d8e5d6" font-family="Arial,sans-serif" font-size="15">＋   Report lost</text>
+<text x="78" y="316" fill="#d8e5d6" font-family="Arial,sans-serif" font-size="15">▣   Report found</text>
+<text x="78" y="362" fill="#d8e5d6" font-family="Arial,sans-serif" font-size="15">◇   Possible matches</text>
+<text x="78" y="408" fill="#d8e5d6" font-family="Arial,sans-serif" font-size="15">▤   Summary</text>
+<text x="310" y="92" fill="#244b40" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">CAMPUS RECOVERY DESK</text>
+<text x="310" y="145" fill="#173b33" font-family="Arial,sans-serif" font-size="42" font-weight="700">Lost something?</text>
+<text x="310" y="190" fill="#173b33" font-family="Arial,sans-serif" font-size="42" font-weight="700">Let’s find it.</text>
+<text x="312" y="224" fill="#63776b" font-family="Arial,sans-serif" font-size="17">Search reports and connect possible matches.</text>
+<rect x="310" y="250" width="180" height="45" rx="10" fill="#245447"/>
+<text x="333" y="279" fill="#fff9e7" font-family="Arial,sans-serif" font-size="15" font-weight="700">Browse records  ↗</text>
+<g transform="translate(830 76)">
+ <circle cx="120" cy="100" r="100" fill="#d9e3cd"/>
+ <circle cx="120" cy="100" r="78" fill="none" stroke="#9eaf8e" stroke-width="2" stroke-dasharray="5 9"/>
+ <g transform="rotate(-12 112 92)">
+  <path d="M40 50h125l38 42-38 42H40q-12 0-12-12V62q0-12 12-12z" fill="#fffdf4" stroke="#245447" stroke-width="5"/>
+  <circle cx="178" cy="92" r="9" fill="#d9e3cd" stroke="#245447" stroke-width="3"/>
+  <path d="M55 75h66m-66 18h48m-48 18h57" stroke="#bd7653" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <circle cx="168" cy="138" r="38" fill="#edf1e4" fill-opacity=".8" stroke="#245447" stroke-width="9"/>
+ <path d="m196 166 38 38" stroke="#245447" stroke-width="16" stroke-linecap="round"/>
+</g>
+<g transform="translate(310 340)">
+ <rect width="250" height="190" rx="16" fill="#fffdf5" stroke="#d9ddce"/>
+ <rect x="20" y="20" width="54" height="54" rx="13" fill="#e1ebd8"/>
+ <path d="M36 36h22v22H36z" fill="none" stroke="#315c4c" stroke-width="3"/>
+ <text x="92" y="43" fill="#284a3e" font-family="Arial,sans-serif" font-size="17" font-weight="700">Lost items</text>
+ <text x="92" y="65" fill="#849287" font-family="Arial,sans-serif" font-size="13">Recently reported</text>
+ <text x="22" y="126" fill="#284a3e" font-family="Arial,sans-serif" font-size="30" font-weight="700">12</text>
+ <text x="22" y="151" fill="#849287" font-family="Arial,sans-serif" font-size="13">Awaiting recovery</text>
+ <rect x="22" y="166" width="205" height="7" rx="4" fill="#e4e8dc"/>
+ <rect x="22" y="166" width="118" height="7" rx="4" fill="#9eb99c"/>
+</g>
+<g transform="translate(582 340)">
+ <rect width="250" height="190" rx="16" fill="#fffdf5" stroke="#d9ddce"/>
+ <rect x="20" y="20" width="54" height="54" rx="13" fill="#f2e4d7"/>
+ <path d="M36 34h22v27H36z" fill="none" stroke="#a45e3f" stroke-width="3"/><path d="M41 42h12m-12 7h12" stroke="#a45e3f" stroke-width="2"/>
+ <text x="92" y="43" fill="#284a3e" font-family="Arial,sans-serif" font-size="17" font-weight="700">Found items</text>
+ <text x="92" y="65" fill="#849287" font-family="Arial,sans-serif" font-size="13">Ready to be claimed</text>
+ <text x="22" y="126" fill="#284a3e" font-family="Arial,sans-serif" font-size="30" font-weight="700">08</text>
+ <text x="22" y="151" fill="#849287" font-family="Arial,sans-serif" font-size="13">Available for pickup</text>
+ <rect x="22" y="166" width="205" height="7" rx="4" fill="#e4e8dc"/>
+ <rect x="22" y="166" width="154" height="7" rx="4" fill="#c78c69"/>
+</g>
+<g transform="translate(854 340)">
+ <rect width="270" height="190" rx="16" fill="#fffdf5" stroke="#d9ddce"/>
+ <text x="22" y="42" fill="#284a3e" font-family="Arial,sans-serif" font-size="17" font-weight="700">Possible matches</text>
+ <text x="22" y="68" fill="#849287" font-family="Arial,sans-serif" font-size="13">Items with similar details</text>
+ <rect x="22" y="91" width="226" height="35" rx="8" fill="#e7eee1"/>
+ <circle cx="42" cy="108" r="7" fill="#75a58a"/>
+ <text x="60" y="113" fill="#315c4c" font-family="Arial,sans-serif" font-size="13">Water bottle · Library</text>
+ <rect x="22" y="139" width="226" height="35" rx="8" fill="#f3e9dc"/>
+ <circle cx="42" cy="156" r="7" fill="#c78c69"/>
+ <text x="60" y="161" fill="#79513b" font-family="Arial,sans-serif" font-size="13">Notebook · Block C</text>
+</g>
+</svg>
