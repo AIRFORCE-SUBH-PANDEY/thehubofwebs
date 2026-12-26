@@ -6,7 +6,7 @@ SignalZero is a standalone browser-based emergency-operations prototype migrated
 
 - `../saferoute.html` — complete application entry point, with its HTML, CSS and JavaScript embedded.
 - `../firestore.rules` — Firestore rules for the shared SignalZero document and the Smart Campus reports collection.
-- `../assets/signalzero-preview.svg` — static artwork used for the SignalZero project card in Web of Gits.
+- `../assets/saferoute-preview.svg` — static artwork used for the SignalZero project card in Web of Gits.
 
 ## Open the application
 
