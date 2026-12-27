@@ -261,6 +261,54 @@ footer{padding:19px clamp(16px,5vw,76px);background:var(--night);color:#a9b5bc;b
 @media(max-width:900px){.quick-service-grid,.featured-route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-layout{grid-template-columns:1fr .7fr}.network-strip{grid-template-columns:repeat(3,1fr)}.demo-disclaimer{grid-column:1/-1;padding:10px 0 0;border-left:0;border-top:1px solid #ffffff36}}
 @media(max-width:680px){.booking-hero{grid-template-columns:1fr}.booking-hero-copy{padding:28px 22px}.booking-hero-copy h2{font-size:43px}.hero-map{min-height:190px}.search-card{margin:0 0 24px;padding:17px}.booking-search-form{grid-template-columns:1fr 32px 1fr}.find-trains-btn{grid-column:1/-1;height:48px}.swap-stations{width:30px;height:30px}.search-foot{flex-direction:column;gap:5px}.quick-service-grid,.featured-route-grid{grid-template-columns:1fr 1fr;gap:8px}.quick-service{padding:11px;gap:8px;min-height:82px}.quick-icon{width:33px;height:33px}.quick-service small{font-size:8px}.featured-route{padding:12px}.featured-route>strong{font-size:13px}.network-strip{grid-template-columns:repeat(2,1fr)}.booking-layout{grid-template-columns:1fr}.booking-aside{min-height:auto}.train-result{grid-template-columns:1fr;gap:13px}.result-classes{padding:13px 0 0;border-left:0;border-top:1px solid #e9edeb}}
 @media(max-width:390px){.quick-service-grid,.featured-route-grid{grid-template-columns:1fr}.booking-search-form{grid-template-columns:1fr}.swap-stations{display:none}.network-strip{grid-template-columns:1fr 1fr}.search-card-heading{align-items:flex-start}.search-step{font-size:8px}}
+
+/* Original scenic booking experience — visual direction informed by references,
+   with bespoke CSS artwork, original composition and no third-party assets. */
+.passenger-home{max-width:1320px}
+.scenic-hero{display:block;min-height:390px;position:relative;overflow:hidden;background:linear-gradient(112deg,#172f4b 0%,#315d7a 43%,#d18b79 76%,#f2bd8b 100%);border-radius:0 0 5px 5px}
+.scenic-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10263de8 0%,#183a55b8 42%,transparent 78%),linear-gradient(0deg,#10283d66,transparent 45%)}
+.scenic-copy{position:absolute;z-index:4;left:clamp(24px,5vw,66px);top:48px;max-width:490px}
+.scenic-copy h2{font:800 clamp(40px,5.4vw,66px)/.98 'DM Sans',sans-serif;letter-spacing:-.055em;margin:19px 0 13px;color:#fff}
+.scenic-copy h2 em{font-style:normal;color:#ffd39b}
+.scenic-copy p{max-width:380px;color:#f1e9e2;font-size:13px}
+.scenic-art{position:absolute;inset:0;overflow:hidden}
+.sun-disc{position:absolute;width:190px;height:190px;border-radius:50%;right:19%;top:37px;background:radial-gradient(circle at 40% 40%,#ffe5b8,#f6b58c 68%,#ef9b84);box-shadow:0 0 70px #ffd7b766}
+.distant-hills{position:absolute;left:0;right:0;bottom:80px;height:150px;background:linear-gradient(150deg,transparent 0 13%,#264c58 13.2% 27%,transparent 27.2%),linear-gradient(28deg,transparent 0 30%,#315c60 30.2% 49%,transparent 49.2%),linear-gradient(160deg,transparent 0 48%,#244652 48.2% 67%,transparent 67.2%);opacity:.8}
+.palm-line{position:absolute;bottom:115px;width:4px;height:125px;background:#172f36;transform:rotate(8deg);transform-origin:bottom}
+.palm-line:before{content:"";position:absolute;width:88px;height:48px;left:-42px;top:-8px;border-top:5px solid #172f36;border-radius:50%;transform:rotate(-22deg);box-shadow:0 -12px 0 -2px #172f36,0 12px 0 -2px #172f36}
+.palm-one{right:12%}.palm-two{right:4%;height:95px;opacity:.8}
+.original-train{position:absolute;right:7%;bottom:104px;width:min(57%,650px);height:86px;border-radius:12px 32px 5px 5px;background:linear-gradient(#f3e8d6 0 13%,#d56b48 13% 33%,#f3e8d6 33% 78%,#9e9c91 78%);box-shadow:0 18px 22px #10202a88;transform:perspective(450px) rotateY(-7deg)}
+.original-train:before{content:"";position:absolute;right:-23px;top:0;width:42px;height:86px;border-radius:0 30px 5px 0;background:linear-gradient(#f3e8d6 0 13%,#d56b48 13% 33%,#f3e8d6 33% 78%,#9e9c91 78%)}
+.engine-window{position:absolute;right:13px;top:15px;width:25px;height:24px;background:#203e50;border:3px solid #d5c9b5;border-radius:4px}
+.coach-windows{position:absolute;left:23px;right:55px;top:43px;height:17px;background:repeating-linear-gradient(90deg,#294b5b 0 37px,#e5d8c4 37px 45px)}
+.train-underbody{position:absolute;left:8%;right:4%;bottom:-12px;height:15px;border-radius:4px;background:#1b303b}
+.train-underbody:before,.train-underbody:after{content:"";position:absolute;top:1px;width:22px;height:22px;border:5px solid #263b43;background:#9a9c94;border-radius:50%}
+.train-underbody:before{left:12%}.train-underbody:after{right:12%}
+.scenic-rails{position:absolute;left:0;right:0;bottom:0;height:75px;background:repeating-linear-gradient(90deg,transparent 0 26px,#b7a994 27px 31px,transparent 32px 54px),linear-gradient(174deg,transparent 0 22%,#c6b59a 22.5% 25%,#293b43 25.5% 29%,transparent 29.5%)}
+.scenic-caption{position:absolute;right:30px;top:25px;color:#fff4e6;font:9px 'DM Mono',monospace;letter-spacing:.2em}
+.search-card{position:relative;z-index:6;margin:-42px 28px 28px;padding:25px 28px 21px;border:1px solid #e0ded7;border-top:4px solid #e18b54;border-radius:14px;background:#fffefa;box-shadow:0 18px 42px #1b34401c}
+.search-card-heading h3{font:700 24px 'DM Sans',sans-serif;letter-spacing:-.03em}
+.search-step{font:10px 'DM Mono',monospace;color:#a16a4a}
+.booking-search-form{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr) auto;gap:12px}
+.station-field>span{font:700 9px 'DM Mono',monospace;letter-spacing:.13em;color:#637783}
+.station-input{display:flex;align-items:center;gap:10px;margin-top:7px;padding:0 12px;border:1px solid #d8dfe0;background:#f7faf9;border-radius:6px}
+.station-input b{color:#315d77;font-size:17px}
+.station-input input{border:0;background:transparent;box-shadow:none;padding:14px 0}
+.swap-stations{border-radius:50%;width:36px;height:36px;align-self:end;margin-bottom:5px;background:#edf3f3;border:1px solid #d9e2e2;color:#315d77}
+.find-trains-btn{border-radius:6px;min-height:48px;padding:0 24px;background:#173d5c;border-color:#173d5c;color:white;font-size:12px}
+.find-trains-btn:hover{background:#245a7e;border-color:#245a7e}
+.search-foot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:#87949a;font:9px 'DM Mono',monospace}
+.quick-services{padding:6px 0 20px}
+.quick-service-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-service{min-height:104px;padding:17px;border:1px solid #e0e4e2;border-radius:9px;background:#fff;box-shadow:0 5px 15px #19364a0a}
+.quick-service:hover{transform:translateY(-3px);border-color:#c2d3d7;box-shadow:0 10px 22px #19364a15}
+.quick-icon{width:42px;height:42px;border-radius:12px;background:#eaf2f4;color:#245675}
+.popular-section{padding:22px 0}
+.featured-route-grid{gap:12px}
+.featured-route{border-radius:9px;background:#fff;border:1px solid #e0e4e2}
+.network-strip{border-radius:10px;background:#17364f}
+@media(max-width:850px){.scenic-hero{min-height:360px}.original-train{width:65%;right:4%}.booking-search-form{grid-template-columns:1fr 34px 1fr}.find-trains-btn{grid-column:1/-1}.quick-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.scenic-hero{min-height:410px}.scenic-copy{top:30px;left:20px;right:18px}.scenic-copy h2{font-size:43px}.scenic-art{opacity:.95}.sun-disc{width:135px;height:135px;right:12%;top:160px}.original-train{width:82%;right:5%;bottom:100px;height:65px}.original-train:before{height:65px}.engine-window{height:19px}.coach-windows{top:34px}.search-card{margin:-28px 10px 20px;padding:18px 15px;border-radius:11px}.search-card-heading h3{font-size:20px}.booking-search-form{grid-template-columns:1fr}.swap-stations{justify-self:center;transform:rotate(90deg);margin:0}.find-trains-btn{grid-column:auto}.search-foot{flex-direction:column}.quick-service-grid{grid-template-columns:1fr 1fr;gap:8px}.quick-service{padding:12px;min-height:100px}.quick-icon{width:35px;height:35px}}
 </style><header class="railhead"><div class="railbrand"><div class="railmark">IR</div><div><small>भारतीय रेल • INDIAN RAILWAYS</small><h1>Railway Desk</h1><span>Passenger services · Train directory · Reservation simulation</span></div></div><svg class="railart" viewBox="0 0 400 120" aria-hidden="true"><g fill="none" stroke="#8da6b5" stroke-width="1.5"><path d="M0 100H400M0 108H400"/><path d="M0 20H400M20 20V100M340 20V100M20 28L60 20M340 28L380 20"/><path d="M0 113H400" stroke-dasharray="9 8"/></g><g fill="#e8eef1" stroke="#142e43" stroke-width="2"><path d="M10 51H98V93H10Z"/><path d="M102 51H190V93H102Z"/><path d="M194 51H278L304 60 329 84 325 93H194Z"/></g><g fill="#163b56"><rect x="18" y="59" width="15" height="13" rx="2"/><rect x="38" y="59" width="15" height="13" rx="2"/><rect x="58" y="59" width="15" height="13" rx="2"/><rect x="78" y="59" width="13" height="13" rx="2"/><rect x="110" y="59" width="15" height="13" rx="2"/><rect x="130" y="59" width="15" height="13" rx="2"/><rect x="150" y="59" width="15" height="13" rx="2"/><rect x="170" y="59" width="13" height="13" rx="2"/><path d="M202 59H220V72H202ZM225 59H243V72H225ZM250 59H276L292 68H250Z"/></g><g fill="#d66a29"><path d="M10 78H278L320 85H10Z"/><path d="M292 73L310 79 315 83 296 80Z"/></g><g fill="#263a47"><circle cx="29" cy="96" r="6"/><circle cx="78" cy="96" r="6"/><circle cx="121" cy="96" r="6"/><circle cx="170" cy="96" r="6"/><circle cx="215" cy="96" r="6"/><circle cx="288" cy="96" r="6"/></g><path d="M222 51L235 35H259L271 51" fill="none" stroke="#d5e0e5" stroke-width="2"/></svg></header><div id="status" role="status">Starting local demo…</div><div style="padding:6px 14px;background:#f8fafb;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="cloudcheck" type="button">Check cloud sync</button><span id="cloudresult" role="status" class="muted"></span></div><div class="topnav"><div class="nav-caption">PASSENGER SERVICES / MENU</div><nav id="nav" aria-label="Railway Desk navigation"></nav></div><div class="app-shell"><main><div class="workspace-top"><div><span class="workspace-kicker">INDIAN RAILWAYS / DIGITAL SERVICES</span><strong id="workspace-title">Operations overview</strong></div><div class="workspace-date">RAILWAY DESK <span>•</span> PASSENGER SYSTEM</div></div><div id="msg" role="status"></div><div id="view"></div></main></div><footer>Independent simulation • Not an official railway service. No real tickets or payments.</footer>
 <script type="module">
 const config={apiKey:"AIzaSyBImXgOXxL5up1vzt74v1K3rNy_mRzNK8A",authDomain:"smart-campus-lost-and-fo-acfaa.firebaseapp.com",projectId:"smart-campus-lost-and-fo-acfaa",storageBucket:"smart-campus-lost-and-fo-acfaa.firebasestorage.app",messagingSenderId:"851486640631",appId:"1:851486640631:web:828de5ff65f78d727d86f2"};
@@ -306,13 +354,13 @@ let h='';
 if(page==='Dashboard'){
 const featured=state.trains.filter((t,i,a)=>a.findIndex(x=>x.name===t.name&&x.from===t.from&&x.to===t.to)===i).slice(0,4);
 h=`<section class="passenger-home">
- <div class="booking-hero">
-  <div class="booking-hero-copy"><div class="hero-eyebrow"><span class="live-led"></span> RAILWAY DESK · PASSENGER PORTAL</div>
-   <h2>Every journey<br><em>starts here.</em></h2>
-   <p>Find your train, compare travel classes and plan your next trip across the Indian rail network.</p>
-   <div class="hero-proof"><span>1,100+ directory entries</span><i></i><span>Train discovery demo</span></div>
+ <div class="booking-hero scenic-hero">
+  <div class="scenic-copy"><div class="hero-eyebrow"><span class="live-led"></span> RAILWAY DESK · PASSENGER PORTAL</div>
+   <h2>Take the scenic<br><em>route home.</em></h2>
+   <p>Explore services, compare travel classes and plan your next rail journey.</p>
+   <div class="hero-proof"><span>1,100+ directory entries</span><i></i><span>Independent travel demo</span></div>
   </div>
-  <div class="hero-map" aria-hidden="true"><div class="map-orbit orbit-a"></div><div class="map-orbit orbit-b"></div><div class="map-route route-a"></div><div class="map-route route-b"></div><span class="map-dot dot-delhi">NEW DELHI</span><span class="map-dot dot-mumbai">MUMBAI</span><span class="map-dot dot-bengaluru">BENGALURU</span><span class="map-dot dot-kolkata">KOLKATA</span><div class="map-compass">IR<span>NETWORK</span></div></div>
+  <div class="scenic-art" aria-hidden="true"><div class="sun-disc"></div><div class="distant-hills"></div><div class="palm-line palm-one"></div><div class="palm-line palm-two"></div><div class="original-train"><div class="engine-window"></div><div class="coach-windows"></div><div class="train-underbody"></div></div><div class="scenic-rails"></div><span class="scenic-caption">A JOURNEY THROUGH INDIA</span></div>
  </div>
  <section class="search-card">
   <div class="search-card-heading"><div><span class="section-kicker">PLAN YOUR JOURNEY</span><h3>Where would you like to go?</h3></div><span class="search-step">01 <i>—</i> SEARCH</span></div>
