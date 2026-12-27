@@ -354,8 +354,11 @@ function coachClasses(t){
  return ['1A','2A','3A','SL','GN'];
 }
 const coachLabel={'1A':'First AC','2A':'AC 2 Tier','3A':'AC 3 Tier','3E':'AC 3 Economy','EC':'Executive Chair Car','CC':'AC Chair Car','SL':'Sleeper','GN':'General'};
-function coachInfo(t,c){let classes=coachClasses(t),weights={'1A':2.4,'2A':1.6,'3A':1.15,'3E':1,'EC':2,'CC':1,'SL':0.65,'GN':0.35};return {capacity:Math.max(1,Math.floor(t.capacity/classes.length)),fare:Math.round(t.fare*weights[c])}}
-let filter='',offset=0,chosen='';
+function coachInfo(t,c){let classes=coachClasses(t),weights={'1A':2.4,'2A':1.6,'3A':1.15,'3E':1,'EC':2,'CC':1,'SL':1,'GN':0.35};return {capacity:Math.max(1,Math.floor(t.capacity/classes.length)),fare:Math.round(t.fare*weights[c])}}
+function routeStops(t){if(Array.isArray(t.stops)&&t.stops.length>=2)return t.stops;const pool=demoStations.filter(s=>s!==t.from&&s!==t.to);const seed=Number(String(t.id).replace(/\D/g,''))||1;const count=2+(seed%3);const mids=[];for(let j=0;j<pool.length&&mids.length<count;j++){const s=pool[(seed*7+j*11)%pool.length];if(!mids.includes(s))mids.push(s)}return [t.from,...mids,t.to]}
+function segmentUsed(s,trainId,coach,from,to){const t=s.trains.find(x=>x.id===trainId);if(!t)return 0;const stops=routeStops(t),a=stops.indexOf(from),b=stops.indexOf(to);return s.bookings.filter(x=>x.train===trainId&&x.status==='Confirmed'&&(x.coach||coachClasses(t)[0])===coach).filter(x=>{const oldA=stops.indexOf(x.from||t.from),oldB=stops.indexOf(x.to||t.to);return oldA>=0&&oldB>=0&&oldA<b&&oldB>a}).reduce((n,x)=>n+x.seats,0)}
+function segmentRemaining(s,t,coach,from,to){return Math.max(0,coachInfo(t,coach).capacity-segmentUsed(s,t.id,coach,from,to))}
+let filter='',offset=0,chosen='',pageSize=12;
 const type=t=>/Vande Bharat/.test(t.name)?'Vande Bharat':/Rajdhani/.test(t.name)?'Rajdhani':/Shatabdi/.test(t.name)?'Shatabdi':/Duronto/.test(t.name)?'Duronto':'Express';
 function render(){
 $('#nav').innerHTML=pages.map((p,i)=>'<button class="nav-item '+(p===page?'active':'')+'" data-page="'+p+'"><span class="nav-icon">'+['▦','▤','＋','▧','◫'][i]+'</span><span>'+p+'</span>'+(p===page?'<i class="nav-active-dot"></i>':'')+'</button>').join('');
