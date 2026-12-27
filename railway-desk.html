@@ -319,17 +319,29 @@ const catalogue = [["12951","Mumbai Rajdhani","Mumbai","New Delhi"],["12952","Mu
 // Expand the offline demo directory beyond 1,000 entries. These generated entries
 // are clearly marked as illustrative; they are not verified live Indian Railways services.
 const demoStations=['New Delhi','Mumbai Central','Howrah','Chennai Central','Bengaluru City','Hyderabad Deccan','Pune','Ahmedabad','Jaipur','Lucknow','Bhopal','Nagpur','Patna','Ranchi','Bhubaneswar','Visakhapatnam','Vijayawada','Mysuru','Mangaluru','Kochi','Thiruvananthapuram','Coimbatore','Madurai','Tiruchirappalli','Kanpur Central','Prayagraj','Varanasi','Gorakhpur','Dehradun','Amritsar','Jammu Tawi','Chandigarh','Jodhpur','Udaipur City','Kota','Indore','Raipur','Bilaspur','Jabalpur','Gwalior','Agra Cantt','Meerut City','Bareilly','Moradabad','Guwahati','Dibrugarh','New Jalpaiguri','Siliguri','Tatanagar','Dhanbad','Asansol','Gaya','Muzaffarpur','Darbhanga','Sambalpur','Cuttack','Puri','Kharagpur','Ernakulam','Thrissur','Kozhikode','Kannur','Hubballi','Belagavi','Kalaburagi','Solapur','Kolhapur','Satara','Nashik Road','Surat','Vadodara','Rajkot','Bhavnagar','Ajmer','Bikaner','Alwar','Haridwar','Rishikesh','Ayodhya','Jhansi','Prayagraj Junction'];
-const demoNames=['Intercity Express (Demo)','Regional Express (Demo)','Superfast Express (Demo)','Passenger Express (Demo)','Day Express (Demo)'];
+// Add distinct illustrative routes, not copies of a handful of named trains.
+// Each generated entry gets a unique directed station pair and a route-based name.
+// These are demo services, not claims about real train numbers or live schedules.
+const demoServiceTypes=['Regional Express','Intercity Express','Superfast Express','Day Express','Passenger Special'];
 const generatedCount=Math.max(0,1100-catalogue.length);
-for(let i=0;i<generatedCount;i++){
- const from=demoStations[(i*7+3)%demoStations.length];
- let to=demoStations[(i*13+19+(i%11))%demoStations.length];
- if(to===from)to=demoStations[(i*13+20)%demoStations.length];
- catalogue.push({id:String(80000+i),name:demoNames[i%demoNames.length]+' '+String(i+1).padStart(4,'0'),from,to,capacity:500+(i%5)*100,fare:250+(i%15)*75,illustrative:true});
+const usedRouteKeys=new Set(catalogue.map(t=>(t.from+'>'+t.to).toLowerCase()));
+let generated=0, routeCursor=0;
+while(generated<generatedCount && routeCursor<demoStations.length*(demoStations.length-1)){
+ const fromIndex=Math.floor(routeCursor/(demoStations.length-1));
+ let toIndex=routeCursor%(demoStations.length-1);
+ if(toIndex>=fromIndex)toIndex++;
+ routeCursor++;
+ const from=demoStations[fromIndex],to=demoStations[toIndex];
+ const routeKey=(from+'>'+to).toLowerCase();
+ if(usedRouteKeys.has(routeKey))continue;
+ usedRouteKeys.add(routeKey);
+ const service=demoServiceTypes[generated%demoServiceTypes.length];
+ catalogue.push({id:String(80000+generated),name:service+' · '+from+' – '+to,from,to,capacity:500+(generated%5)*100,fare:250+(generated%15)*75,illustrative:true});
+ generated++;
 }
 const initial=()=>({trains:catalogue.map(t=>({...t})),bookings:[]});
 try{state=JSON.parse(localStorage.getItem('railway-desk-demo'))||initial()}catch{state=initial()}
-function upgrade(s){if(!s||!Array.isArray(s.trains)||!Array.isArray(s.bookings))return initial();const ids=new Set(s.trains.map(t=>t.id));for(const t of catalogue)if(!ids.has(t.id))s.trains.push({...t});return s}
+function upgrade(s){if(!s||!Array.isArray(s.trains)||!Array.isArray(s.bookings))return initial();const generatedById=new Map(catalogue.filter(t=>t.illustrative).map(t=>[t.id,t]));const ids=new Set();s.trains=s.trains.filter(t=>{if(ids.has(t.id))return false;ids.add(t.id);return true});for(const t of s.trains){const replacement=generatedById.get(t.id);if(replacement)Object.assign(t,replacement)}for(const t of catalogue)if(!ids.has(t.id)){s.trains.push({...t});ids.add(t.id)}return s}
 state=upgrade(state);
 const pages=['Dashboard','Trains','Book ticket','Bookings','Analytics'];
 // Illustrative coach classes; availability and fares are simulated.
