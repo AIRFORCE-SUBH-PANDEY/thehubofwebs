@@ -51,6 +51,7 @@ The TaskFlow and SignalZero cards use SVG artwork stored in this repository. The
 | Smart Campus Python implementation | [lost_and_found.py](smart-campus/lost_and_found.py) | Command-line lost/found workflow with JSON-file persistence. |
 | Smart Campus API | [campus-server](campus-server/) | Express API backed by PostgreSQL for report storage and owner-authorized status updates. |
 | Cosmic Snap Lab | [snap-lab.html](snap-lab.html) | Interactive, themed browser experiment. |
+| Indian Railways – Railway Desk | [railway-desk.html](railway-desk.html) | Standalone passenger-operations demo with train directory, simulated coach classes, reservations and analytics. |
 | TaskFlow | [Separate repository](https://github.com/AIRFORCE-SUBH-PANDEY/taskflow.py) | Browser-based task and workflow manager. The project is linked from the hub; its source is maintained outside this repository. |
 | Nostalgic Chess | [Ultimate Game Arcade repository](https://github.com/AIRFORCE-SUBH-PANDEY/ultimate-game-arcade) | 3D chess experience linked from the hub. |
 | OmniMath Solver | [Separate repository](https://github.com/AIRFORCE-SUBH-PANDEY/omnimathsolver) | Browser-based symbolic mathematics workbench. |
