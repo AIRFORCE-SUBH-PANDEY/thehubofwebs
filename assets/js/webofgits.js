@@ -61,6 +61,7 @@
       demoUrl:'https://airforce-subh-pandey.github.io/thehubofwebs/saferoute.html',
       code:'SignalZero — incident queue, team dispatch, live cloud sync, GPS and route planning.' },
     {"id":"smart-campus-lost-found","name":"Smart Campus – Lost & Found","language":"HTML","pinned":false,"live":false,"description":"Campus lost and found management system with item reporting, keyword search, JSON persistence, weighted match scoring and summary reports.","repoUrl":"https://github.com/AIRFORCE-SUBH-PANDEY/thehubofwebs/blob/main/smart-campus.html","demoUrl":"https://airforce-subh-pandey.github.io/thehubofwebs/smart-campus.html","code":"Interactive browser-based Smart Campus portal. Open the live demo to report, search and match items."},
+    {"id":"railway-desk","name":"Indian Railways – Railway Desk","language":"HTML","pinned":false,"live":true,"description":"Indian Railways operations dashboard with train directory, simulated seat classes, bookings and network analytics.","repoUrl":"https://github.com/AIRFORCE-SUBH-PANDEY/thehubofwebs/blob/refactor/webofgits-modular-2026-12-26/railway-desk.html","demoUrl":"https://airforce-subh-pandey.github.io/thehubofwebs/railway-desk.html","code":"Railway Desk — copied standalone HTML application; original remains in OverClocked.exe."},
     { id:'nostalgic-chess', name:'Nostalgic Chess', language:'HTML', pinned:true, live:true,
       description:'A full-screen 3D chess experience with classic Windows-inspired menus, animated wooden pieces, legal-move highlights, computer and local play, and adjustable difficulty.',
       repoUrl:'https://github.com/airforce-subh-pandey/ultimate-game-arcade/blob/main/chess-titans.html',
@@ -176,7 +177,7 @@
 
     var glyphs = {
       'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗',
-      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉','smart-campus-lost-found':'⌕'
+      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉','smart-campus-lost-found':'⌕','railway-desk':'🚆'
     };
     // Use a matching live project capture as the card artwork; keep the glyph as a graceful fallback.
     var projectShots = {
