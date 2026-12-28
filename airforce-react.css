@@ -1,0 +1,62 @@
+/* React-era Indian Air Force command-deck visual system; entry animation styles remain untouched. */
+:root{--bg:#061321;--surface:rgba(10,31,52,.78);--solid:#0a2036;--ink:#f1f7fc;--muted:#a8bfd0;--line:rgba(151,193,218,.2);--a1:#8bc8ed;--a2:#317eae;--a3:#e7b85d;--on:#061321;--grid:rgba(137,185,215,.045)}
+body{background:#061321;color:#f1f7fc}
+#react-site-root{min-height:100vh;isolation:isolate}
+.bg:before{background-size:56px 56px;opacity:.72}
+.bg .blob{filter:blur(110px);opacity:.19}
+.bg .b1{background:#174d78}.bg .b2{background:#287d9b}.bg .b3{background:#d6a64d;opacity:.09}
+.wrap{width:min(100% - 72px,1460px)}
+.hero{position:relative;padding:clamp(82px,10vw,148px) 0 48px;max-width:1120px}
+.hero:before{content:"AIR COMMAND / DIGITAL OPERATIONS";display:inline-flex;align-items:center;gap:12px;margin-bottom:26px;color:#a9c9dd;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.22em}
+.hero:after{content:"";position:absolute;top:76px;right:2%;width:min(27vw,330px);aspect-ratio:1;border:1px solid rgba(153,202,231,.14);border-radius:50%;background:radial-gradient(circle,rgba(87,157,197,.16),transparent 66%);box-shadow:0 0 0 28px rgba(153,202,231,.025),0 0 0 58px rgba(153,202,231,.018);pointer-events:none}
+.hero-meta{position:relative;z-index:1}
+.pill{background:rgba(7,26,44,.76);border-color:rgba(143,191,219,.28);color:#c3d9e8;text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+.hero h1{position:relative;z-index:1;max-width:13ch;font-size:clamp(42px,7.5vw,104px);letter-spacing:-.065em;line-height:.99;margin-top:30px}
+.hero .grad,.hero .type{background-image:linear-gradient(105deg,#b7e1f8 0%,#70b5df 48%,#e8bf72 100%)!important}
+.hero p.sub{position:relative;z-index:1;max-width:50ch;margin-top:26px;color:#a9c1d2;font-size:clamp(16px,1.5vw,19px)}
+.hero-formula{color:rgba(205,225,238,.5)}
+.search{position:relative;z-index:1;max-width:680px;margin-top:34px;border-radius:9px;background:rgba(8,27,45,.86);border-color:rgba(141,186,212,.23);box-shadow:0 12px 36px #020b1370}
+.search:focus-within{border-color:#8bc8ed;box-shadow:0 0 0 3px #8bc8ed20}
+.stats{position:relative;z-index:1;max-width:920px;gap:0;margin-top:42px;border-top:1px solid rgba(150,190,213,.2);border-bottom:1px solid rgba(150,190,213,.2)}
+.stat{padding:18px 22px 18px 0;border-right:1px solid rgba(150,190,213,.15)}
+.stat b{font:700 clamp(24px,3vw,34px)/1.1 Sora,sans-serif;color:#f3f8fc}
+.stat span{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#91aec2}
+.visitor-stat{padding-left:22px}
+.hub-flap-section{width:min(100% - 72px,1460px);margin:34px auto 54px}
+.hub-flap-heading{font:700 10px/1.5 ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase;color:#b4ccdc}
+.hub-flap-frame{border-radius:10px;background:linear-gradient(145deg,#071a2c,#0b2a43);border:1px solid rgba(139,195,225,.22);box-shadow:0 25px 80px #0005}
+.hub-board{border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important}
+.hub-board-grid{gap:5px!important}
+.hub-flap-tile{border-color:rgba(146,193,219,.16)!important;background:linear-gradient(180deg,#163b56 0 49%,#0b263d 50% 100%)!important;color:#e8f5fc!important}
+.ticker{border-block:1px solid rgba(145,188,213,.17);background:rgba(5,20,34,.65)}
+.track span{color:#a9c5d7;font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+.sec{padding-top:clamp(56px,7vw,94px)}
+.sec-h{margin-bottom:24px}
+.sec-h h2{font-size:clamp(27px,4vw,43px);letter-spacing:-.055em}
+.sec-h p{color:#94aec1}
+.chips{gap:8px}
+.chip{border-radius:5px!important;border-color:rgba(143,189,216,.22)!important;background:rgba(8,28,46,.7)!important;color:#a9c1d1!important;font:700 10px ui-monospace,monospace!important;letter-spacing:.1em;text-transform:uppercase}
+.chip[aria-pressed=true]{background:#b5d9ed!important;color:#092036!important;border-color:#b5d9ed!important}
+.grid{gap:18px}
+.card{border-radius:10px!important;border:1px solid rgba(139,188,216,.2)!important;background:linear-gradient(155deg,rgba(13,39,61,.95),rgba(6,24,41,.96))!important;box-shadow:0 18px 48px rgba(0,0,0,.22)!important;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s!important}
+.card:hover{transform:translateY(-5px)!important;border-color:rgba(139,200,237,.55)!important;box-shadow:0 26px 60px rgba(0,0,0,.35)!important}
+.card-art{background:linear-gradient(135deg,#0d304b,#174967 58%,#10283c)!important;border-bottom:1px solid rgba(145,190,215,.16)}
+.card-art:after{background:linear-gradient(120deg,transparent 25%,rgba(164,213,239,.12),transparent 70%)!important}
+.art-index,.art-status{font:700 9px ui-monospace,monospace!important;letter-spacing:.14em!important;color:#b7d4e5!important}
+.card-body{padding:22px!important}
+.card h3,.card-title{color:#f0f7fc!important}
+.card p{color:#a5bdce!important}
+.btn{border-radius:5px!important;font:700 10px ui-monospace,monospace!important;letter-spacing:.08em;text-transform:uppercase}
+.btn.solid{background:#b5d9ed!important;color:#092036!important;border-color:#b5d9ed!important}
+.btn.outline{border-color:rgba(148,194,221,.3)!important;color:#c7deec!important;background:rgba(9,29,47,.5)!important}
+.about{border:1px solid rgba(146,193,219,.2)!important;border-radius:12px!important;background:linear-gradient(120deg,rgba(14,48,72,.92),rgba(7,25,42,.96))!important;box-shadow:0 24px 65px #0004}
+.about-kicker{color:#c0d9e8!important;letter-spacing:.18em!important}
+.about h3{color:#f1f7fc!important}
+.about h3 span{color:#e7bd70!important}
+.about p{color:#a9c1d2!important}
+.dock{border:1px solid rgba(151,194,218,.24)!important;background:rgba(5,22,38,.86)!important;box-shadow:0 16px 50px #0008!important;backdrop-filter:blur(22px)}
+.dock a.on{color:#f2d18a!important}
+.modal .sheet{border:1px solid rgba(145,190,215,.25)!important;background:#0a2035!important}
+footer{color:#9db6c8}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding-top:70px}.hero:after{width:42vw;right:-3%;top:45px;opacity:.6}.hero h1{font-size:clamp(39px,12vw,64px);max-width:12ch}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:14px 8px 14px 0}.visitor-stat{padding-left:10px}.stat span{font-size:8px}.hub-flap-section{width:calc(100% - 24px)}.hub-board-grid{gap:2px!important}.grid{gap:12px}}
+@media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none!important;transform:none!important}}
