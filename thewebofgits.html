@@ -2532,5 +2532,33 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 
 </template>
 <script type="module" src="./react-app.js"></script>
+<script>
+/* GitHub Pages/CDN safety net: if React cannot boot, render the same page markup
+   directly and start the compatibility runtime instead of leaving a blank screen. */
+(function(){
+  function recover(){
+    var root=document.getElementById('react-root');
+    var template=document.getElementById('site-markup');
+    if(!root||!template||root.childNodes.length)return;
+    root.appendChild(template.content.cloneNode(true));
+    var runtime=document.createElement('script');
+    runtime.src='./legacy-runtime.js';
+    runtime.onerror=function(){console.error('[Web of Gits] Compatibility runtime failed to load.');};
+    document.body.appendChild(runtime);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(recover,3500);},{once:true});
+  else setTimeout(recover,3500);
+  /* Never let a failed module request trap visitors behind the intro overlay. */
+  setTimeout(function(){
+    var intro=document.getElementById('airforceIntro');
+    if(intro&&getComputedStyle(intro).display!=='none'&&!intro.classList.contains('is-leaving')){
+      intro.classList.add('is-leaving');
+      setTimeout(function(){intro.style.display='none';},1600);
+      var backdrop=document.getElementById('airforceBackdrop');
+      if(backdrop)backdrop.classList.add('is-revealed');
+    }
+  },15000);
+})();
+</script>
 </body>
 </html>
