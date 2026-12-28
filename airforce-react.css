@@ -1,6 +1,7 @@
 /* React-era Indian Air Force command-deck visual system; entry animation styles remain untouched. */
 :root{--bg:#061321;--surface:rgba(10,31,52,.78);--solid:#0a2036;--ink:#f1f7fc;--muted:#a8bfd0;--line:rgba(151,193,218,.2);--a1:#8bc8ed;--a2:#317eae;--a3:#e7b85d;--on:#061321;--grid:rgba(137,185,215,.045)}
-body{background:#061321;color:#f1f7fc}
+body{background:var(--bg);color:var(--ink)}
+:root[data-theme=light]{--bg:#eaf3fb;--surface:rgba(255,255,255,.82);--solid:#f8fbff;--ink:#10243a;--muted:#536e88;--line:rgba(35,105,157,.2);--a1:#147ab6;--a2:#245d9b;--a3:#b8872e;--on:#fff;--grid:rgba(35,105,157,.07)}
 #react-site-root{min-height:100vh;isolation:isolate}
 .bg:before{background-size:56px 56px;opacity:.72}
 .bg .blob{filter:blur(110px);opacity:.19}
