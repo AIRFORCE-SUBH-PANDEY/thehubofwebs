@@ -81,7 +81,7 @@ function App(){
    </section>
    <aside className="surface right-panel"><div className="surface-heading"><div><small>AI OPERATIONS ASSISTANT</small><h2>Service intelligence</h2></div><Bot size={20}/></div>
     <div className="ai-highlight"><Sparkles size={17}/><b>Recommendation engine</b><p>Comparing schedule, speed and delay indicators for the selected service.</p></div>
-    <div className="detail-block"><small>ROUTE PROGRESS</small>{stations.map((s,i)=><div className={"progress-stop "+(i<3?"passed":i===3?"current":"")} key={s}><i/ ><div><b>{s}</b><small>{i===0?"Origin":i===5?"Destination":i===3?"Next major stop":"Scheduled stop"}</small></div></div>)}</div>
+    <div className="detail-block"><small>ROUTE PROGRESS</small>{stations.map((s,i)=><div className={"progress-stop "+(i<3?"passed":i===3?"current":"")} key={s}><i /><div><b>{s}</b><small>{i===0?"Origin":i===5?"Destination":i===3?"Next major stop":"Scheduled stop"}</small></div></div>)}</div>
     <div className="detail-block"><small>LIVE TELEMETRY</small><div className="data-line"><span>Average speed</span><b>{selected.speed} km/h</b></div><div className="data-line"><span>Schedule variance</span><b>{selected.delay} min</b></div><div className="data-line"><span>Occupancy estimate</span><b>74%</b></div><div className="data-line"><span>Signal status</span><b className="green-text">CLEAR</b></div></div>
     <button className="outline-button" onClick={()=>setAiOpen(v=>!v)}><Bot size={15}/> {aiOpen?"Hide":"Show"} AI assistant</button>
    </aside>
