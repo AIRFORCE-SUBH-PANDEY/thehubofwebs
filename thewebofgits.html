@@ -2018,7 +2018,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
     if (shotUrl) {
       art.classList.add('has-shot');
       var shot = el('img', 'card-shot');
-      if (p.id === 'snake-server' && shotUrl.toLowerCase().indexOf('.svg') !== -1) {
+      if (shotUrl.toLowerCase().indexOf('.svg') !== -1) {
         // Keep even the local SVG preview deferred until its card approaches the viewport.
         shot.dataset.src = shotUrl;
       } else {
