@@ -1708,7 +1708,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
   </div>
 
   <section class="hub-flap-section" aria-label="Animated project board">
-    <div class="hub-flap-heading"><span>Live project board</span><span>Aceternity UI · React</span></div>
+    <div class="hub-flap-heading"><span>Live project board</span><span>Animated split-flap display</span></div>
     <div class="hub-flap-frame"><div id="hubFlippingBoard"></div></div>
   </section>
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -2472,50 +2472,58 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 </script>
 
 
-<script type="module">
-import React, {useEffect,useMemo,useState} from "https://esm.sh/react@19.1.1";
-import {createRoot} from "https://esm.sh/react-dom@19.1.1/client?external=react";
-import {motion} from "https://esm.sh/motion@12.23.24/react?external=react";
-const h=React.createElement;
-const messages=[
-  ["WELCOME TO THE HUB","PROJECTS THAT TAKE FLIGHT","BUILD • EXPLORE • CREATE","OPEN SOURCE • BUILT IN PUBLIC"],
-  ["WEB OF GITS","A DIGITAL FLIGHT DECK","IDEAS INTO REALITY","DESIGNED TO EXPLORE"],
-  ["DISCOVER THE PROJECTS","LIVE PREVIEWS AND TOOLS","ENGINEERING MEETS CREATIVITY","MADE WITH CURIOSITY"]
-];
-const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789•·—";
-function Board(){
- const [page,setPage]=useState(0),[pulse,setPulse]=useState(0);
- useEffect(()=>{const a=setInterval(()=>{setPage(v=>(v+1)%messages.length);setPulse(v=>v+1)},5600);return()=>clearInterval(a)},[]);
- const lines=messages[page];
- const rows=useMemo(()=>Array.from({length:6},(_,r)=>{
-   const line=lines[r%lines.length];
-   const width=30;
-   const text=line.slice(0,width);
-   const left=Math.max(0,Math.floor((width-text.length)/2));
-   return Array.from({length:width},(_,c)=>c>=left&&c<left+text.length?text[c-left]:" ");
- }),[page]);
- return h("div",{className:"hub-board","aria-label":"Animated split flap project board"},
-   h("div",{className:"hub-board-top"},h("span",null,"HUB // INFORMATION SYSTEM"),h("span",null,"LIVE • "+String(page+1).padStart(2,"0"))),
-   h("div",{className:"hub-board-grid"},rows.flatMap((row,r)=>row.map((ch,c)=>{
-     const shown=ch===" "?alphabet[(r*11+c*7+pulse*3)%alphabet.length]:ch;
-     return h(motion.div,{key:r+"-"+c+"-"+pulse,className:"hub-flap-tile",initial:{rotateX:-88,opacity:.45},animate:{rotateX:0,opacity:1},transition:{duration:.42,delay:((r*30+c)%30)*.009,ease:[.2,.75,.2,1]},style:{"--tile-delay":((r*30+c)%30)*9+"ms"}},h("span",null,shown));
-   }))),
-   h("div",{className:"hub-board-bottom"},h("span",null,"WEB OF GITS"),h("span",null,"AIRFORCE-SUBH-PANDEY.GITHUB.IO"))
- );
-}
-const style=document.createElement("style");
-style.textContent=`
-.hub-board{width:100%;max-width:1320px;margin:auto;padding:clamp(12px,2vw,22px);border:1px solid rgba(111,197,242,.3);border-radius:14px;background:linear-gradient(145deg,#071727,#102b43 55%,#061421);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 55px #0007;color:#eff9ff;perspective:1100px}
-.hub-board-top,.hub-board-bottom{display:flex;justify-content:space-between;gap:12px;color:#8fb5d0;font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.15em;padding:0 2px 12px}
-.hub-board-bottom{padding:12px 2px 0}
-.hub-board-grid{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(2px,.42vw,6px);padding:clamp(7px,1vw,12px);border:1px solid rgba(137,196,231,.18);border-radius:9px;background:#030b13;box-shadow:inset 0 8px 20px #000a}
-.hub-flap-tile{position:relative;display:grid;place-items:center;aspect-ratio:1/.94;min-width:0;border:1px solid #28445a;border-radius:3px;background:linear-gradient(180deg,#18354c 0 48%,#071523 49% 51%,#10283d 52%);box-shadow:inset 0 1px 0 #ffffff18,0 2px 4px #0008;color:#e8f6ff;font:700 clamp(7px,1.05vw,15px)/1 ui-monospace,monospace;text-shadow:0 0 8px #71caff55;transform-style:preserve-3d;overflow:hidden}
-.hub-flap-tile:after{content:"";position:absolute;left:0;right:0;top:49%;height:1px;background:#020912;box-shadow:0 1px 0 #ffffff13}
-@media(max-width:760px){.hub-board{padding:9px;border-radius:10px}.hub-board-grid{gap:2px;padding:5px}.hub-flap-tile{font-size:clamp(5px,1.55vw,10px);border-radius:2px}.hub-board-top,.hub-board-bottom{font-size:8px;letter-spacing:.07em}}
-`;
-document.head.appendChild(style);
-const host=document.getElementById("hubFlippingBoard");
-if(host)createRoot(host).render(h(Board));
+<script>
+(function(){
+  const host=document.getElementById("hubFlippingBoard");
+  if(!host) return;
+  const messages=[
+    ["WELCOME TO THE HUB","PROJECTS THAT TAKE FLIGHT","BUILD • EXPLORE • CREATE","OPEN SOURCE • BUILT IN PUBLIC"],
+    ["WEB OF GITS","A DIGITAL FLIGHT DECK","IDEAS INTO REALITY","DESIGNED TO EXPLORE"],
+    ["DISCOVER THE PROJECTS","LIVE PREVIEWS AND TOOLS","ENGINEERING MEETS CREATIVITY","MADE WITH CURIOSITY"]
+  ];
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789•·—";
+  const style=document.createElement("style");
+  style.textContent=`
+    .hub-board{width:100%;max-width:1320px;margin:auto;padding:clamp(12px,2vw,22px);border:1px solid rgba(111,197,242,.3);border-radius:14px;background:linear-gradient(145deg,#071727,#102b43 55%,#061421);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 55px #0007;color:#eff9ff;perspective:1100px}
+    .hub-board-top,.hub-board-bottom{display:flex;justify-content:space-between;gap:12px;color:#9bbbd2;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.13em}
+    .hub-board-grid{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px;padding:16px 0}
+    .hub-flap-tile{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1.25/1;border:1px solid rgba(120,190,230,.2);border-radius:4px;background:linear-gradient(180deg,#173a56 0 49%,#0b263d 50% 100%);box-shadow:inset 0 1px 0 #ffffff16,0 3px 7px #0005;color:#f0f8ff;font:700 clamp(7px,.95vw,13px)/1 ui-monospace,monospace;transform-origin:50% 50%;animation:hub-flap-in .42s ease both}
+    .hub-flap-tile:after{content:"";position:absolute;left:0;right:0;top:49%;height:1px;background:#020912;box-shadow:0 1px 0 #ffffff13}
+    @keyframes hub-flap-in{0%{transform:rotateX(-82deg);opacity:.35}100%{transform:rotateX(0);opacity:1}}
+    @media(max-width:760px){.hub-board{padding:9px;border-radius:10px}.hub-board-grid{gap:2px;padding:9px 0}.hub-flap-tile{font-size:clamp(5px,1.55vw,10px);border-radius:2px}.hub-board-top,.hub-board-bottom{font-size:8px;letter-spacing:.07em}}
+    @media(prefers-reduced-motion:reduce){.hub-flap-tile{animation:none}}
+  `;
+  document.head.appendChild(style);
+  let page=0,pulse=0;
+  function render(){
+    const lines=messages[page];
+    const board=document.createElement("div");
+    board.className="hub-board";
+    board.setAttribute("aria-label","Animated split-flap project board");
+    const top=document.createElement("div");
+    top.className="hub-board-top";
+    top.innerHTML="<span>HUB // INFORMATION SYSTEM</span><span>LIVE • "+String(page+1).padStart(2,"0")+"</span>";
+    const grid=document.createElement("div");
+    grid.className="hub-board-grid";
+    for(let r=0;r<6;r++){
+      const line=lines[r%lines.length],width=30,left=Math.max(0,Math.floor((width-line.length)/2));
+      for(let c=0;c<width;c++){
+        const tile=document.createElement("div");
+        tile.className="hub-flap-tile";
+        tile.textContent=c>=left&&c<left+line.length?line[c-left]:alphabet[(r*11+c*7+pulse*3)%alphabet.length];
+        tile.style.animationDelay=(((r*30+c)%30)*9)+"ms";
+        grid.appendChild(tile);
+      }
+    }
+    const bottom=document.createElement("div");
+    bottom.className="hub-board-bottom";
+    bottom.innerHTML="<span>WEB OF GITS</span><span>AIRFORCE-SUBH-PANDEY.GITHUB.IO</span>";
+    board.append(top,grid,bottom);
+    host.replaceChildren(board);
+  }
+  render();
+  window.setInterval(function(){page=(page+1)%messages.length;pulse++;render();},5600);
+})();
 </script>
 
 
