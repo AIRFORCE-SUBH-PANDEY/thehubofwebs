@@ -1560,6 +1560,34 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @media(max-width:760px){.card{border-radius:15px!important}.hub-flap-section{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.card,.btn,.chip,.dock a{transition:none!important}}
 
+
+/* Hero equation placement: keep it in the metadata row, never floating over the headline. */
+@media (min-width: 641px) {
+  .hero .hero-meta {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:24px !important;
+    width:100% !important;
+    max-width:100% !important;
+  }
+  .hero .hero-formula {
+    position:static !important;
+    inset:auto !important;
+    width:auto !important;
+    max-width:100% !important;
+    margin:0 0 0 auto !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    flex:0 1 auto !important;
+    font-size:clamp(34px,4vw,58px) !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+    transform:none !important;
+    opacity:.82 !important;
+  }
+}
 </style>
 <link rel="stylesheet" href="./airforce-react.css">
 </head>
@@ -1983,7 +2011,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
       'expenses':'https://airforce-subh-pandey.github.io/expenses/expenses.html',
       'cgpacalculator':'https://airforce-subh-pandey.github.io/cgpacalculator/grades.html',
       'neon-run':'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
-      'taskflow-web':'https://airforce-subh-pandey.github.io/thehubofwebs/taskflow.html',
+      'taskflow-web':'https://raw.githubusercontent.com/airforce-subh-pandey/thehubofwebs/main/assets/taskflow-preview.svg',
       'omnimathsolver':'https://airforce-subh-pandey.github.io/omnimathsolver/'
     };
     var shotUrl = projectShots[p.id];
