@@ -1517,22 +1517,13 @@ main{position:relative;z-index:1}
   .visitor-pair b{font-size:21px!important}
 }
 
-/* Aceternity-inspired React split-flap board — Hub of Webs */
+/* React / Aceternity board host */
 .hub-flap-section{position:relative;z-index:1;width:min(100% - 64px,1540px);margin:8px auto 30px}
 .hub-flap-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .hub-flap-frame{padding:clamp(12px,2vw,22px);border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 18px 50px #0003;backdrop-filter:blur(14px)}
-.hub-flap-inner{padding:clamp(10px,2vw,20px);border-radius:14px;background:#07090d;box-shadow:inset 0 0 28px #000,0 1px 0 #ffffff12}
-.hub-flap-grid{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:clamp(3px,.48vw,6px)}
-.hub-flap-cell{position:relative;aspect-ratio:.62;min-width:0;overflow:hidden;border:1px solid #050505;border-radius:4px;background:linear-gradient(180deg,#24272b 0%,#141619 49.5%,#050607 50%,#1a1d20 100%);box-shadow:inset 0 0 0 1px #34383d,0 2px 4px #000;color:#f4f7fa;font:800 clamp(8px,1.45vw,18px)/1 ui-monospace,monospace;text-align:center;perspective:180px}
-.hub-flap-cell:before{content:"";position:absolute;z-index:2;left:0;right:0;top:49.5%;height:2px;background:#030405;box-shadow:0 1px 0 #7775}
-.hub-flap-face{position:absolute;inset:0;display:grid;place-items:center;text-shadow:0 1px 3px #000;backface-visibility:hidden}
-.hub-flap-cell.flipping .hub-flap-face{animation:hub-flap-turn .42s cubic-bezier(.2,.7,.25,1)}
-@keyframes hub-flap-turn{0%{transform:rotateX(0);filter:brightness(1)}45%{transform:rotateX(-88deg);filter:brightness(.5)}100%{transform:rotateX(0);filter:brightness(1)}}
-.hub-flap-cell.is-blank{background:linear-gradient(180deg,#17191c,#0b0d0f);box-shadow:inset 0 0 0 1px #24272b,0 2px 4px #000}
-.hub-flap-cell.accent{background:linear-gradient(180deg,#31516a,#172c3c 49.5%,#07131d 50%,#1b3548);box-shadow:inset 0 0 0 1px #53748a,0 2px 4px #000}
-.hub-flap-label{margin-top:12px;text-align:center;color:#e8c46f;font-size:10px;font-weight:800;letter-spacing:.2em}
-@media(max-width:760px){.hub-flap-section{width:calc(100% - 32px)}.hub-flap-inner{padding:8px}.hub-flap-grid{gap:2px}.hub-flap-cell{font-size:clamp(6px,2.3vw,11px);border-radius:2px}}
-@media(prefers-reduced-motion:reduce){.hub-flap-cell.flipping .hub-flap-face{animation:none}}
+#hubFlippingBoard{min-height:300px}
+@media(max-width:760px){.hub-flap-section{width:calc(100% - 32px)}.hub-flap-heading{font-size:10px;letter-spacing:.08em}}
+
 </style>
 </head>
 <body>
@@ -1681,8 +1672,8 @@ main{position:relative;z-index:1}
   </div>
 
   <section class="hub-flap-section" aria-label="Animated project board">
-    <div class="hub-flap-heading"><span>Live project board</span><span>Split-flap display · React</span></div>
-    <div class="hub-flap-frame"><div class="hub-flap-inner"><div id="hubFlippingBoard" aria-live="polite"><div class="hub-flap-grid" aria-hidden="true"></div></div></div></div>
+    <div class="hub-flap-heading"><span>Live project board</span><span>Aceternity UI · React</span></div>
+    <div class="hub-flap-frame"><div id="hubFlippingBoard"></div></div>
   </section>
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
 
@@ -2444,20 +2435,7 @@ main{position:relative;z-index:1}
 })();
 </script>
 
-<script type="module">
-(async()=>{
- const host=document.getElementById("hubFlippingBoard");if(!host)return;
- try{
-  const [R,DOM,M]=await Promise.all([import("https://esm.sh/react@19.1.0"),import("https://esm.sh/react-dom@19.1.0/client?external=react"),import("https://esm.sh/motion@12.23.24/react?external=react")]);
-  const React=R.default||R,{createRoot}=DOM,{motion}=M,h=React.createElement;
-  const chars=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$()-+&;:'\"%,./?";
-  const messages=["WELCOME TO THE HUB OF WEBS","PROJECTS BUILT AND SHIPPED","EXPLORE · CREATE · DISCOVER","SUBH PANDEY · DIGITAL HUB"];
-  function gridFor(text){const grid=Array.from({length:6},()=>Array(22).fill(" "));const words=text.split(" ");let lines=[],line="";for(const word of words){if(line&&line.length+word.length+1>22){lines.push(line);line=word}else line=line?line+" "+word:word}if(line)lines.push(line);const top=Math.floor((6-lines.length)/2);lines.slice(0,6).forEach((v,r)=>{const a=[...v],left=Math.floor((22-a.length)/2);a.forEach((c,i)=>grid[top+r][left+i]=c)});return grid}
-  function Cell({target,delay}){const [face,setFace]=React.useState(" "),[flip,setFlip]=React.useState(0),[accent,setAccent]=React.useState(false);React.useEffect(()=>{let timer;const final=chars.includes(target)?target:" ";if(final===" "){setFace(" ");setAccent(false);return}const count=16+Math.floor(Math.random()*12);let n=0;const run=()=>{n++;setFace(n===count?final:chars[1+Math.floor(Math.random()*(chars.length-1))]);setAccent(n!==count&&Math.random()<.18);setFlip(x=>x+1);if(n<count)timer=setTimeout(run,45)};timer=setTimeout(run,delay);return()=>clearTimeout(timer)},[target,delay]);return h(motion.div,{className:"hub-flap-cell"+(target===" "?" is-blank":"")+(accent?" accent":"")},h("span",{className:"hub-flap-face flipping",key:flip},face===" "?"":face))}
-  function Board(){const [index,setIndex]=React.useState(0);React.useEffect(()=>{const t=setInterval(()=>setIndex(v=>(v+1)%messages.length),6200);return()=>clearInterval(t)},[]);const grid=gridFor(messages[index]);return h(React.Fragment,null,h("div",{className:"hub-flap-grid"},grid.flatMap((row,r)=>row.map((c,col)=>h(Cell,{key:r+"-"+col,target:c,delay:col*15+r*22})))),h("div",{className:"hub-flap-label"},"THE HUB OF WEBS · IDEAS INTO EXPERIENCES"))}
-  createRoot(host).render(h(Board));
- }catch(error){console.error("Hub split-flap React component failed to load",error);host.textContent="THE HUB OF WEBS · PROJECTS BUILT AND SHIPPED"}
-})();
-</script>
+<script type="module" src="./src/main.tsx"></script>
+
 </body>
 </html>
