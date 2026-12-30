@@ -1641,6 +1641,122 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @media(max-width:640px){
   .hero h1{width:100%!important;max-width:19ch!important;font-size:clamp(32px,8.5vw,44px)!important;line-height:1.1!important}
 }
+
+/* FINAL FIX: stats are a four-column row on desktop, never clipped into the corner. */
+@media(min-width:761px){
+  .stats{
+    display:grid!important;
+    width:100%!important;
+    max-width:none!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:12px!important;
+    margin:26px 0 0!important;
+  }
+}
+.stats>.stat{
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  transform:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:104px!important;
+  margin:0!important;
+  overflow:hidden!important;
+  padding:17px 18px!important;
+  box-sizing:border-box!important;
+}
+.stats>.stat>b{
+  position:static!important;
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  line-height:1!important;
+  text-align:left!important;
+  transform:none!important;
+  inset:auto!important;
+}
+.stats>.stat>span{
+  display:block!important;
+  position:static!important;
+  margin:0!important;
+  line-height:1.3!important;
+  text-align:left!important;
+}
+.stats>.visitor-stat{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:center!important;
+  gap:10px!important;
+  padding:12px!important;
+}
+.stats>.visitor-stat .visitor-pair{
+  min-width:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:8px 5px!important;
+  text-align:center!important;
+  border:1px solid var(--flap-edge)!important;
+  border-radius:12px!important;
+  box-sizing:border-box!important;
+}
+.stats>.visitor-stat .visitor-pair>span{
+  display:block!important;
+  width:100%!important;
+  min-height:25px!important;
+  text-align:center!important;
+  line-height:1.2!important;
+}
+.stats>.visitor-stat .visitor-pair>b{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  text-align:center!important;
+  font-size:clamp(22px,2vw,29px)!important;
+}
+.card-art{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#0b1d34!important}
+.card-art .live-site-shot{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:top center!important;
+  opacity:.94!important;transition:transform .55s ease,opacity .3s ease!important;
+}
+.card:hover .live-site-shot{transform:scale(1.045)!important;opacity:1!important}
+.card-art:has(.live-site-shot)::before{z-index:2!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(4,14,27,.22),transparent 65%),linear-gradient(0deg,rgba(4,14,27,.26),transparent 50%)!important}
+.card-art .card-meta-row{position:absolute!important;z-index:4!important;left:14px!important;right:14px!important;top:13px!important;display:flex!important;justify-content:space-between!important;gap:8px!important}
+.card-art .art-index,.card-art .art-status{background:rgba(4,15,29,.82)!important;border-color:rgba(178,222,255,.35)!important;backdrop-filter:blur(12px)!important}
+.card-art .shot-fallback{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+  padding:22px!important;overflow:hidden!important;
+  background:radial-gradient(circle at 80% 15%,var(--lc),transparent 48%),linear-gradient(135deg,#0b1b31,#102d49 65%,#071323)!important;
+}
+.card-art .shot-fallback:before{
+  content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;
+  background-image:linear-gradient(rgba(210,240,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(210,240,255,.3) 1px,transparent 1px);
+  background-size:24px 24px;mask-image:linear-gradient(135deg,#000,transparent 85%);
+}
+.card-art .shot-fallback strong{position:relative;z-index:1;color:#f2faff;font:800 clamp(18px,2vw,30px)/1.1 Sora,system-ui,sans-serif;letter-spacing:-.04em;text-shadow:0 3px 18px #0008}
+.card-art .shot-fallback small{position:relative;z-index:1;margin-top:8px;color:#b5d6ed;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.2em}
+@media(max-width:760px){
+  .stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important;max-width:none!important}
+  .stats>.stat{min-height:88px!important;padding:13px!important}
+  .stats>.visitor-stat{grid-column:span 2!important;min-height:90px!important}
+}
+
 </style>
 <link rel="stylesheet" href="./airforce-react.css">
 
@@ -2120,23 +2236,37 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
     top.appendChild(el('span', 'art-index', 'PROJECT / ' + ('0' + number).slice(-2)));
     top.appendChild(el('span', 'art-status', feat ? '★ FEATURED' : (p.demoUrl ? '● LIVE DEMO' : 'OPEN SOURCE')));
 
-    // Capture the actual running project page (or its repository when no demo exists).
+    // Prefer a real project screenshot; always provide a designed project-cover fallback.
     var screenshotTarget = p.demoUrl || p.repoUrl;
+    var shot = el('img', 'live-site-shot');
+    shot.alt = p.name + ' — project preview';
+    shot.loading = 'lazy';
+    shot.decoding = 'async';
+    shot.referrerPolicy = 'strict-origin-when-cross-origin';
+    var fallbackTimer = 0;
+    function showProjectCover() {
+      if (shot.dataset.fallbackShown === '1') return;
+      shot.dataset.fallbackShown = '1';
+      shot.style.display = 'none';
+      var cover = el('div', 'shot-fallback');
+      var coverName = el('strong', null, p.name);
+      var coverMeta = el('small', null, (p.language || 'PROJECT').toUpperCase() + '  /  WEB OF GITS');
+      cover.appendChild(coverName);
+      cover.appendChild(coverMeta);
+      art.insertBefore(cover, top);
+    }
+    shot.onerror = showProjectCover;
+    shot.onload = function () {
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      if (!shot.naturalWidth || shot.naturalWidth < 80) showProjectCover();
+    };
     if (screenshotTarget) {
-      var shot = el('img', 'live-site-shot');
-      shot.alt = p.name + ' — live website screenshot';
-      shot.loading = 'lazy';
-      shot.decoding = 'async';
-      shot.referrerPolicy = 'no-referrer';
-      shot.src = 'https://image.thum.io/get/width/1200/crop/700/noanimate/' + screenshotTarget;
-      shot.onerror = function () {
-        this.style.display = 'none';
-        var fallback = el('div', 'shot-unavailable', 'LIVE SCREENSHOT UNAVAILABLE');
-        art.appendChild(fallback);
-      };
+      // WordPress mshots returns a page capture instead of a repository HTML/404 response.
+      shot.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(screenshotTarget) + '?w=1200';
+      fallbackTimer = setTimeout(showProjectCover, 14000);
       art.appendChild(shot);
     } else {
-      art.appendChild(el('div', 'shot-unavailable', 'NO LIVE PREVIEW'));
+      showProjectCover();
     }
     c.appendChild(art);
 
