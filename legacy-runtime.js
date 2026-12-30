@@ -158,44 +158,34 @@
     // Keep project number and status out of the screenshot artwork.
     // They are rendered as a dedicated metadata row in the card body.
 
-    var glyphs = {
-      'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗',
-      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉',
-      'saferoute-emergency-ops':'⌖','smart-campus-lost-found':'⌕'
-    };
-    // Use a self-contained preview for every project. No third-party screenshot
-    // proxy is needed, so mobile browsers do not depend on fragile mshots URLs.
-    function makeCardPreview(project, symbol) {
-      var label = String(project.name || 'PROJECT').replace(/[&<>"]/g, '');
-      var mark = String(symbol || '◇').replace(/[&<>"]/g, '');
-      var language = String(project.language || 'OPEN SOURCE').replace(/[&<>"]/g, '').toUpperCase();
-      var hue = project.language === 'Python' ? '#4a90e2' : (project.language === 'JavaScript' ? '#e6b94f' : '#53c5d5');
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">'
-        + '<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#102d4b"/><stop offset="1" stop-color="#071426"/></linearGradient><linearGradient id="a"><stop stop-color="' + hue + '"/><stop offset="1" stop-color="#8b9cff"/></linearGradient></defs>'
-        + '<rect width="960" height="420" fill="url(#g)"/>'
-        + '<g opacity=".13" stroke="#a8d8f4"><path d="M0 70H960M0 140H960M0 210H960M0 280H960M0 350H960M120 0V420M240 0V420M360 0V420M480 0V420M600 0V420M720 0V420M840 0V420"/></g>'
-        + '<circle cx="760" cy="120" r="150" fill="' + hue + '" opacity=".12"/>'
-        + '<rect x="48" y="42" width="864" height="336" rx="22" fill="#0b1d32" stroke="#3a6686" stroke-opacity=".8"/>'
-        + '<text x="84" y="102" fill="#d9edff" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">WEB OF GITS / PROJECT PREVIEW</text>'
-        + '<path d="M84 126H876" stroke="#31516c"/>'
-        + '<text x="90" y="278" fill="url(#a)" font-family="Arial,sans-serif" font-size="150" font-weight="700">' + mark + '</text>'
-        + '<text x="300" y="222" fill="#f1f8ff" font-family="Arial,sans-serif" font-size="42" font-weight="700" textLength="570" lengthAdjust="spacingAndGlyphs">' + label + '</text>'
-        + '<text x="302" y="264" fill="#8eafc9" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">' + language + ' / DIGITAL WORKSPACE</text>'
-        + '<rect x="302" y="300" width="210" height="7" rx="4" fill="url(#a)"/>'
-        + '<rect x="524" y="300" width="105" height="7" rx="4" fill="#284b69"/>'
-        + '</svg>';
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    // Project art is inline SVG DOM: no remote screenshot proxy or data-URI image.
+    var glyphs = {'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗','cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉','saferoute-emergency-ops':'⌖','smart-campus-lost-found':'⌕'};
+    var hue = p.language === 'Python' ? '#4a90e2' : (p.language === 'JavaScript' ? '#e6b94f' : '#53c5d5');
+    function svgNode(tag, attrs, value) {
+      var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.keys(attrs || {}).forEach(function(key){ node.setAttribute(key, attrs[key]); });
+      if (value != null) node.textContent = value;
+      return node;
     }
-    var shot = el('img', 'card-shot');
-    shot.src = makeCardPreview(p, glyphs[p.id] || (p.language === 'Python' ? 'Py' : '◇'));
-    shot.alt = p.name + ' project artwork';
-    shot.loading = 'lazy';
-    shot.decoding = 'async';
-    shot.onload = function () { art.classList.add('has-shot', 'shot-loaded'); };
-    shot.onerror = function () { shot.remove(); art.classList.remove('has-shot', 'shot-loaded'); };
-    art.classList.add('has-shot');
-    art.appendChild(shot);
-    art.appendChild(el('div', 'art-symbol', glyphs[p.id] || (p.language === 'Python' ? 'Py' : '◇')));
+    var preview = el('div', 'project-preview');
+    var svg = svgNode('svg', {'viewBox':'0 0 960 420','role':'img','aria-label':p.name+' preview','preserveAspectRatio':'xMidYMid slice'});
+    svg.appendChild(svgNode('rect',{'x':0,'y':0,'width':960,'height':420,'fill':'#092039'}));
+    svg.appendChild(svgNode('circle',{'cx':790,'cy':70,'r':250,'fill':hue,'opacity':'.12'}));
+    svg.appendChild(svgNode('circle',{'cx':790,'cy':70,'r':190,'fill':'none','stroke':'#b9e7ff','stroke-opacity':'.22','stroke-width':2}));
+    for(var gx=0;gx<=960;gx+=80) svg.appendChild(svgNode('path',{'d':'M'+gx+' 0V420','stroke':'#a8d8f4','stroke-opacity':'.08','stroke-width':1}));
+    for(var gy=0;gy<=420;gy+=70) svg.appendChild(svgNode('path',{'d':'M0 '+gy+'H960','stroke':'#a8d8f4','stroke-opacity':'.08','stroke-width':1}));
+    svg.appendChild(svgNode('rect',{'x':50,'y':42,'width':860,'height':336,'rx':24,'fill':'#0b1d32','fill-opacity':'.72','stroke':'#7db5d8','stroke-opacity':'.35'}));
+    svg.appendChild(svgNode('text',{'x':88,'y':98,'fill':'#a9c9df','font-size':18,'font-family':'Arial,sans-serif','letter-spacing':5},'WEB OF GITS  /  PROJECT'));
+    svg.appendChild(svgNode('path',{'d':'M88 122H870','stroke':'#47718d','stroke-opacity':'.65'}));
+    svg.appendChild(svgNode('text',{'x':92,'y':290,'fill':hue,'font-size':154,'font-weight':700,'font-family':'Arial,sans-serif'},glyphs[p.id] || '◇'));
+    var title=String(p.name || 'PROJECT');
+    svg.appendChild(svgNode('text',{'x':310,'y':220,'fill':'#f3f9ff','font-size':title.length>24?34:46,'font-weight':700,'font-family':'Arial,sans-serif'},title));
+    svg.appendChild(svgNode('text',{'x':312,'y':264,'fill':'#a9c5dc','font-size':18,'font-family':'Arial,sans-serif','letter-spacing':3},String(p.language||'OPEN SOURCE').toUpperCase()+'  /  DIGITAL WORKSPACE'));
+    svg.appendChild(svgNode('rect',{'x':312,'y':300,'width':200,'height':7,'rx':4,'fill':hue}));
+    svg.appendChild(svgNode('rect',{'x':524,'y':300,'width':108,'height':7,'rx':4,'fill':'#31516d'}));
+    preview.appendChild(svg);
+    art.classList.add('has-shot','shot-loaded');
+    art.appendChild(preview);
     c.appendChild(art);
 
     var body = el('div', 'card-body');
