@@ -46,7 +46,7 @@ const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
 function Metric({label,value,sub,icon:Icon}:{label:string;value:string;sub:string;icon:any}){return <div className="metric"><div className="metric-top"><span>{label}</span><Icon size={15}/></div><strong>{value}</strong><small>{sub}</small></div>}
 function Status({value}:{value:string}){return <span className={"status-pill "+(value==="DELAYED"?"warning":value==="ON TIME"?"good":"blue")}>{value}</span>}
 function App(){
- const [tab,setTab]=useState("Live Network"),[selected,setSelected]=useState(trains[0]),[query,setQuery]=useState(""),[from,setFrom]=useState("Mumbai Central"),[to,setTo]=useState("New Delhi"),[date,setDate]=useState("2026-12-30"),[passengers,setPassengers]=useState(1),[travelClass,setTravelClass]=useState("AC 3 Tier"),[selectedSeats,setSelectedSeats]=useState<number[]>([]),[aiOpen,setAiOpen]=useState(true),[notice,setNotice]=useState("AI route analysis ready · 6 train services in view"),[showStops,setShowStops]=useState(false),[mapZoom,setMapZoom]=useState(5),[mapError,setMapError]=useState(false);
+ const [tab,setTab]=useState("Live Network"),[selected,setSelected]=useState(trains[0]),[query,setQuery]=useState(""),[from,setFrom]=useState("Mumbai Central"),[to,setTo]=useState("New Delhi"),[date,setDate]=useState("2026-12-30"),[passengers,setPassengers]=useState(1),[travelClass,setTravelClass]=useState("AC 3 Tier"),[selectedSeats,setSelectedSeats]=useState<number[]>([]),[aiOpen,setAiOpen]=useState(true),[notice,setNotice]=useState("AI route analysis ready · 6 train services in view"),[showStops,setShowStops]=useState(false),[mapZoom,setMapZoom]=useState(5),[mapError,setMapError]=useState(false),[mapReady,setMapReady]=useState(false);
  const mapRef=useRef<any>(null),routeLayerRef=useRef<any>(null),routeBoundsRef=useRef<any>(null);
  const filtered=useMemo(()=>trains.filter(t=>(t.name+" "+t.no+" "+t.from+" "+t.to).toLowerCase().includes(query.toLowerCase())),[query]);
  const journeyMatches=useMemo(()=>trains.filter(t=>{
@@ -66,14 +66,17 @@ function App(){
    maxZoom:19,attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
   }).addTo(map);
   mapRef.current=map;
+  map.createPane("railRoutePane");
+  map.getPane("railRoutePane").style.zIndex="650";
   routeLayerRef.current=L.layerGroup().addTo(map);
+  setMapReady(true);
   setMapZoom(map.getZoom());
   map.on("zoomend",()=>setMapZoom(map.getZoom()));
   requestAnimationFrame(()=>map.invalidateSize());
-  return ()=>{map.remove();mapRef.current=null;routeLayerRef.current=null;routeBoundsRef.current=null;};
+  return ()=>{setMapReady(false);map.remove();mapRef.current=null;routeLayerRef.current=null;routeBoundsRef.current=null;};
  },[tab]);
  useEffect(()=>{
-  if(tab!=="Live Network"||!mapRef.current||!routeLayerRef.current)return;
+  if(tab!=="Live Network"||!mapReady||!mapRef.current||!routeLayerRef.current)return;
   const L=(window as any).L,layer=routeLayerRef.current;
   layer.clearLayers();
   const route=railRoutes[selected.no]?.points||[
@@ -81,16 +84,17 @@ function App(){
    {name:selected.to,coords:[28.6139,77.2090] as [number,number]}
   ];
   const coords=route.map(p=>p.coords);
-  L.polyline(coords,{color:"#f3a44e",weight:5,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(layer);
+  L.polyline(coords,{pane:"railRoutePane",color:"#071522",weight:11,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(layer);
+  L.polyline(coords,{pane:"railRoutePane",color:"#ff9f43",weight:6,opacity:1,lineCap:"round",lineJoin:"round"}).addTo(layer);
   const visibleStops=showStops?route:[route[0],route[route.length-1]];
   visibleStops.forEach((stop,index)=>{
     const isEnd=index===0||stop===route[route.length-1];
-    L.circleMarker(stop.coords,{radius:isEnd?8:6,color:"#ffe1ae",weight:2,fillColor:isEnd?"#f3a44e":"#5ca9d3",fillOpacity:1})
+    L.circleMarker(stop.coords,{pane:"railRoutePane",radius:isEnd?9:7,color:"#ffffff",weight:2,fillColor:isEnd?"#ff9f43":"#168fc7",fillOpacity:1})
     .addTo(layer).bindPopup("<strong>"+stop.name+"</strong><br>"+selected.no+" · "+selected.name);
   });
   routeBoundsRef.current=L.latLngBounds(coords);
   mapRef.current.fitBounds(routeBoundsRef.current.pad(.2),{animate:true,maxZoom:7});
- },[tab,selected.no,showStops]);
+ },[tab,selected.no,showStops,mapReady]);
  const recenterMap=()=>{const bounds=routeBoundsRef.current;if(bounds?.isValid())mapRef.current?.fitBounds(bounds.pad(.2),{animate:true,maxZoom:7});};
  const toggleSeat=(n:number)=>{if(occupied.has(n))return;setSelectedSeats(v=>v.includes(n)?v.filter(x=>x!==n):v.length<passengers?[...v,n]:[...v.slice(1),n])};
  const plan=()=>{setTab("Seat Selection");setSelected(recommended);setNotice("AI selected a shortlist using journey time, delay and service speed. Review before booking.");};
