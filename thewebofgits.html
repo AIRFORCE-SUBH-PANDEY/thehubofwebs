@@ -1626,6 +1626,21 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
   .stats .visitor-stat{grid-column:span 2!important;padding:12px!important}
   .stats .visitor-stat .visitor-pair>b{font-size:24px!important}
 }
+
+/* Final hero-heading correction: restore a natural line length and the original scale. */
+.hero h1{
+  width:100%!important;
+  max-width:19ch!important;
+  font-size:clamp(40px,5.2vw,78px)!important;
+  line-height:1.08!important;
+  text-wrap:pretty;
+}
+@media(max-width:900px){
+  .hero h1{width:100%!important;max-width:17ch!important;font-size:clamp(38px,6.2vw,60px)!important}
+}
+@media(max-width:640px){
+  .hero h1{width:100%!important;max-width:19ch!important;font-size:clamp(32px,8.5vw,44px)!important;line-height:1.1!important}
+}
 </style>
 <link rel="stylesheet" href="./airforce-react.css">
 
