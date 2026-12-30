@@ -47,7 +47,7 @@ function Metric({label,value,sub,icon:Icon}:{label:string;value:string;sub:strin
 function Status({value}:{value:string}){return <span className={"status-pill "+(value==="DELAYED"?"warning":value==="ON TIME"?"good":"blue")}>{value}</span>}
 function App(){
  const [tab,setTab]=useState("Live Network"),[selected,setSelected]=useState(trains[0]),[query,setQuery]=useState(""),[from,setFrom]=useState("Mumbai Central"),[to,setTo]=useState("New Delhi"),[date,setDate]=useState("2026-12-30"),[passengers,setPassengers]=useState(1),[travelClass,setTravelClass]=useState("AC 3 Tier"),[selectedSeats,setSelectedSeats]=useState<number[]>([]),[aiOpen,setAiOpen]=useState(true),[notice,setNotice]=useState("AI route analysis ready · 6 train services in view"),[showStops,setShowStops]=useState(false),[mapZoom,setMapZoom]=useState(5),[mapError,setMapError]=useState(false);
- const mapRef=useRef<any>(null),routeLayerRef=useRef<any>(null);
+ const mapRef=useRef<any>(null),routeLayerRef=useRef<any>(null),routeBoundsRef=useRef<any>(null);
  const filtered=useMemo(()=>trains.filter(t=>(t.name+" "+t.no+" "+t.from+" "+t.to).toLowerCase().includes(query.toLowerCase())),[query]);
  const recommended=useMemo(()=>[...trains].sort((a,b)=>(a.delay*2+a.speed*-0.04)-(b.delay*2+b.speed*-0.04))[0],[from,to,date]);
  const fare=travelClass==="1 AC"?2450:travelClass==="2 AC"?1580:travelClass==="AC 3 Tier"?1120:travelClass==="Sleeper"?420:180;
@@ -66,7 +66,7 @@ function App(){
   setMapZoom(map.getZoom());
   map.on("zoomend",()=>setMapZoom(map.getZoom()));
   requestAnimationFrame(()=>map.invalidateSize());
-  return ()=>{map.remove();mapRef.current=null;routeLayerRef.current=null;};
+  return ()=>{map.remove();mapRef.current=null;routeLayerRef.current=null;routeBoundsRef.current=null;};
  },[tab]);
  useEffect(()=>{
   if(tab!=="Live Network"||!mapRef.current||!routeLayerRef.current)return;
@@ -83,10 +83,10 @@ function App(){
     L.circleMarker(stop.coords,{radius:isEnd?8:6,color:"#ffe1ae",weight:2,fillColor:isEnd?"#f3a44e":"#5ca9d3",fillOpacity:1})
     .addTo(layer).bindPopup("<strong>"+stop.name+"</strong><br>"+selected.no+" · "+selected.name);
   });
-  const bounds=L.latLngBounds(coords);
-  mapRef.current.fitBounds(bounds.pad(.2),{animate:true,maxZoom:7});
+  routeBoundsRef.current=L.latLngBounds(coords);
+  mapRef.current.fitBounds(routeBoundsRef.current.pad(.2),{animate:true,maxZoom:7});
  },[tab,selected.no,showStops]);
- const recenterMap=()=>{const bounds=routeLayerRef.current?.getBounds();if(bounds?.isValid())mapRef.current?.fitBounds(bounds.pad(.2),{animate:true,maxZoom:7});};
+ const recenterMap=()=>{const bounds=routeBoundsRef.current;if(bounds?.isValid())mapRef.current?.fitBounds(bounds.pad(.2),{animate:true,maxZoom:7});};
  const toggleSeat=(n:number)=>{if(occupied.has(n))return;setSelectedSeats(v=>v.includes(n)?v.filter(x=>x!==n):v.length<passengers?[...v,n]:[...v.slice(1),n])};
  const plan=()=>{setTab("Seat Selection");setSelected(recommended);setNotice("AI selected a shortlist using journey time, delay and service speed. Review before booking.");};
  return <div className="rail-app">
