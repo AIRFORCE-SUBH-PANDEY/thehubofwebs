@@ -66,8 +66,6 @@ function App(){
    maxZoom:19,attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
   }).addTo(map);
   mapRef.current=map;
-  map.createPane("railRoutePane");
-  map.getPane("railRoutePane").style.zIndex="650";
   routeLayerRef.current=L.layerGroup().addTo(map);
   setMapReady(true);
   setMapZoom(map.getZoom());
@@ -84,12 +82,13 @@ function App(){
    {name:selected.to,coords:[28.6139,77.2090] as [number,number]}
   ];
   const coords=route.map(p=>p.coords);
-  L.polyline(coords,{pane:"railRoutePane",color:"#071522",weight:11,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(layer);
-  L.polyline(coords,{pane:"railRoutePane",color:"#ff9f43",weight:6,opacity:1,lineCap:"round",lineJoin:"round"}).addTo(layer);
+  const routeOutline=L.polyline(coords,{pane:"overlayPane",color:"#071522",weight:12,opacity:1,lineCap:"round",lineJoin:"round",interactive:false}).addTo(layer);
+  const routeLine=L.polyline(coords,{pane:"overlayPane",color:"#ff9f43",weight:7,opacity:1,lineCap:"round",lineJoin:"round",interactive:false}).addTo(layer);
+  routeOutline.bringToFront();routeLine.bringToFront();
   const visibleStops=showStops?route:[route[0],route[route.length-1]];
   visibleStops.forEach((stop,index)=>{
     const isEnd=index===0||stop===route[route.length-1];
-    L.circleMarker(stop.coords,{pane:"railRoutePane",radius:isEnd?9:7,color:"#ffffff",weight:2,fillColor:isEnd?"#ff9f43":"#168fc7",fillOpacity:1})
+    L.circleMarker(stop.coords,{pane:"markerPane",radius:isEnd?9:7,color:"#ffffff",weight:2,fillColor:isEnd?"#ff9f43":"#168fc7",fillOpacity:1})
     .addTo(layer).bindPopup("<strong>"+stop.name+"</strong><br>"+selected.no+" · "+selected.name);
   });
   routeBoundsRef.current=L.latLngBounds(coords);
