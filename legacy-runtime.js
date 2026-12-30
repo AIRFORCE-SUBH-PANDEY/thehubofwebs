@@ -160,37 +160,41 @@
 
     var glyphs = {
       'omnimathsolver':'∑','taskflow-web':'✓','taskflow-py':'⌘','neon-run':'↗',
-      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉'
+      'cgpacalculator':'∑','expenses':'₹','ultimate-game-arcade':'▷','nostalgic-chess':'♞','snake-server':'◉',
+      'saferoute-emergency-ops':'⌖','smart-campus-lost-found':'⌕'
     };
-    // Use a matching live project capture as the card artwork; keep the glyph as a graceful fallback.
-    var projectShots = {
-      'snake-server':'https://raw.githubusercontent.com/airforce-subh-pandey/thehubofwebs/main/assets/snake-server-preview.svg',
-      'ultimate-game-arcade':'https://airforce-subh-pandey.github.io/ultimate-game-arcade/',
-      'nostalgic-chess':'https://airforce-subh-pandey.github.io/ultimate-game-arcade/chess-titans.html',
-      'expenses':'https://airforce-subh-pandey.github.io/expenses/expenses.html',
-      'cgpacalculator':'https://airforce-subh-pandey.github.io/cgpacalculator/grades.html',
-      'neon-run':'https://airforce-subh-pandey.github.io/neon_run/neon_run.html',
-      'taskflow-web':'https://airforce-subh-pandey.github.io/thehubofwebs/taskflow.html',
-      'omnimathsolver':'https://airforce-subh-pandey.github.io/omnimathsolver/'
-    };
-    var shotUrl = projectShots[p.id];
-    if (shotUrl) {
-      art.classList.add('has-shot');
-      var shot = el('img', 'card-shot');
-      if (p.id === 'snake-server' && shotUrl.toLowerCase().indexOf('.svg') !== -1) {
-        // Keep even the local SVG preview deferred until its card approaches the viewport.
-        shot.dataset.src = shotUrl;
-      } else {
-        shot.dataset.src = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(shotUrl) + '?w=1200';
-      }
-      shot.fetchPriority = 'low';
-      shot.alt = p.name + ' project preview';
-      shot.loading = 'lazy';
-      shot.decoding = 'async';
-      shot.onload = function () { art.classList.add('shot-loaded'); };
-      shot.onerror = function () { shot.remove(); art.classList.remove('has-shot'); };
-      art.appendChild(shot);
+    // Use a self-contained preview for every project. No third-party screenshot
+    // proxy is needed, so mobile browsers do not depend on fragile mshots URLs.
+    function makeCardPreview(project, symbol) {
+      var label = String(project.name || 'PROJECT').replace(/[&<>"]/g, '');
+      var mark = String(symbol || '◇').replace(/[&<>"]/g, '');
+      var language = String(project.language || 'OPEN SOURCE').replace(/[&<>"]/g, '').toUpperCase();
+      var hue = project.language === 'Python' ? '#4a90e2' : (project.language === 'JavaScript' ? '#e6b94f' : '#53c5d5');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">'
+        + '<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#102d4b"/><stop offset="1" stop-color="#071426"/></linearGradient><linearGradient id="a"><stop stop-color="' + hue + '"/><stop offset="1" stop-color="#8b9cff"/></linearGradient></defs>'
+        + '<rect width="960" height="420" fill="url(#g)"/>'
+        + '<g opacity=".13" stroke="#a8d8f4"><path d="M0 70H960M0 140H960M0 210H960M0 280H960M0 350H960M120 0V420M240 0V420M360 0V420M480 0V420M600 0V420M720 0V420M840 0V420"/></g>'
+        + '<circle cx="760" cy="120" r="150" fill="' + hue + '" opacity=".12"/>'
+        + '<rect x="48" y="42" width="864" height="336" rx="22" fill="#0b1d32" stroke="#3a6686" stroke-opacity=".8"/>'
+        + '<text x="84" y="102" fill="#d9edff" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">WEB OF GITS / PROJECT PREVIEW</text>'
+        + '<path d="M84 126H876" stroke="#31516c"/>'
+        + '<text x="90" y="278" fill="url(#a)" font-family="Arial,sans-serif" font-size="150" font-weight="700">' + mark + '</text>'
+        + '<text x="300" y="222" fill="#f1f8ff" font-family="Arial,sans-serif" font-size="42" font-weight="700" textLength="570" lengthAdjust="spacingAndGlyphs">' + label + '</text>'
+        + '<text x="302" y="264" fill="#8eafc9" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">' + language + ' / DIGITAL WORKSPACE</text>'
+        + '<rect x="302" y="300" width="210" height="7" rx="4" fill="url(#a)"/>'
+        + '<rect x="524" y="300" width="105" height="7" rx="4" fill="#284b69"/>'
+        + '</svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
+    var shot = el('img', 'card-shot');
+    shot.src = makeCardPreview(p, glyphs[p.id] || (p.language === 'Python' ? 'Py' : '◇'));
+    shot.alt = p.name + ' project artwork';
+    shot.loading = 'lazy';
+    shot.decoding = 'async';
+    shot.onload = function () { art.classList.add('has-shot', 'shot-loaded'); };
+    shot.onerror = function () { shot.remove(); art.classList.remove('has-shot', 'shot-loaded'); };
+    art.classList.add('has-shot');
+    art.appendChild(shot);
     art.appendChild(el('div', 'art-symbol', glyphs[p.id] || (p.language === 'Python' ? 'Py' : '◇')));
     c.appendChild(art);
 
