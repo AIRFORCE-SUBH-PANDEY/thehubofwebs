@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity, AlertTriangle, ArrowDownUp, ArrowRight, Bot, CalendarDays, Check,
   ChevronDown, Clock3, Compass, Gauge, MapPin, Menu, MessageSquare, Navigation,
@@ -22,14 +22,72 @@ const messages=["INDIAN RAILWAYS • NATIONAL NETWORK","LIVE TRAIN TRACKING • 
 const seats=Array.from({length:56},(_,i)=>i+1);
 const occupied=new Set([2,7,12,16,34,36,40,45,51]);
 const reserved=new Set([19,20,30,49,55]);
+const railRoutes:Record<string,{name:string;points:{name:string;coords:[number,number]}[]}> = {
+ "12951":{name:"Mumbai Rajdhani",points:[
+  {name:"Mumbai Central",coords:[18.9690,72.8193]},{name:"Surat",coords:[21.1702,72.8311]},{name:"Vadodara",coords:[22.3072,73.1812]},{name:"Ratlam",coords:[23.3315,75.0367]},{name:"Kota",coords:[25.2138,75.8648]},{name:"New Delhi",coords:[28.6139,77.2090]}
+ ]},
+ "12002":{name:"Shatabdi Express",points:[
+  {name:"New Delhi",coords:[28.6139,77.2090]},{name:"Agra",coords:[27.1767,78.0081]},{name:"Gwalior",coords:[26.2183,78.1828]},{name:"Jhansi",coords:[25.4484,78.5685]},{name:"Bhopal Jn",coords:[23.2599,77.4126]}
+ ]},
+ "12301":{name:"Howrah Rajdhani",points:[
+  {name:"Howrah Jn",coords:[22.5958,88.2636]},{name:"Asansol",coords:[23.6889,86.9661]},{name:"Dhanbad",coords:[23.7957,86.4304]},{name:"Gaya",coords:[24.7955,84.9994]},{name:"Kanpur",coords:[26.4499,80.3319]},{name:"New Delhi",coords:[28.6139,77.2090]}
+ ]},
+ "12627":{name:"Karnataka Express",points:[
+  {name:"KSR Bengaluru",coords:[12.9767,77.5713]},{name:"Tumakuru",coords:[13.3379,77.1173]},{name:"Arsikere",coords:[13.3139,76.2573]},{name:"Hubballi",coords:[15.3647,75.1240]},{name:"Pune",coords:[18.5204,73.8567]},{name:"Bhopal Jn",coords:[23.2599,77.4126]},{name:"New Delhi",coords:[28.6139,77.2090]}
+ ]},
+ "12649":{name:"Sampark Kranti",points:[
+  {name:"Yeshvantpur",coords:[13.0285,77.5547]},{name:"Hubballi",coords:[15.3647,75.1240]},{name:"Pune",coords:[18.5204,73.8567]},{name:"Surat",coords:[21.1702,72.8311]},{name:"Vadodara",coords:[22.3072,73.1812]},{name:"Kota",coords:[25.2138,75.8648]},{name:"Hazrat Nizamuddin",coords:[28.5889,77.2507]}
+ ]},
+ "12295":{name:"Sanghamitra Express",points:[
+  {name:"SMVT Bengaluru",coords:[13.0005,77.6324]},{name:"Jolarpettai",coords:[12.5703,78.5730]},{name:"Katpadi",coords:[12.9716,79.1378]},{name:"Vijayawada",coords:[16.5062,80.6480]},{name:"Visakhapatnam",coords:[17.6868,83.2185]},{name:"Bhubaneswar",coords:[20.2961,85.8245]},{name:"Howrah Jn",coords:[22.5958,88.2636]},{name:"Asansol",coords:[23.6889,86.9661]},{name:"Danapur",coords:[25.6358,85.0465]}
+ ]}
+};
 const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
 function Metric({label,value,sub,icon:Icon}:{label:string;value:string;sub:string;icon:any}){return <div className="metric"><div className="metric-top"><span>{label}</span><Icon size={15}/></div><strong>{value}</strong><small>{sub}</small></div>}
 function Status({value}:{value:string}){return <span className={"status-pill "+(value==="DELAYED"?"warning":value==="ON TIME"?"good":"blue")}>{value}</span>}
 function App(){
- const [tab,setTab]=useState("Live Network"),[selected,setSelected]=useState(trains[0]),[query,setQuery]=useState(""),[from,setFrom]=useState("Mumbai Central"),[to,setTo]=useState("New Delhi"),[date,setDate]=useState("2026-12-30"),[passengers,setPassengers]=useState(1),[travelClass,setTravelClass]=useState("AC 3 Tier"),[selectedSeats,setSelectedSeats]=useState<number[]>([]),[aiOpen,setAiOpen]=useState(true),[notice,setNotice]=useState("AI route analysis ready · 6 train services in view"),[showStops,setShowStops]=useState(false);
+ const [tab,setTab]=useState("Live Network"),[selected,setSelected]=useState(trains[0]),[query,setQuery]=useState(""),[from,setFrom]=useState("Mumbai Central"),[to,setTo]=useState("New Delhi"),[date,setDate]=useState("2026-12-30"),[passengers,setPassengers]=useState(1),[travelClass,setTravelClass]=useState("AC 3 Tier"),[selectedSeats,setSelectedSeats]=useState<number[]>([]),[aiOpen,setAiOpen]=useState(true),[notice,setNotice]=useState("AI route analysis ready · 6 train services in view"),[showStops,setShowStops]=useState(false),[mapZoom,setMapZoom]=useState(5),[mapError,setMapError]=useState(false);
+ const mapRef=useRef<any>(null),routeLayerRef=useRef<any>(null);
  const filtered=useMemo(()=>trains.filter(t=>(t.name+" "+t.no+" "+t.from+" "+t.to).toLowerCase().includes(query.toLowerCase())),[query]);
  const recommended=useMemo(()=>[...trains].sort((a,b)=>(a.delay*2+a.speed*-0.04)-(b.delay*2+b.speed*-0.04))[0],[from,to,date]);
  const fare=travelClass==="1 AC"?2450:travelClass==="2 AC"?1580:travelClass==="AC 3 Tier"?1120:travelClass==="Sleeper"?420:180;
+ useEffect(()=>{
+  if(tab!=="Live Network")return;
+  const L=(window as any).L;
+  const node=document.getElementById("rail-live-map");
+  if(!L||!node){setMapError(true);setNotice("Interactive map could not load. Check the connection and refresh.");return;}
+  setMapError(false);
+  const map=L.map(node,{zoomControl:false,scrollWheelZoom:true,touchZoom:true,dragging:true,doubleClickZoom:true}).setView([22.8,79.0],5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+   maxZoom:19,attribution:"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
+  }).addTo(map);
+  mapRef.current=map;
+  routeLayerRef.current=L.layerGroup().addTo(map);
+  setMapZoom(map.getZoom());
+  map.on("zoomend",()=>setMapZoom(map.getZoom()));
+  requestAnimationFrame(()=>map.invalidateSize());
+  return ()=>{map.remove();mapRef.current=null;routeLayerRef.current=null;};
+ },[tab]);
+ useEffect(()=>{
+  if(tab!=="Live Network"||!mapRef.current||!routeLayerRef.current)return;
+  const L=(window as any).L,layer=routeLayerRef.current;
+  layer.clearLayers();
+  const route=railRoutes[selected.no]?.points||[
+   {name:selected.from,coords:[22.8,79.0] as [number,number]},
+   {name:selected.to,coords:[28.6139,77.2090] as [number,number]}
+  ];
+  const coords=route.map(p=>p.coords);
+  L.polyline(coords,{color:"#f3a44e",weight:5,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(layer);
+  const visibleStops=showStops?route:[route[0],route[route.length-1]];
+  visibleStops.forEach((stop,index)=>{
+   const isEnd=index===0||stop===route[route.length-1];
+   L.circleMarker(stop.coords,{radius:isEnd?8:6,color:"#ffe1ae",weight:2,fillColor:isEnd?"#f3a44e":"#5ca9d3",fillOpacity:1})
+    .addTo(layer).bindPopup("<strong>"+stop.name+"</strong><br>"+selected.no+" · "+selected.name);
+  });
+  const bounds=L.latLngBounds(coords);
+  mapRef.current.fitBounds(bounds.pad(.2),{animate:true,maxZoom:7});
+ },[tab,selected.no,showStops]);
+ const recenterMap=()=>{const bounds=routeLayerRef.current?.getBounds();if(bounds?.isValid())mapRef.current?.fitBounds(bounds.pad(.2),{animate:true,maxZoom:7});};
  const toggleSeat=(n:number)=>{if(occupied.has(n))return;setSelectedSeats(v=>v.includes(n)?v.filter(x=>x!==n):v.length<passengers?[...v,n]:[...v.slice(1),n])};
  const plan=()=>{setTab("Seat Selection");setSelected(recommended);setNotice("AI selected a shortlist using journey time, delay and service speed. Review before booking.");};
  return <div className="rail-app">
@@ -60,20 +118,12 @@ function App(){
    </aside>
    <section className="map-column">
     <div className="surface map-surface">
-     <div className="map-toolbar"><div><small>LIVE NETWORK MAP</small><h2>{selected.from} <ArrowRight size={16}/> {selected.to}</h2></div><div className="map-actions"><button onClick={()=>setShowStops(v=>!v)}><SlidersHorizontal size={13}/> {showStops?"Hide stops":"Show stops"}</button><button onClick={()=>setNotice("Map centred on "+selected.name)}><Compass size={14}/> Re-centre</button></div></div>
+     <div className="map-toolbar"><div><small>LIVE NETWORK MAP</small><h2>{selected.from} <ArrowRight size={16}/> {selected.to}</h2></div><div className="map-actions"><button onClick={()=>setShowStops(v=>!v)}><SlidersHorizontal size={13}/> {showStops?"Hide stops":"Show stops"}</button><button onClick={recenterMap}><Compass size={14}/> Re-centre</button></div></div>
      <div className="rail-map">
-      <svg viewBox="0 0 900 570" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic railway network map">
-       <defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#284253" strokeWidth="1" opacity=".45"/></pattern><pattern id="blocks" width="140" height="100" patternUnits="userSpaceOnUse"><path d="M10 8h92v48H10zM105 60h27v28h-27zM-20 68h28v25h-28z" fill="#203344" stroke="#31495a" strokeWidth="2" opacity=".55"/></pattern></defs>
-       <rect width="900" height="570" fill="#101c28"/><rect width="900" height="570" fill="url(#grid)"/><rect width="900" height="570" fill="url(#blocks)"/>
-       {Array.from({length:13},(_,i)=><path key={i} d={`M${-40+i*86} 0 L${120+i*45} 570`} stroke="#34424b" strokeWidth="10" opacity=".38" fill="none"/>)}
-       {Array.from({length:10},(_,i)=><path key={"h"+i} d={`M0 ${40+i*57} L900 ${10+i*59}`} stroke="#2c3c48" strokeWidth="8" opacity=".45" fill="none"/>)}
-       <path d="M-20 455 L130 390 L260 420 L390 290 L530 320 L660 170 L920 105" fill="none" stroke="#b86d31" strokeWidth="13" opacity=".18"/><path d="M-20 455 L130 390 L260 420 L390 290 L530 320 L660 170 L920 105" fill="none" stroke="#f3a44e" strokeWidth="4"/><path d="M-20 455 L130 390 L260 420 L390 290 L530 320 L660 170 L920 105" fill="none" stroke="#ffe1ae" strokeWidth="1" strokeDasharray="3 10"/>
-       <path d="M0 110 L170 170 L320 130 L470 205 L650 240 L900 330" fill="none" stroke="#5ca9d3" strokeWidth="3" strokeDasharray="8 9" opacity=".8"/>
-       {[["MUMBAI",130,390],["SURAT",260,420],["VADODARA",390,290],["KOTA",530,320],["NEW DELHI",660,170]].map(([n,x,y]:any)=><g key={n}><circle cx={x} cy={y} r="10" fill="#f2a34a" stroke="#ffe4bd" strokeWidth="2"/><circle cx={x} cy={y} r="20" fill="none" stroke="#f2a34a" opacity=".3"/><text x={x+15} y={y-14} fill="#eaf6ff" fontSize="12" fontWeight="700">{n}</text></g>)}
-       <g transform="translate(390 290)"><circle r="17" fill="#e98a38" opacity=".2"/><circle r="7" fill="#ffd28c" stroke="#fff" strokeWidth="2"/><path d="M-4 0h8M0 -4v8" stroke="#182635" strokeWidth="2"/></g>
-      </svg>
-      <div className="map-legend"><span><i className="legend-amber"/> Selected train route</span><span><i className="legend-blue"/> Alternate corridor</span><span><i className="legend-dot"/> Stations</span></div>
-      <div className="map-zoom"><button onClick={()=>setNotice("Map zoomed in")}>＋</button><span>100%</span><button onClick={()=>setNotice("Map zoomed out")}>－</button></div>
+      <div id="rail-live-map" className="rail-live-map" role="application" aria-label="Interactive train route map. Drag to pan and use pinch or zoom controls."></div>
+      {mapError&&<div className="map-load-message">The interactive map could not load. Check your internet connection and refresh this page.</div>}
+      <div className="map-legend"><span><i className="legend-amber"/> Selected route</span><span><i className="legend-blue"/> Intermediate station</span></div>
+      <div className="map-zoom"><button aria-label="Zoom in" onClick={()=>mapRef.current?.zoomIn()}>＋</button><span>ZOOM {mapZoom}</span><button aria-label="Zoom out" onClick={()=>mapRef.current?.zoomOut()}>－</button></div>
      </div>
      <div className="telemetry"><div><small>ACTIVE TRAINS / VOLUME</small><div className="bars">{[34,58,45,78,52,90,66,48,74,57,82,62].map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div></div><div><small>TELEMETRY / LATENCY</small><div className="bars amber">{[30,48,66,42,78,57,84,51,64,38,73,55].map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div></div><div><small>FLEET VELOCITY / KM/H</small><div className="bars blue">{[65,54,72,47,85,68,59,77,44,70,56,82].map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div></div></div>
     </div>
