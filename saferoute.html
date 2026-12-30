@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SafeRoute | Emergency Operations</title>
+<title>SignalZero | Emergency Response</title>
 <style>
 /* SAFEROUTE EDITORIAL UI — based on supplied reference */
 :root{--bg:#f6f5f2;--surface:#fff;--panel:#fff;--panel2:#f8f7f3;--ink:#1e2124;--text:#1e2124;--muted:#5a6066;--line:#d5d2cc;--accent:#2c4a3e;--accent-soft:#e8efec;--warn:#7c3f26;--red:#9b4938;--amber:#916b32;--cyan:#496b60;--green:#2c654d;--blue:#48675d;--shadow:none}
@@ -1823,9 +1823,93 @@ body.ops-command-mode #view{
  .content .stat{padding:10px!important}
 }
 </style>
+
+<style id="signalzero-command-refresh">
+/* SignalZero command refresh — visible redesign while preserving all existing workflows. */
+body.ops-command-mode{font-family:Inter,"Segoe UI",system-ui,sans-serif!important;background:#06101e!important}
+body.ops-command-mode .ops-command{
+ background:radial-gradient(ellipse at 50% -20%,rgba(31,139,181,.18),transparent 48%),linear-gradient(145deg,#071525,#091b2d 58%,#06111f)!important;
+ color:#eaf6ff!important;
+}
+body.ops-command-mode .ops-header{
+ background:linear-gradient(105deg,rgba(8,25,43,.98),rgba(12,35,55,.96))!important;
+ border-bottom:1px solid rgba(83,191,224,.32)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px rgba(180,231,255,.1)!important;
+}
+body.ops-command-mode .ops-brand h1{
+ color:#f2f9ff!important;font-weight:800!important;letter-spacing:-.045em!important;
+ text-shadow:0 0 22px rgba(66,208,231,.16)!important;
+}
+body.ops-command-mode .ops-eyebrow{color:#65dff0!important;letter-spacing:.22em!important}
+body.ops-command-mode .ops-demo{
+ background:linear-gradient(180deg,rgba(8,23,40,.98),rgba(7,19,34,.98))!important;
+ border-bottom:1px solid rgba(86,166,205,.22)!important;
+}
+body.ops-command-mode .ops-demo-line b{color:#91b4ce!important;letter-spacing:.18em!important}
+body.ops-command-mode .ops-workspace{background:#071525!important}
+body.ops-command-mode .ops-queue,
+body.ops-command-mode .ops-details{
+ background:linear-gradient(160deg,rgba(9,26,44,.99),rgba(6,18,32,.99))!important;
+ border-color:rgba(86,166,205,.24)!important;
+}
+body.ops-command-mode .ops-queue h2,
+body.ops-command-mode .ops-details h2{color:#eff8ff!important}
+body.ops-command-mode .ops-queue,
+body.ops-command-mode .ops-details,
+body.ops-command-mode .ops-map-area{font-family:Inter,"Segoe UI",system-ui,sans-serif!important}
+body.ops-command-mode .ops-map-area{
+ background:#0a1c2e!important;box-shadow:inset 0 0 0 1px rgba(101,197,226,.18)!important;
+}
+body.ops-command-mode .ops-map{
+ filter:saturate(.88) contrast(1.04)!important;
+}
+body.ops-command-mode .ops-map-layers{
+ border:1px solid rgba(103,194,225,.32)!important;border-radius:13px!important;
+ background:rgba(7,22,39,.96)!important;box-shadow:0 14px 32px rgba(0,0,0,.38)!important;
+ backdrop-filter:blur(14px)!important;
+}
+body.ops-command-mode .ops-map-bottom,
+body.ops-command-mode .ops-map-status{
+ border:1px solid rgba(104,190,222,.3)!important;border-radius:9px!important;
+ background:rgba(6,22,39,.9)!important;color:#d5e9f6!important;
+}
+body.ops-command-mode .ops-metric,
+body.ops-command-mode .ops-load{
+ border:1px solid rgba(91,171,207,.3)!important;border-radius:12px!important;
+ background:linear-gradient(150deg,rgba(19,47,70,.92),rgba(9,26,44,.96))!important;
+ box-shadow:inset 0 1px rgba(205,239,255,.09),0 8px 20px rgba(0,0,0,.2)!important;
+}
+body.ops-command-mode .ops-metric b{font-weight:800!important;color:#f3faff!important}
+body.ops-command-mode .ops-metric small{color:#9dbbd0!important;letter-spacing:.07em!important}
+body.ops-command-mode .ops-metric.critical b{color:#ff8296!important}
+body.ops-command-mode .ops-modes button,
+body.ops-command-mode .ops-demo-actions button{
+ border-radius:10px!important;font-weight:700!important;letter-spacing:.015em!important;
+}
+body.ops-command-mode .ops-modes button.active{
+ box-shadow:0 0 18px rgba(61,218,232,.28),inset 0 1px rgba(255,255,255,.4)!important;
+}
+body.ops-command-mode .ops-demo-actions button.primary{
+ background:linear-gradient(135deg,#58e3e5,#159db8)!important;color:#041925!important;
+ border-color:#8df6f4!important;
+}
+body.ops-command-mode .ops-queue button,
+body.ops-command-mode .ops-details button{border-radius:9px!important}
+body.ops-command-mode .ops-queue .ops-incident,
+body.ops-command-mode .ops-details .ops-info-row{
+ border-color:rgba(99,173,207,.2)!important;
+}
+@media(max-width:760px){
+ body.ops-command-mode .ops-header{padding:12px!important;gap:9px!important}
+ body.ops-command-mode .ops-brand h1{font-size:clamp(20px,5vw,25px)!important}
+ body.ops-command-mode .ops-workspace{gap:0!important}
+ body.ops-command-mode .ops-queue,
+ body.ops-command-mode .ops-details{border-radius:0!important}
+}
+</style>
 </head><body data-palette="daybreak">
 <div class="shell">
-<aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
+<aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SIGNALZERO</strong><small>EMERGENCY OPERATIONS</small></div></div>
 <div class="navlabel">COMMAND MENU</div><nav id="nav" class="nav">
 <button class="active" data-page="Overview"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span>Overview</button>
 <button data-page="Incidents"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/></svg></span>Incidents</button>
@@ -1833,8 +1917,8 @@ body.ops-command-mode #view{
 <button data-page="Dispatch"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.5-7-7-3.5z"/><path d="M21 3 10 14"/></svg></span>Dispatch Centre</button>
 <button data-page="Analytics"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg></span>Analytics</button>
 <button data-page="Reports & Data"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></span>Reports & Data</button>
-</nav><div class="sidefoot"><span class="live"></span>LOCAL SYSTEM ACTIVE<br>CSV-FIRST RECORD MANAGEMENT<br><span style="color:#50657d">OVERclocked.exe · SAFE ROUTE MODULE</span></div></aside>
-<main class="main"><header class="top"><div class="headingleft"><button class="menu-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar"><span></span><span></span><span></span></button><div><div class="eyebrow">SAFE ROUTE / CONTROL SYSTEM</div><h1 id="pagetitle">Operations Overview</h1><p id="pagesub">Emergency response status at a glance.</p></div></div><div class="topright"><div class="clock" id="clock"></div><div id="cloudStatus" class="cloud-status" role="status" aria-live="polite">CONNECTING TO CLOUD…</div><div class="pocket-tools"><select id="pocketPalette" aria-label="Colour palette"><option value="daybreak">DAYBREAK</option><option value="pearl">PEARL SLATE</option><option value="gold">GOLD DAWN</option><option value="twilight">TWILIGHT</option></select><button id="lcdToggle" type="button" aria-pressed="false">LCD MATRIX</button></div><button class="primary" id="quickadd">＋ New Incident</button></div></header><div class="content" id="view"></div></main>
+</nav><div class="sidefoot"><span class="live"></span>LOCAL SYSTEM ACTIVE<br>CSV-FIRST RECORD MANAGEMENT<br><span style="color:#50657d">SIGNALZERO · EMERGENCY RESPONSE</span></div></aside>
+<main class="main"><header class="top"><div class="headingleft"><button class="menu-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar"><span></span><span></span><span></span></button><div><div class="eyebrow">SIGNALZERO / CONTROL SYSTEM</div><h1 id="pagetitle">Operations Overview</h1><p id="pagesub">Emergency response status at a glance.</p></div></div><div class="topright"><div class="clock" id="clock"></div><div id="cloudStatus" class="cloud-status" role="status" aria-live="polite">CONNECTING TO CLOUD…</div><div class="pocket-tools"><select id="pocketPalette" aria-label="Colour palette"><option value="daybreak">DAYBREAK</option><option value="pearl">PEARL SLATE</option><option value="gold">GOLD DAWN</option><option value="twilight">TWILIGHT</option></select><button id="lcdToggle" type="button" aria-pressed="false">LCD MATRIX</button></div><button class="primary" id="quickadd">＋ New Incident</button></div></header><div class="content" id="view"></div></main>
 </div><div id="modalroot"></div><div id="toastroot"></div><div class="lcd-overlay" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1905,7 +1989,7 @@ function overview(){
  const card=i=>'<button type="button" class="ops-incident '+(selected&&selected.id===i.id?'selected':'')+'" data-ops-select="'+esc(i.id)+'"><div class="ops-card-top"><span>'+esc(i.id)+'</span>'+badge(i.severity)+'<span class="ops-state">'+esc(i.status||'Unresolved')+'</span></div><h3>'+esc(i.type||'Incident')+'</h3><p>'+esc(i.description||i.location||'No description provided')+'</p><div class="ops-card-bottom"><span>'+esc(i.location||'Location pending')+'</span><span>'+esc(i.time||'')+'</span></div></button>';
  const details=selected?opsIncidentDetails(selected):'<div class="ops-no-selection"><h2>No incident selected</h2><p>Register an incident to begin triage.</p><button class="primary" id="addincident">＋ New incident</button></div>';
  const layer=(label,id)=>'<label class="ops-layer"><span>'+label+'</span><input type="checkbox" id="'+id+'" checked><i></i></label>';
- return '<div class="ops-command"><header class="ops-header"><div class="ops-brand"><span class="ops-eyebrow">E C C</span><h1>Emergency Command Center</h1></div><div class="ops-persona"><small>PERSONA</small><select><option>Developer</option><option>Dispatcher</option><option>Incident Commander</option></select></div><div class="ops-modes"><button class="active" data-ops-mode="All">All</button><button data-ops-mode="Normal">Normal</button><button data-ops-mode="Disaster">Disaster</button><button data-ops-mode="World Cup">World Cup</button></div><div class="ops-metric"><b>'+active.length+'</b><small>ACTIVE CALLS</small></div><div class="ops-metric critical"><b>'+critical+'</b><small>CRITICAL</small></div><div class="ops-metric"><b>'+load+'%</b><small>OPERATOR LOAD</small></div><div class="ops-load"><div><span>OPERATOR LOAD</span><b>'+load+'%</b></div><i><span style="width:'+load+'%"></span></i><small>'+responders+' teams deployed / '+db.teams.length+' registered</small></div><div class="ops-live"><span id="opsClock">'+new Date().toLocaleTimeString()+'</span><span class="ops-live-pill">● REALTIME</span></div></header>'+
+ return '<div class="ops-command"><header class="ops-header"><div class="ops-brand"><span class="ops-eyebrow">S Z / OPS</span><h1>SignalZero Command Center</h1></div><div class="ops-persona"><small>PERSONA</small><select><option>Developer</option><option>Dispatcher</option><option>Incident Commander</option></select></div><div class="ops-modes"><button class="active" data-ops-mode="All">All</button><button data-ops-mode="Normal">Normal</button><button data-ops-mode="Disaster">Disaster</button><button data-ops-mode="World Cup">World Cup</button></div><div class="ops-metric"><b>'+active.length+'</b><small>ACTIVE CALLS</small></div><div class="ops-metric critical"><b>'+critical+'</b><small>CRITICAL</small></div><div class="ops-metric"><b>'+load+'%</b><small>OPERATOR LOAD</small></div><div class="ops-load"><div><span>OPERATOR LOAD</span><b>'+load+'%</b></div><i><span style="width:'+load+'%"></span></i><small>'+responders+' teams deployed / '+db.teams.length+' registered</small></div><div class="ops-live"><span id="opsClock">'+new Date().toLocaleTimeString()+'</span><span class="ops-live-pill">● REALTIME</span></div></header>'+
  '<div class="ops-demo"><div class="ops-demo-line"><b>DEMO CONTROLS</b><span>All Modes</span><label><input type="checkbox" id="reset_existing"> Replace existing first</label><span class="ops-phase">LIVE INCIDENT MONITORING · CSV-FIRST RECORDS</span></div><div class="ops-demo-actions"><button type="button" id="addincident" class="ops-new">＋ New incident</button><button type="button" id="refreshOps">↻ Refresh incidents</button><button type="button" data-go="Incidents">Incident register</button><button type="button" data-go="Response Teams">Response teams</button><button type="button" data-go="Dispatch">Dispatch centre</button><button type="button" data-go="Analytics">Analytics</button><button type="button" data-go="Reports & Data">Reports & data</button></div></div>'+
  '<div class="ops-workspace"><aside class="ops-queue"><div class="ops-section-heading"><div><span>INCIDENT QUEUE</span><h2>'+active.length+' active <small>/ '+db.incidents.length+' total</small></h2></div><span class="ops-live-pill">LIVE</span></div><div class="ops-filters"><label>MODE<select id="opsModeFilter"><option>All modes</option><option>Normal</option><option>Disaster</option><option>World Cup</option></select></label><label>URGENCY<select id="opsUrgency"><option>All urgency</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></label><label>STATUS<select id="opsStatus"><option>All status</option><option>Unresolved</option><option>Assigned</option><option>Responding</option><option>Resolved</option></select></label><label>OPERATOR<select id="opsOperator"><option>All operators</option><option>Assigned</option><option>Unassigned</option></select></label></div><div class="ops-incident-list" id="opsIncidentList">'+(active.length?active.map(card).join(''):'<div class="ops-empty">No active incidents. New reports will appear here.</div>')+'</div></aside>'+
  '<section class="ops-map-area"><div class="ops-map-top"><span>LIVE SITUATIONAL MAP</span><div><button type="button" id="locateCaller">◎ Locate</button><button type="button" id="fitMap">⌖ Fit all</button><button type="button" id="openGoogleNav">↗ Navigation</button></div></div><div id="safeRouteMap" class="sr-map ops-map" role="application" aria-label="Emergency operations live map"></div><div class="ops-map-status" id="mapStatus">LIVE MAP · Incident, response-team and device locations</div><div class="ops-map-layers"><div class="ops-layers-head"><b>LAYERS</b><span>LIVE</span></div><small>CORE</small>'+layer('Incidents','opsLayerIncidents')+layer('Responders','opsLayerResponders')+layer('Clusters','opsLayerClusters')+'<small>DISASTER</small>'+layer('Heatmap','opsLayerHeat')+layer('Disaster zones','opsLayerZones')+layer('Blocked roads','opsLayerRoads')+'<small>WORLD CUP</small>'+layer('Event layers','opsLayerEvents')+'<div class="ops-layer-foot">MAP DATA · OPENSTREETMAP</div></div><div class="ops-map-bottom"><label>SET LOCATION FOR<select id="mapTarget"><option value="">Choose target…</option><option value="self">My location</option>'+db.teams.map(t=>'<option value="team:'+esc(t.id)+'">Team · '+esc(t.name)+'</option>').join('')+active.map(i=>'<option value="incident:'+esc(i.id)+'">Incident · '+esc(i.id)+'</option>').join('')+'</select></label><input id="mapLocationName" placeholder="Place name"><label>SHARE AS<select id="shareTeam"><option value="">Select team…</option>'+db.teams.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' ['+esc(t.id)+']</option>').join('')+'</select></label><button id="startTeamGps" type="button">▶ GPS</button><button id="stopTeamGps" type="button">■ Stop</button><select id="routeTeam"><option value="">Route team…</option>'+db.teams.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>').join('')+'</select><select id="routeIncident"><option value="">Destination…</option>'+active.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.id)+' · '+esc(i.location)+'</option>').join('')+'</select><button id="roadRoute" type="button">⌁ Route</button><button id="resetMarkers" type="button">↺ Reset pins</button></div></section>'+
