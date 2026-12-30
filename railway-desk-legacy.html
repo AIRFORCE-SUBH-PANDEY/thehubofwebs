@@ -58,6 +58,28 @@ summary{color:#8edaff!important;cursor:pointer}details{border-top:1px solid var(
 footer{border-top:1px solid var(--rail-line);background:#061522;padding:18px!important}
 @media(max-width:620px){.railhead{min-height:96px!important;padding:12px!important}.railart{width:25%!important}.railhead h1{font-size:21px!important}.railhead small{font-size:9px!important}main{padding:9px!important}.panel{padding:12px!important}.filters input,.filters select{min-width:100%;width:100%}.traincards{grid-template-columns:1fr!important}.scroll{max-width:100%}}
 
+
+/* Phone layout overrides */
+@media(max-width:700px){
+ html,body{max-width:100%;overflow-x:hidden}
+ header{padding:13px 12px!important}
+ header h1{font-size:clamp(22px,7vw,32px)!important}
+ nav{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:5px;padding:8px!important}
+ nav button{flex:0 0 auto;min-height:42px;white-space:nowrap}
+ main{padding:10px!important;width:100%;max-width:100%}
+ .panel{padding:12px!important;min-width:0}
+ .stats,.fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ form{grid-template-columns:minmax(0,1fr)!important}
+ input,select,textarea,button{max-width:100%;min-height:40px}
+ .scroll,.table-wrap,.table-scroll{max-width:100%;overflow-x:auto!important}
+ table{min-width:620px}
+ .chart,.chart-wrap,canvas{max-width:100%}
+ footer{padding:10px 12px}
+}
+@media(max-width:420px){
+ .stats,.fields{grid-template-columns:minmax(0,1fr)!important}
+ .panel{padding:10px!important}
+}
 </style><header class="railhead"><div class="railbrand"><div class="railmark">IR</div><div><small>भारतीय रेल • INDIAN RAILWAYS</small><h1>Railway Control Desk</h1><span>National network · Passenger operations</span></div></div><svg class="railart" viewBox="0 0 400 120" aria-hidden="true"><g fill="none" stroke="#8da6b5" stroke-width="1.5"><path d="M0 100H400M0 108H400"/><path d="M0 20H400M20 20V100M340 20V100M20 28L60 20M340 28L380 20"/><path d="M0 113H400" stroke-dasharray="9 8"/></g><g fill="#e8eef1" stroke="#142e43" stroke-width="2"><path d="M10 51H98V93H10Z"/><path d="M102 51H190V93H102Z"/><path d="M194 51H278L304 60 329 84 325 93H194Z"/></g><g fill="#163b56"><rect x="18" y="59" width="15" height="13" rx="2"/><rect x="38" y="59" width="15" height="13" rx="2"/><rect x="58" y="59" width="15" height="13" rx="2"/><rect x="78" y="59" width="13" height="13" rx="2"/><rect x="110" y="59" width="15" height="13" rx="2"/><rect x="130" y="59" width="15" height="13" rx="2"/><rect x="150" y="59" width="15" height="13" rx="2"/><rect x="170" y="59" width="13" height="13" rx="2"/><path d="M202 59H220V72H202ZM225 59H243V72H225ZM250 59H276L292 68H250Z"/></g><g fill="#d66a29"><path d="M10 78H278L320 85H10Z"/><path d="M292 73L310 79 315 83 296 80Z"/></g><g fill="#263a47"><circle cx="29" cy="96" r="6"/><circle cx="78" cy="96" r="6"/><circle cx="121" cy="96" r="6"/><circle cx="170" cy="96" r="6"/><circle cx="215" cy="96" r="6"/><circle cx="288" cy="96" r="6"/></g><path d="M222 51L235 35H259L271 51" fill="none" stroke="#d5e0e5" stroke-width="2"/></svg></header><div id="status" role="status">Starting local demo…</div><div style="padding:6px 14px;background:#f8fafb;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="cloudcheck" type="button">Check cloud sync</button><span id="cloudresult" role="status" class="muted"></span></div><nav id="nav"></nav><main><div id="msg" role="status"></div><div id="view"></div></main><footer>Independent simulation • Not an official railway service. No real tickets or payments.</footer>
 <script type="module">
 const config={apiKey:"AIzaSyBImXgOXxL5up1vzt74v1K3rNy_mRzNK8A",authDomain:"smart-campus-lost-and-fo-acfaa.firebaseapp.com",projectId:"smart-campus-lost-and-fo-acfaa",storageBucket:"smart-campus-lost-and-fo-acfaa.firebasestorage.app",messagingSenderId:"851486640631",appId:"1:851486640631:web:828de5ff65f78d727d86f2"};
