@@ -30,3 +30,51 @@ button,input,select{font:inherit}button{cursor:pointer}
 @media(max-width:1100px){.network-layout{grid-template-columns:240px minmax(0,1fr)}.network-layout>.right-panel{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.network-layout>.right-panel .surface-heading{grid-column:1/-1}.network-layout>.right-panel .outline-button{grid-column:1/-1}.metric-row{grid-template-columns:repeat(2,1fr)}.journey-fields{grid-template-columns:1fr 36px 1fr}.journey-fields label:nth-last-child(-n+2){grid-column:span 1}.signal-track{grid-template-columns:repeat(4,1fr);row-gap:20px}}
 @media(max-width:720px){.top-right .top-date{display:none}.network-layout,.planner-layout,.booking-layout,.signal-layout{grid-template-columns:1fr;padding:10px}.network-layout>.right-panel{grid-column:auto;display:block}.train-items{max-height:260px}.rail-map{height:380px}.metric-row{gap:6px}.metric{padding:9px}.metric strong{font-size:18px}.rail-tabs button{padding:9px}.journey-fields{grid-template-columns:1fr 34px 1fr}.journey-fields label:nth-last-child(-n+2){grid-column:span 1}.class-grid{grid-template-columns:repeat(2,1fr)}.booking-actions{grid-template-columns:1fr 1fr}.booking-actions .primary-button{grid-column:1/-1}.service-row{grid-template-columns:minmax(110px,1fr) 65px 90px}.service-row button{grid-column:1/-1}.signal-track{grid-template-columns:repeat(4,1fr)}.rail-footer{flex-direction:column}.flap-label span:last-child{display:none}.ai-float{right:10px;bottom:10px}}
 @media(max-width:430px){.brand-mark{display:none}.rail-brand p{font-size:9px}.live-indicator{font-size:8px}.metric-top{font-size:7px}.metric strong{font-size:15px}.journey-fields{grid-template-columns:1fr}.swap-button{width:100%}.service-row{grid-template-columns:1fr 1fr}.service-row>div:nth-child(3){grid-column:1}.service-row button{grid-column:2;grid-row:2}.seat-grid{gap:5px}.seat-grid button{font-size:9px}.seat-map{padding:8px}.signal-row{grid-template-columns:1fr 1fr}.signal-row span:nth-child(2){display:none}.signal-row.header span:nth-child(2){display:none}}
+
+/* Mobile-first interaction and real Leaflet map sizing */
+.rail-live-map{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:#101c28}
+.rail-live-map.leaflet-container{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.rail-live-map .leaflet-control-attribution{font-size:9px}
+.map-legend,.map-zoom{z-index:500}
+.map-zoom button{min-width:28px;min-height:30px;touch-action:manipulation}
+.map-load-message{position:absolute;z-index:600;inset:12px 12px auto;padding:10px;background:#061522eF;border:1px solid #e5a65e;color:#ffe0b4;border-radius:6px;font-size:12px}
+@media(max-width:720px){
+ .rail-top{align-items:flex-start;flex-wrap:wrap;gap:9px}
+ .rail-brand{min-width:0;flex:1}
+ .top-right{margin-left:auto;gap:8px}
+ .network-layout,.planner-layout,.booking-layout,.signal-layout{min-width:0}
+ .map-toolbar{align-items:flex-start;flex-direction:column;padding:12px}
+ .map-toolbar h2{flex-wrap:wrap}
+ .map-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .map-actions button{justify-content:center;min-height:38px}
+ .rail-map{height:min(62svh,460px);min-height:300px}
+ .map-legend{left:7px;bottom:7px;right:58px;gap:6px;padding:6px;max-width:calc(100% - 72px)}
+ .map-zoom{right:7px;bottom:7px;gap:3px;padding:3px}
+ .map-zoom button{min-width:30px;min-height:34px}
+ .telemetry{grid-template-columns:1fr;gap:12px}
+ .telemetry .bars{height:38px}
+ .metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rail-tabs{scroll-snap-type:x proximity}
+ .rail-tabs button{scroll-snap-align:start;min-height:40px}
+ .journey-fields{min-width:0}
+ .service-table,.signal-table{max-width:100%;overflow-x:auto}
+ .seat-map{max-width:100%}
+}
+@media(max-width:430px){
+ .rail-top{padding:11px 12px}
+ .rail-brand h1{font-size:16px}
+ .rail-brand p{font-size:9px}
+ .top-right{width:100%;justify-content:space-between}
+ .metric-top{font-size:7px}
+ .metric strong{font-size:16px}
+ .map-toolbar h2{font-size:13px}
+ .map-legend{font-size:7px;left:5px;right:54px}
+ .map-zoom{right:5px}
+ .selected-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px}
+ .booking-actions{grid-template-columns:1fr 1fr}
+ .booking-actions .primary-button{grid-column:1/-1}
+ .seat-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .signal-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .signal-row{min-width:340px}
+ .rail-footer{font-size:7px;letter-spacing:.04em}
+}
