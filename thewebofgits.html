@@ -1757,6 +1757,13 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
   .stats>.visitor-stat{grid-column:span 2!important;min-height:90px!important}
 }
 
+
+/* Force the actual site capture to occupy the whole project artwork area. */
+.card-art.has-real-shot{position:relative!important;overflow:hidden!important;background:#07182a!important}
+.card-art.has-real-shot>.live-site-shot{position:absolute!important;inset:0!important;z-index:3!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:top center!important;opacity:1!important}
+.card-art.has-real-shot.real-shot-loaded:before,.card-art.has-real-shot.real-shot-loaded:after{pointer-events:none!important}
+.card-art.has-real-shot.real-shot-loaded .art-symbol,.card-art.has-real-shot.real-shot-loaded .project-preview,.card-art.has-real-shot.real-shot-loaded .card-shot{display:none!important}
+
 </style>
 <link rel="stylesheet" href="./airforce-react.css">
 
@@ -2236,23 +2243,31 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
     top.appendChild(el('span', 'art-index', 'PROJECT / ' + ('0' + number).slice(-2)));
     top.appendChild(el('span', 'art-status', feat ? '★ FEATURED' : (p.demoUrl ? '● LIVE DEMO' : 'OPEN SOURCE')));
 
-    // Capture the actual running project page (or its repository when no demo exists).
-    var screenshotTarget = p.demoUrl || p.repoUrl;
+    // Always capture the actual live demo, never replace it with a generated
+    // glyph/SVG cover or a repository-page mockup.
+    var screenshotTarget = safeUrl(p.demoUrl);
     if (screenshotTarget) {
+      art.classList.add('has-real-shot');
       var shot = el('img', 'live-site-shot');
-      shot.alt = p.name + ' — live website screenshot';
-      shot.loading = 'lazy';
+      shot.alt = p.name + ' — actual live project screenshot';
+      shot.loading = 'eager';
       shot.decoding = 'async';
       shot.referrerPolicy = 'no-referrer';
-      shot.src = 'https://image.thum.io/get/width/1200/crop/700/noanimate/' + screenshotTarget;
+      shot.onload = function () {
+        art.classList.add('real-shot-loaded');
+        var oldPreview = art.querySelector('.project-preview,.art-symbol,.card-shot');
+        if (oldPreview) oldPreview.remove();
+      };
       shot.onerror = function () {
-        this.style.display = 'none';
-        var fallback = el('div', 'shot-unavailable', 'LIVE SCREENSHOT UNAVAILABLE');
+        this.remove();
+        art.classList.remove('has-real-shot');
+        var fallback = el('div', 'shot-unavailable', 'LIVE PREVIEW TEMPORARILY UNAVAILABLE');
         art.appendChild(fallback);
       };
+      shot.src = 'https://image.thum.io/get/width/1200/crop/700/wait/5/noanimate/' + screenshotTarget;
       art.appendChild(shot);
     } else {
-      art.appendChild(el('div', 'shot-unavailable', 'NO LIVE PREVIEW'));
+      art.appendChild(el('div', 'shot-unavailable', 'NO LIVE DEMO SCREENSHOT'));
     }
     c.appendChild(art);
 
