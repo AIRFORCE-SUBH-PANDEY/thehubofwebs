@@ -1790,7 +1790,40 @@ body.ops-command-mode #view{
  .ops-command .ops-details .ops-actions button{width:100%!important;min-height:44px!important;white-space:normal!important}
 }
 
-</style></head><body data-palette="daybreak">
+</style>
+<style id="phone-layout-overrides">
+@media(max-width:760px){
+ html,body{max-width:100%;overflow-x:hidden}
+ .shell{display:block!important;min-height:100svh}
+ .side{position:relative!important;top:auto!important;width:100%!important;height:auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:10px 12px!important}
+ .brand{min-width:0!important}
+ .navlabel{display:none!important}
+ #nav.nav{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;width:100%!important;gap:12px!important;padding:4px 0 8px!important}
+ #nav.nav button{flex:0 0 auto!important;min-height:42px!important;padding:8px 6px!important}
+ .sidefoot{display:none!important}
+ .main{width:100%!important;max-width:none!important;min-width:0!important;padding:0 12px 40px!important}
+ .top{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:10px!important;padding:12px 0!important}
+ .headingleft{min-width:0;flex:1}
+ .topright{width:100%;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
+ .cloud-status{max-width:100%;overflow-wrap:anywhere}
+ .content{min-width:0;padding-top:14px!important}
+ .content .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .content .grid,.content .cols,.content .columns,.content .two-col{grid-template-columns:minmax(0,1fr)!important}
+ .panel,.card,.mapframe,.map-panel{max-width:100%;min-width:0}
+ .mapframe{height:320px!important}
+ .table-wrap,.table-scroll,.table-responsive{max-width:100%;overflow-x:auto!important}
+ table{min-width:620px}
+ input,select,textarea,button{max-width:100%;min-height:40px}
+ .pocket-tools{display:flex;flex-wrap:wrap;gap:6px}
+}
+@media(max-width:420px){
+ .main{padding-inline:9px!important}
+ .top h1{font-size:22px!important}
+ .content .stats{gap:7px!important}
+ .content .stat{padding:10px!important}
+}
+</style>
+</head><body data-palette="daybreak">
 <div class="shell">
 <aside class="side"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div><div><strong>SAFEROUTE</strong><small>EMERGENCY OPERATIONS</small></div></div>
 <div class="navlabel">COMMAND MENU</div><nav id="nav" class="nav">
