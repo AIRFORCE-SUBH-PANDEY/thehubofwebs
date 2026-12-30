@@ -16,7 +16,38 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;back
 .panel.section{margin-top:12px}
 #features{display:none}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.gauntlet{min-height:230px}.wrap{padding:8px}}
-</style></head>
+</style>
+<style id="phone-layout-overrides">
+@media(max-width:780px){
+ html,body{max-width:100%;overflow-x:hidden}
+ .wrap{width:calc(100% - 24px)!important}
+ .top{flex-wrap:wrap;gap:10px;padding:14px 0}
+ .top>a{white-space:nowrap}
+ .hero{padding:34px 0 22px}
+ .hero h1{font-size:clamp(38px,10vw,64px)}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .panel{min-width:0;padding:15px}
+ .universe-head{align-items:flex-start}
+ .universe-actions{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+ .universe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar{display:flex;flex-wrap:wrap}
+ .toolbar .btn{flex:1 1 130px}
+ .features{grid-template-columns:minmax(0,1fr)!important}
+ .gauntlet{min-height:280px}
+ .gauntlet svg{width:min(240px,75%)}
+ .overlay>div,.modal,.dialog{max-width:calc(100vw - 24px)}
+}
+@media(max-width:420px){
+ .wrap{width:calc(100% - 18px)!important}
+ .hero h1{font-size:clamp(34px,10vw,46px)}
+ .panel{padding:12px}
+ .universe-grid{gap:7px}
+ .universe-item{padding:10px;min-height:100px}
+ .universe-item small{font-size:10px}
+ .btn{padding:10px 12px}
+}
+</style>
+</head>
 <body data-theme="cosmic"><canvas id="particles"></canvas><div class="wrap">
 <header class="top"><div class="brand">SUBH <b>/</b> SNAP LAB</div><a href="../">← Back to profile</a></header>
 <section class="hero"><div class="eyebrow">COSMIC EXPERIMENT · FAN-INSPIRED MINI EXPERIENCE</div><h1>One snap.<br>Infinite possibilities.</h1><p>Choose your stones, charge the gauntlet and trigger the snap. A playful browser experiment inspired by cosmic balance.</p><button class="btn primary" id="heroSnap">✦ Trigger the Snap</button><a class="btn" href="#gauntlet">Explore ↓</a></section>
