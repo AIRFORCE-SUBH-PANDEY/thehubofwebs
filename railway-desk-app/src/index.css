@@ -82,7 +82,7 @@ button,input,select{font:inherit}button{cursor:pointer}
 
 
 /* Keep Leaflet's generated route SVG dimensions and positioning intact. */
-.rail-map .leaflet-overlay-pane svg{position:absolute;width:auto;height:auto;max-width:none;display:block;pointer-events:auto}
+.rail-map .leaflet-overlay-pane svg{pointer-events:auto}
 .rail-map .leaflet-marker-pane{z-index:610}
 .rail-map .leaflet-overlay-pane{z-index:420}
 .rail-map .leaflet-tile-pane{z-index:200}
