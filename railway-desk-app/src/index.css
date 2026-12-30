@@ -36,6 +36,7 @@ button,input,select{font:inherit}button{cursor:pointer}
 .rail-live-map.leaflet-container{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
 .rail-live-map .leaflet-control-attribution{font-size:9px}
 .map-legend,.map-zoom{z-index:500}
+.map-zoom{top:10px;bottom:auto}
 .map-zoom button{min-width:28px;min-height:30px;touch-action:manipulation}
 .map-load-message{position:absolute;z-index:600;inset:12px 12px auto;padding:10px;background:#061522eF;border:1px solid #e5a65e;color:#ffe0b4;border-radius:6px;font-size:12px}
 @media(max-width:720px){
@@ -49,7 +50,7 @@ button,input,select{font:inherit}button{cursor:pointer}
  .map-actions button{justify-content:center;min-height:38px}
  .rail-map{height:min(62svh,460px);min-height:300px}
  .map-legend{left:7px;bottom:7px;right:58px;gap:6px;padding:6px;max-width:calc(100% - 72px)}
- .map-zoom{right:7px;bottom:7px;gap:3px;padding:3px}
+ .map-zoom{right:7px;top:7px;bottom:auto;gap:3px;padding:3px}
  .map-zoom button{min-width:30px;min-height:34px}
  .telemetry{grid-template-columns:1fr;gap:12px}
  .telemetry .bars{height:38px}
