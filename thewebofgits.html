@@ -2253,7 +2253,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
       var coverMeta = el('small', null, (p.language || 'PROJECT').toUpperCase() + '  /  WEB OF GITS');
       cover.appendChild(coverName);
       cover.appendChild(coverMeta);
-      art.insertBefore(cover, top);
+      art.appendChild(cover);
     }
     shot.onerror = showProjectCover;
     shot.onload = function () {
