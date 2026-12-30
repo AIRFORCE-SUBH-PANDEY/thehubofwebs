@@ -84,6 +84,7 @@ function App(){
   L.polyline(coords,{color:"#f3a44e",weight:5,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(layer);
   const visibleStops=showStops?route:[route[0],route[route.length-1]];
   visibleStops.forEach((stop,index)=>{
+    const isEnd=index===0||stop===route[route.length-1];
     L.circleMarker(stop.coords,{radius:isEnd?8:6,color:"#ffe1ae",weight:2,fillColor:isEnd?"#f3a44e":"#5ca9d3",fillOpacity:1})
     .addTo(layer).bindPopup("<strong>"+stop.name+"</strong><br>"+selected.no+" · "+selected.name);
   });
